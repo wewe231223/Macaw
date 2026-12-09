@@ -1,15 +1,62 @@
 <!doctype html>
-<html lang="en" data-visualize-standalone>
+<html lang="ko" data-visualize-standalone>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Macaw 엔진 지도</title>
-<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+<style>
+:root {
+  color-scheme: light dark;
+  background: light-dark(#fff, #181818);
+}
+html, body {
+  margin: 0;
+}
+body {
+  padding: 1rem;
+  background: inherit;
+}
+.SiteNav {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: 0.5rem;
+}
+.SiteNav a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.875rem;
+  border: 1px solid light-dark(#aaccf1, #41698f);
+  border-radius: 8px;
+  background: light-dark(#eef6ff, #162b43);
+  color: light-dark(#12447c, #b6daff);
+  font: 600 0.875rem/1.25 system-ui, sans-serif;
+  text-decoration: none;
+}
+.SiteNav a:hover {
+  text-decoration: underline;
+}
+.SiteNav a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+iframe {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 2.5rem - 44px);
+  margin: 0 auto;
+  border: 0;
+}
+</style>
 
 </head>
 <body>
+<nav class="SiteNav" aria-label="문서 메뉴">
+  <a href="./api/index.html">API 문서</a>
+</nav>
 <iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Macaw 엔진 지도" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
 &lt;head&gt;
