@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Macaw 엔진 지도</title>
 <link rel="icon" type="image/png" href="./Macaw.png">
 <style>
@@ -174,13 +174,13 @@ iframe {
     <p>모듈을 선택해 의존 관계를 살펴보고, 실행 시퀀스에서 호출 흐름을 따라가세요.</p>
   </section>
   <section class="AtlasPanel" aria-label="엔진 다이어그램">
-<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Macaw 엔진 지도" data-srcdoc="&lt;!doctype html&gt;
+<iframe id="macaw-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Macaw 엔진 지도" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;ko&quot; data-visualize-standalone&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
-&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
 &lt;title&gt;Macaw 엔진 지도&lt;/title&gt;
 &lt;style&gt;:root {
   color-scheme: light dark;
@@ -788,7 +788,6 @@ small,
   background: var(--secondary);
 }
 
-/* Codex Button size=&quot;compact&quot;; appearance stays with the button variant. */
 .btn-sm {
   --btn-size: 24px;
   padding-inline: 8px;
@@ -1689,7 +1688,7 @@ svg.lucide {
 html&gt;body{padding:0}&lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-&lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;macaw-visualization-widget-state&quot;&gt;__MACAW_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
 &lt;script&gt;(() =&gt; {
   const root = document.documentElement;
   const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
@@ -1701,7 +1700,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   const parse = JSON.parse;
   const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
   const initialStateElement = document.getElementById(
-    &quot;codex-visualization-widget-state&quot;,
+    &quot;macaw-visualization-widget-state&quot;,
   );
   const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
   initialStateElement?.remove();
@@ -1822,9 +1821,9 @@ html&gt;body{padding:0}&lt;/style&gt;
       );
     }
     state = storedState;
-    globalThis.openai.widgetState = state;
+    globalThis.MacawVisualization.widgetState = state;
     globalThis.dispatchEvent(
-      new CustomEvent(&quot;openai:set_globals&quot;, {
+      new CustomEvent(&quot;macaw:visualization-globals&quot;, {
         detail: { globals: { widgetState: state } },
       }),
     );
@@ -1841,7 +1840,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
     });
   };
-  const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
+  const mockElement = document.getElementById(&quot;macaw-connector-mocks&quot;);
   const connectorGlobals = {};
   if (mockElement != null) {
     const values = new Map(Object.entries(parse(mockElement.textContent)));
@@ -1874,8 +1873,8 @@ html&gt;body{padding:0}&lt;/style&gt;
   const syncTheme = () =&gt; {
     const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
     root.dataset.theme = theme;
-    globalThis.openai = {
-      ...globalThis.openai,
+    globalThis.MacawVisualization = {
+      ...globalThis.MacawVisualization,
       ...connectorGlobals,
       openExternal,
       sendFollowUpMessage,
@@ -1888,8 +1887,8 @@ html&gt;body{padding:0}&lt;/style&gt;
       stateModelContext: &quot;none&quot;,
     };
     globalThis.dispatchEvent(
-      new CustomEvent(&quot;openai:set_globals&quot;, {
-        detail: { globals: globalThis.openai },
+      new CustomEvent(&quot;macaw:visualization-globals&quot;, {
+        detail: { globals: globalThis.MacawVisualization },
       }),
     );
   };
@@ -1914,7 +1913,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         hostPort != null ||
         source !== parentWindow ||
         typeof data !== &quot;object&quot; ||
-        data?.type !== &quot;codex-visualization-initialize&quot; ||
+        data?.type !== &quot;macaw-visualization-initialize&quot; ||
         !isArray(ports) ||
         ports.length !== 1
       ) {
@@ -2530,7 +2529,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
 
     Render();
-    window.openai?.setWidgetState?.({ modelContent: { View: State.View, Module: DisplayName(State.Module), Flow: Flows[State.Flow].Title }, privateContent: State })?.catch(() =&gt; {});
+    window.MacawVisualization?.setWidgetState?.({ modelContent: { View: State.View, Module: DisplayName(State.Module), Flow: Flows[State.Flow].Title }, privateContent: State })?.catch(() =&gt; {});
   }
 
   function ApplyState(Saved) {
@@ -2980,8 +2979,8 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   Render();
-  ApplyState(window.openai?.widgetState);
-  window.addEventListener(&quot;openai:set_globals&quot;, (Event) =&gt; ApplyState(Event.detail?.globals?.widgetState));
+  ApplyState(window.MacawVisualization?.widgetState);
+  window.addEventListener(&quot;macaw:visualization-globals&quot;, (Event) =&gt; ApplyState(Event.detail?.globals?.widgetState));
 })();
 &lt;/script&gt;
 
@@ -2995,7 +2994,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   const { autoUpdate, computePosition, flip, offset, shift, size } =
     window.FloatingUIDOM;
   const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
-  const tooltipId = `codex-visualization-tooltip-${
+  const tooltipId = `macaw-visualization-tooltip-${
     window.crypto?.randomUUID?.() ?? Date.now().toString(36)
   }`;
   const tooltipGap = 5;
@@ -3291,7 +3290,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
 })();
 &lt;/script&gt;
-&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+&lt;script id=&quot;macaw-visualization-tabs&quot;&gt;
 (() =&gt; {
   const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
   const disabled = &#x27;:disabled,[aria-disabled=&quot;true&quot;]&#x27;;
@@ -3358,7 +3357,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }, { once: true });
 })();
 &lt;/script&gt;
-&lt;script id=&quot;codex-visualization-carousel&quot;&gt;
+&lt;script id=&quot;macaw-visualization-carousel&quot;&gt;
   (() =&gt; {
     for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
       const panels = Array.from(
@@ -3382,8 +3381,6 @@ html&gt;body{padding:0}&lt;/style&gt;
 
       const controls = document.createElement(&quot;div&quot;);
       controls.className = &quot;viz-carousel-controls&quot;;
-      // Portable copy of the settings dropdown&#x27;s legacy glyph; no 14px icon-package preset matches it.
-      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
       controls.innerHTML = `
       &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
       &lt;details class=&quot;viz-carousel-picker&quot;&gt;
@@ -3391,7 +3388,7 @@ html&gt;body{padding:0}&lt;/style&gt;
           &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
           &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
           &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
-            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+            &lt;path d=&quot;M4 8L10 14L16 8&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; /&gt;
           &lt;/svg&gt;
         &lt;/summary&gt;
         &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
@@ -3554,7 +3551,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
   })();
 &lt;/script&gt;
-&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script id=&quot;macaw-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;
 (() =&gt; {
   const initialize = () =&gt; {
@@ -3565,7 +3562,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     return;
   }
   document
-    .getElementById(&quot;codex-visualization-lucide&quot;)
+    .getElementById(&quot;macaw-visualization-lucide&quot;)
     ?.addEventListener(&quot;load&quot;, initialize, { once: true });
 })();
 &lt;/script&gt;
@@ -3577,7 +3574,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 </main>
 
 <script>(() => {
-  const frame = document.getElementById("codex-visualization");
+  const frame = document.getElementById("macaw-visualization");
   if (!(frame instanceof HTMLIFrameElement)) {
     return;
   }
@@ -3589,10 +3586,11 @@ html&gt;body{padding:0}&lt;/style&gt;
   let sizeWriteTimeout;
   let lastSize = null;
   let pendingSize = null;
-  const storageKey = `codex:visualization-widget-state-v2:${JSON.stringify([
+  const StorageSuffix = `:visualization-widget-state-v2:${JSON.stringify([
     globalThis.location.pathname,
     globalThis.location.search,
   ])}`;
+  const storageKey = `macaw${StorageSuffix}`;
   const sizeStorageKey = `${storageKey}:share-size-v1`;
   const parseState = (serializedState) => {
     if (
@@ -3639,10 +3637,15 @@ html&gt;body{padding:0}&lt;/style&gt;
     localStorage.setItem(probeKey, "1");
     localStorage.removeItem(probeKey);
     storage = localStorage;
-    const savedState = storage.getItem(storageKey);
-    if (savedState != null) {
+    let SavedState = storage.getItem(storageKey);
+    if (SavedState == null) {
+      const PreviousKey = Object.keys(storage).find((Key) => Key.endsWith(StorageSuffix));
+      SavedState = PreviousKey == null ? null : storage.getItem(PreviousKey);
+    }
+
+    if (SavedState != null) {
       try {
-        state = parseState(savedState);
+        state = parseState(SavedState);
       } catch {
         // Invalid saved state does not disable future writes.
       }
@@ -3807,7 +3810,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     "load",
     () => {
       frame.contentWindow?.postMessage(
-        { type: "codex-visualization-initialize" },
+        { type: "macaw-visualization-initialize" },
         "*",
         [channel.port2],
       );
@@ -3816,9 +3819,9 @@ html&gt;body{padding:0}&lt;/style&gt;
   );
   // Match the trusted bootstrap element, not the same text in an authored title.
   const frameHtml = srcdoc.replace(
-    '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
+    '<script type="application/json" id="macaw-visualization-widget-state">__MACAW_VISUALIZATION_WIDGET_STATE__<\/script>',
     () =>
-      '<script type="application/json" id="codex-visualization-widget-state">' +
+      '<script type="application/json" id="macaw-visualization-widget-state">' +
       JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
       "<\/script>",
   );
