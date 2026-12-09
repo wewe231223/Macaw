@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - master
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -12,15 +11,13 @@ permissions:
 
 concurrency:
   group: Documentation-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   Build:
     name: Build documentation
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    permissions:
-      contents: read
     steps:
       - name: Check out source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -37,24 +34,13 @@ jobs:
         shell: pwsh
         run: ./Scripts/BuildDocumentation.ps1 -InstallTools -AllowIncompleteDocumentation
 
-      - name: Upload review artifact
-        if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: DocumentationPreview
-          path: Build/Documentation/Site
-          if-no-files-found: error
-          retention-days: 7
-
       - name: Upload Pages artifact
-        if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
           path: Build/Documentation/Site
 
   Deploy:
     name: Deploy documentation
-    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     needs: Build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
