@@ -15,7 +15,7 @@ concurrency:
 jobs:
   Build:
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     strategy:
       matrix:
         Configuration: [Debug, Release]
