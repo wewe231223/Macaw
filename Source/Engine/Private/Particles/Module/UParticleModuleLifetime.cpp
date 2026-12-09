@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 생성 시 분포를 샘플링해 파티클 수명을 정합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleLifetime.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

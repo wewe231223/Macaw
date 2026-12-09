@@ -121,6 +121,7 @@ namespace Editor::ClothEditing {
         return true;
     }
 
+    /** @brief 천 편집 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
         /**
          * @brief 강성 항목 하나를 만듭니다.

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 하나의 파티클 LOD에 적용할 모듈 구성을 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/UParticleLODLevel.h"
 #include "Engine/Particles/UParticleModule.h"
 #include "Engine/Particles/Module/UParticleModuleRequired.h"
@@ -16,12 +22,19 @@
 #include <string>
 #include <utility>
 
+/** @brief 파티클 LOD 레벨에서 사용하는 로컬 로그 카테고리입니다. */
 DEFINE_LOG_CATEGORY_STATIC(LogParticles, Log, All);
 
 namespace Engine {
 
+    /** @brief 파티클 LOD 레벨 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
+        /**
+         * @brief Dedicated 슬롯 모듈 상태인지 확인합니다.
+         * @param Module 처리에 사용할 모듈입니다.
+         * @return Dedicated 슬롯 모듈 조건을 만족하면 true입니다.
+         */
         bool IsDedicatedSlotModule(const Engine::UParticleModule& Module) {
             return Module.IsA<Engine::UParticleModuleRequired>() || Module.IsA<Engine::UParticleModuleSpawn>() || Module.IsA<Engine::UParticleModuleTypeDataBase>();
         }

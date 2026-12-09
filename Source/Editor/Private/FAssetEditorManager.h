@@ -38,32 +38,93 @@ namespace Editor {
      */
     class FAssetEditorManager {
     private:
+        /** @brief 에셋 편집기에 포함된 셰이더 소스 편집 상태를 보관합니다. */
         class FSourceEditor {
         public:
+            /**
+             * @brief 전달받은 언어 정보로 소스 에디터를 초기화합니다.
+             * @param Language 처리에 사용할 언어입니다.
+             * @param Title 처리에 사용할 제목입니다.
+             * @param Id 처리에 사용할 식별자입니다.
+             * @param Context 처리에 사용할 컨텍스트입니다.
+             * @param Messages 처리에 사용할 메시지 목록입니다.
+             * @param Validator 처리에 사용할 Validator입니다.
+             * @param BuildSavedHandler 처리에 사용할 빌드 저장된 처리기입니다.
+             */
             FSourceEditor(NativeIDE::EIDELanguage Language, const char* Title, const char* Id, Editor::FEditorContext* Context, Editor::FMessageBox& Messages, NativeIDE::FIDEContent::FValidator Validator = {}, NativeIDE::FIDEContent::FBuildSavedHandler BuildSavedHandler = {});
 
         public:
+            /**
+             * @brief 소스 에디터를 엽니다.
+             * @param Path 작업 대상 경로입니다.
+             * @param Workspace 처리에 사용할 작업 공간입니다.
+             * @param ReadOnly 읽기 전용 여부를 지정합니다.
+             */
             void Open(const std::filesystem::path& Path, const std::filesystem::path& Workspace, bool ReadOnly);
+            /**
+             * @brief 소스 에디터를 그립니다.
+             * @param DeltaTime 이전 갱신 이후 경과한 시간입니다. 단위는 초입니다.
+             * @param Workspace 처리에 사용할 작업 공간입니다.
+             */
             void Draw(float DeltaTime, Editor::FEditorWorkspace& Workspace);
+            /**
+             * @brief Retired를 닫습니다.
+             * @param Absolute 처리에 사용할 절대입니다.
+             */
             void CloseRetired(const std::filesystem::path& Absolute);
 
+            /**
+             * @brief 닫기 확인창을 반환합니다.
+             * @return 닫기 확인창 값입니다. 결과가 없으면 빈 값입니다.
+             */
             std::optional<Editor::FMessageBox::FSavePrompt> GetClosePrompt();
+            /**
+             * @brief 포커스 상태인지 확인합니다.
+             * @return 포커스 조건을 만족하면 true입니다.
+             */
             bool IsFocused() const;
+            /**
+             * @brief 미저장 소스가 있는지 확인합니다.
+             * @param Predicate Predicate 단계에서 호출할 함수입니다.
+             * @return 미저장 소스가 있으면 true입니다.
+             */
             bool HasUnsavedSource(const std::function<bool(const std::filesystem::path&)>& Predicate) const;
 
         private:
+            /**
+             * @brief 탭 닫기를 요청합니다.
+             * @return 요청한 작업을 처리했으면 true입니다.
+             */
             bool RequestTabClose();
+            /**
+             * @brief 저장 확인창을 구성합니다.
+             * @return 저장 확인창입니다.
+             */
             Editor::FMessageBox::FSavePrompt MakeSavePrompt();
+            /**
+             * @brief Now를 엽니다.
+             * @param Path 작업 대상 경로입니다.
+             * @param Workspace 처리에 사용할 작업 공간입니다.
+             * @param ReadOnly 읽기 전용 여부를 지정합니다.
+             */
             void OpenNow(const std::filesystem::path& Path, const std::filesystem::path& Workspace, bool ReadOnly);
 
         private:
+            /** @brief 소스 에디터에 사용하는 IDE입니다. */
             NativeIDE::FIDEContent mIDE;
+            /** @brief 소스 에디터에 사용하는 콘텐츠입니다. */
             Editor::FEditorContentWidget mContent;
+            /** @brief 소스 에디터에 사용하는 탭입니다. */
             Editor::FEditorTab mTab;
+            /** @brief 소스 에디터에 사용하는 제목 문자열입니다. */
             std::string_view mTitle{};
+            /** @brief 소스 에디터에 사용하는 식별자 문자열입니다. */
             std::string_view mId{};
+            /** @brief 컨텍스트에 접근하는 포인터입니다. */
             Editor::FEditorContext* mContext{};
+            /** @brief 메시지 목록입니다. */
             Editor::FMessageBox& mMessages;
+            /** @brief 탭 닫기 허용할지 지정합니다. */
             bool mAllowTabClose{};
         };
 
@@ -76,6 +137,7 @@ namespace Editor {
          * @param[in] Thumbnails 에셋 썸네일과 애니메이션 미리 보기 캐시입니다.
          * @param[in] Workspace 주 탭·레벨 패널의 도킹 배치와 포커스 서비스입니다.
          * @param[in] Commands 레벨·프로젝트·실행 명령 서비스입니다.
+         * @param Messages 처리에 사용할 메시지 목록입니다.
          */
         FAssetEditorManager(Editor::FEditorContext* Context, Platform::FWindowsApplication* Platform, Editor::FEditorAssetCatalog& Catalog, Editor::FAssetThumbnailCache& Thumbnails, Editor::FEditorWorkspace& Workspace, Editor::FEditorCommands& Commands, Editor::FMessageBox& Messages);
 
@@ -98,6 +160,10 @@ namespace Editor {
          * @note 같은 파일을 수정 중이면 다시 읽지 않고 탭만 표시합니다. 다른 파일에 저장하지 않은 변경이 있으면 저장 여부를 먼저 묻고 취소하면 열지 않습니다.
          */
         void OpenLuaScript(const std::filesystem::path& Path);
+        /**
+         * @brief 셰이더 소스를 엽니다.
+         * @param Path 작업 대상 경로입니다.
+         */
         void OpenShaderSource(const std::filesystem::path& Path);
 
         /**
@@ -134,6 +200,10 @@ namespace Editor {
          * @return 변경 내용이 있는 편집기의 저장 확인 항목입니다.
          */
         Core::TArray<Editor::FMessageBox::FSavePrompt> CollectSavePrompts();
+        /**
+         * @brief 에셋 에디터 관리자의 확인 닫기 동작을 처리합니다.
+         * @param Action 동작 단계에서 호출할 함수입니다.
+         */
         void ConfirmClose(std::function<void()> Action);
 
         /**
@@ -146,6 +216,7 @@ namespace Editor {
          * @brief 열린 머티리얼 중 경로 조건을 만족하는 항목이 있는지 검사합니다.
          * @param[in] Predicate 열린 머티리얼 경로를 판정할 조건입니다.
          * @return 조건에 맞는 열린 머티리얼이 있으면 true입니다.
+         * @param Type 처리에 사용할 타입입니다.
          */
         bool HasOpenAsset(Asset::EAssetType Type, const std::function<bool(const std::filesystem::path&)>& Predicate) const;
 
@@ -163,6 +234,12 @@ namespace Editor {
         void SetChangedHandler(std::function<void()> Handler);
 
     private:
+        /**
+         * @brief 소스를 엽니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Editor 처리에 사용할 에디터입니다.
+         * @param AllowEngine 엔진을 허용할지 지정합니다.
+         */
         void OpenSource(const std::filesystem::path& Path, Editor::FAssetEditorManager::FSourceEditor& Editor, bool AllowEngine);
 
         /**
@@ -208,6 +285,7 @@ namespace Editor {
          * @brief 레벨·프로젝트·실행 명령을 처리하는 서비스입니다.
          */
         Editor::FEditorCommands& mCommands;
+        /** @brief 메시지 목록입니다. */
         Editor::FMessageBox& mMessages;
 
         /**
@@ -215,7 +293,9 @@ namespace Editor {
          */
         Editor::FEditorTabManager mTabs{};
 
+        /** @brief Lua 에디터입니다. */
         FSourceEditor mLuaEditor;
+        /** @brief 셰이더 에디터입니다. */
         FSourceEditor mShaderEditor;
 
         /**

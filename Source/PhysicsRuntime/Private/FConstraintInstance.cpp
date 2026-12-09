@@ -20,8 +20,10 @@
 using namespace Core::Literals;
 
 namespace PhysicsRuntime {
+    /** @brief 물리 런타임에서 사용하는 로컬 로그 카테고리입니다. */
     DEFINE_LOG_CATEGORY_STATIC(LogConstraint, Log, All);
 
+    /** @brief 제약 인스턴스 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
         /**
          * @brief 0으로 둘 수 없는 한계 각도의 최솟값이며 단위는 도입니다.

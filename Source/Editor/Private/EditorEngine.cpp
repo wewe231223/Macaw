@@ -20,6 +20,7 @@
 
 namespace Editor {
 
+    /** @brief 에디터에서 사용하는 로컬 로그 카테고리입니다. */
     DEFINE_LOG_CATEGORY_STATIC(LogEditor, Log, All);
 
     /**

@@ -46,8 +46,11 @@ namespace TGL::Canvas {
         Relationship ///< 물리 바디와 제약의 관계 등 항목 사이의 연관입니다.
     };
 
+    /** @brief 노드 편집기에서 가리킨 핀에 적용할 강조 방식을 구분합니다. */
     enum class EPinHoverStyle {
+        /** @brief Outline에 해당하는 핀 호버 스타일입니다. */
         Outline,
+        /** @brief 행에 해당하는 핀 호버 스타일입니다. */
         Row
     };
 
@@ -76,8 +79,11 @@ namespace TGL::Canvas {
             { 0.86f, 0.90f, 0.96f, 1.0f },
             { 1.0f, 0.66f, 0.24f, 1.0f }
         };
+        /** @brief 노드 필드 배경입니다. */
         ImU32 mNodeFieldBackground{ IM_COL32(12, 15, 19, 255) };
+        /** @brief 노드 필드 테두리입니다. */
         ImU32 mNodeFieldBorder{ IM_COL32(70, 82, 97, 255) };
+        /** @brief 핀 호버 스타일입니다. */
         TGL::Canvas::EPinHoverStyle mPinHoverStyle{TGL::Canvas::EPinHoverStyle::Outline};
     };
 
@@ -136,6 +142,11 @@ namespace TGL::Canvas {
      * @return 그래프 캔버스 좌표계의 위치입니다.
      */
     ImVec2 GetPointerPosition();
+    /**
+     * @brief 캔버스의 대상 화면 동작을 처리합니다.
+     * @param Position 처리에 사용할 위치입니다.
+     * @return 대상 화면입니다.
+     */
     ImVec2 ToScreen(const ImVec2& Position);
     /**
      * @brief 현재 캔버스 배율을 조회합니다.
@@ -219,9 +230,21 @@ namespace TGL::Canvas {
      * @brief 현재 핀의 연결과 입력 판정에 사용되는 사각형을 지정합니다.
      * @param Min 사각형의 좌상단 좌표입니다.
      * @param Max 사각형의 우하단 좌표입니다.
+     * @param Anchor 처리에 사용할 앵커입니다.
      */
     void PinRect(ImVec2 Min, ImVec2 Max, ImVec2 Anchor);
+    /**
+     * @brief 핀 포인터아래 상태인지 확인합니다.
+     * @return 핀 포인터아래 조건을 만족하면 true입니다.
+     */
     bool IsPinHovered();
+    /**
+     * @brief 핀 호버 Visual를 설정합니다.
+     * @param Center 처리에 사용할 중심입니다.
+     * @param Radius 처리에 사용할 반경입니다.
+     * @param Color 처리에 사용할 색상입니다.
+     * @param Diamond Diamond 여부를 지정합니다.
+     */
     void SetPinHoverVisual(ImVec2 Center, float Radius, ImU32 Color, bool Diamond);
     /**
      * @brief 현재 핀 제출을 마치고 위치를 기록합니다.

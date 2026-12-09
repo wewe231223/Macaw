@@ -15,6 +15,7 @@
 
 namespace Engine {
 
+    /** @brief 바람 소스 컴포넌트 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
         /**

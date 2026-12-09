@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 수명 범위별 서브시스템 생성과 초기화 및 종료 순서를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Subsystem/FSubsystemCollection.h"
 #include "Engine/Subsystem/UGameInstanceSubsystem.h"
 #include "Engine/Subsystem/UWorldSubsystem.h"

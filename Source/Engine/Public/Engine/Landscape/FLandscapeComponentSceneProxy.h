@@ -28,29 +28,51 @@ namespace Engine {
      */
     std::shared_ptr<Asset::UStaticMesh> AcquireLandscapeGrid(Uint32 Quads, bool SetTessFlag = true, std::span<const Uint8> QuadHoleMasks = {});
 
-    /** @brief 셰이더로 홀을 잘라낼 수 있도록 두 면을 유지하면서 홀 쿼드의 대각선을 맞춥니다. */
+    /** @brief 셰이더로 홀을 잘라낼 수 있도록 두 면을 유지하면서 홀 쿼드의 대각선을 맞춥니다.
+     * @param Quads 처리에 사용할 사각형 목록입니다.
+     * @param QuadHoleMasks 처리에 사용할 사각형 구멍 마스크 목록입니다.
+     * @return 지형 Surface 격자입니다.
+     */
     std::shared_ptr<Asset::UStaticMesh> CreateLandscapeSurfaceGrid(Uint32 Quads, std::span<const Uint8> QuadHoleMasks);
 
+    /** @brief 지형 격자에 사용할 세부 수준의 정점과 인덱스 데이터를 담습니다. */
     struct FLandscapeGridLod {
+        /** @brief 사각형 목록 당 Side입니다. */
         Uint32 mQuadsPerSide{};
+        /** @brief 여러 사용자가 수명을 공유하는 메시 리소스입니다. */
         std::shared_ptr<Asset::UStaticMesh> mMesh{};
     };
 
     // 배열 인덱스가 LOD 번호입니다. 모든 메시가 같은 타일 크기를 덮습니다.
+    /** @brief 엔진에서 사용하는 지형 격자 LOD 목록의 타입 별칭입니다. */
     using FLandscapeGridLods = Core::TArray<FLandscapeGridLod>;
 
+    /**
+     * @brief 엔진에서 계산하거나 보관한 획득 지형 격자 LOD 목록을 반환합니다.
+     * @param BaseQuads 처리에 사용할 기준 사각형 목록입니다.
+     * @return 획득 지형 격자 LOD 목록입니다.
+     */
     std::shared_ptr<const FLandscapeGridLods> AcquireLandscapeGridLods(Uint32 BaseQuads);
 
+    /** @brief 높이맵에서 지형 타일에 대응하는 샘플 위치를 나타냅니다. */
     struct FLandscapeTileLocation {
+        /** @brief 지형 식별자입니다. */
         Core::FGuid mLandscapeId{};
+        /** @brief 타일 X입니다. */
         Int32 mTileX{};
+        /** @brief 타일 Y입니다. */
         Int32 mTileY{};
+        /** @brief 기준 사각형 목록입니다. */
         Uint32 mBaseQuads{};
     };
 
+    /** @brief 지형 지오메트리에서 비울 영역을 표시합니다. */
     struct FLandscapeHoleMask {
+        /** @brief 지형 구멍 마스크에서 사용하는 사각형 마스크 목록입니다. */
         Core::TArray<Uint8> mQuadMasks{};
+        /** @brief 사각형 목록 당 Side입니다. */
         Uint32 mQuadsPerSide{};
+        /** @brief 집합 테셀레이션 플래그 여부를 나타냅니다. */
         bool mSetTessFlag{true};
     };
 
@@ -95,11 +117,27 @@ namespace Engine {
          * @return 프록시가 보관하는 높이 인코딩의 참조입니다.
          */
         const Engine::FLandscapeHeightEncoding& GetHeightEncoding() const;
+        /**
+         * @brief 가중치 맵 데이터를 반환합니다.
+         * @return 가중치 맵 데이터에 대한 읽기 전용 참조입니다.
+         */
         const Engine::FLandscapeWeightmapData& GetWeightmapData() const;
 
         // nullptr이면 렌더러는 기존 기본 그리드를 사용합니다.
+        /**
+         * @brief 격자 LOD 목록을 반환합니다.
+         * @return 격자 LOD 목록의 주소입니다.
+         */
         const FLandscapeGridLods* GetGridLods() const { return mGridLods.get(); }
+        /**
+         * @brief 타일 위치를 반환합니다.
+         * @return 타일 위치에 대한 읽기 전용 참조입니다.
+         */
         const FLandscapeTileLocation& GetTileLocation() const { return mTileLocation; }
+        /**
+         * @brief 구멍 마스크를 반환합니다.
+         * @return 구멍 마스크에 대한 읽기 전용 참조입니다.
+         */
         const FLandscapeHoleMask& GetHoleMask() const { return mHoleMask; }
 
     private:
@@ -108,8 +146,11 @@ namespace Engine {
         FVector2 mHeightmapOrigin{}; ///< 텍스처 페이지 안의 타일 시작 텍셀 좌표입니다.
         Engine::FLandscapeHeightEncoding mHeightEncoding{}; ///< 셰이더가 높이를 복원할 때 사용하는 범위입니다.
         // 프록시가 공유 LOD 목록과 그 안의 메시를 참조하는 동안 수명을 유지합니다.
+        /** @brief 여러 사용자가 수명을 공유하는 격자 LOD 목록 리소스입니다. */
         std::shared_ptr<const FLandscapeGridLods> mGridLods{};
+        /** @brief 타일 위치입니다. */
         FLandscapeTileLocation mTileLocation{};
+        /** @brief 구멍 마스크입니다. */
         FLandscapeHoleMask mHoleMask{};
         Engine::FLandscapeWeightmapData mWeightmapData{}; ///< 프록시가 타일의 가중치 텍스처를 공유 소유합니다.
     };

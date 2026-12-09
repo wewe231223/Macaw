@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 수명 진행률에 따라 초기 크기에 적용할 배율을 계산합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleSizeMultiplyLife.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

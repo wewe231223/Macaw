@@ -19,6 +19,11 @@ namespace Engine {
             RequiresDeferredShading(Mode);
     }
 
+    /**
+     * @brief 엔진의 요구 목록 지연 셰이딩 동작을 처리합니다.
+     * @param Mode 처리에 사용할 모드입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool RequiresDeferredShading(Engine::EViewMode Mode) {
         return (Mode >= Engine::EViewMode::BaseColor && Mode <= Engine::EViewMode::ReceiveShadows) || Mode == Engine::EViewMode::SceneStencil;
     }

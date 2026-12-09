@@ -74,7 +74,16 @@ namespace Engine {
          */
         bool SetShadowResolutionScale(float Scale);
 
+        /**
+         * @brief 그림자 바이어스 모드를 반환합니다.
+         * @return 그림자 바이어스 모드입니다.
+         */
         Engine::EShadowBiasMode GetShadowBiasMode() const;
+        /**
+         * @brief 그림자 바이어스 모드를 설정합니다.
+         * @param Mode 처리에 사용할 모드입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetShadowBiasMode(Engine::EShadowBiasMode Mode);
 
         /**
@@ -156,6 +165,7 @@ namespace Engine {
         UPROPERTY(Edit, Serialize, Category = "Light", Getter = GetShadowResolutionScale, Setter = SetShadowResolutionScale)
         float mShadowResolutionScale{1.0f};
 
+        /** @brief 그림자 바이어스 모드입니다. */
         UPROPERTY(Edit, Serialize, Category = "Light", Getter = GetShadowBiasMode, Setter = SetShadowBiasMode)
         Engine::EShadowBiasMode mShadowBiasMode{Engine::EShadowBiasMode::Manual};
 

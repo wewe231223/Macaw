@@ -37,9 +37,11 @@ namespace Engine {
         UPROPERTY(Serialize)
         Int32 mKeyId{-1};
 
+        /** @brief 실수 커브키에 사용하는 시간입니다. */
         UPROPERTY(Edit, Serialize)
         float mTime{};
 
+        /** @brief 실수 커브키에 사용하는 값입니다. */
         UPROPERTY(Edit, Serialize)
         float mValue{};
 
@@ -49,9 +51,11 @@ namespace Engine {
         UPROPERTY(Edit, Serialize)
         Engine::ECurveInterpMode mInterpMode{Engine::ECurveInterpMode::Linear};
 
+        /** @brief Arrive 접선입니다. */
         UPROPERTY(Edit, Serialize)
         float mArriveTangent{};
 
+        /** @brief Leave 접선입니다. */
         UPROPERTY(Edit, Serialize)
         float mLeaveTangent{};
     };
@@ -68,7 +72,9 @@ namespace Engine {
 
         /**
          * @brief 정렬된 키 배열을 평가하며 범위 밖은 끝 키 값으로 고정합니다.
-         * @return 키가 없으면 0입니다.
+         * @param Keys 시간 오름차순으로 정렬된 키 배열입니다.
+         * @param Time 커브를 평가할 시간입니다.
+         * @return 지정한 시간의 커브 값이며 키가 없으면 0입니다.
          */
         float Evaluate(const Core::TArray<Engine::FFloatCurveKey>& Keys, float Time);
 
@@ -89,7 +95,9 @@ namespace Engine {
 
         /**
          * @brief 식별자로 키 인덱스를 찾습니다.
-         * @return 없으면 -1입니다.
+         * @param Keys 조회할 키 배열입니다.
+         * @param KeyId 찾으려는 키의 고유 식별자입니다.
+         * @return 일치하는 첫 키의 배열 인덱스이며 없으면 -1입니다.
          */
         Int32 FindKeyIndex(const Core::TArray<Engine::FFloatCurveKey>& Keys, Int32 KeyId);
 

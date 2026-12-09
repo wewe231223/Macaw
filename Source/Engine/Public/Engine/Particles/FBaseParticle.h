@@ -19,8 +19,10 @@ namespace Engine {
      */
     struct alignas(16) FBaseParticle {
     public:
+        /** @brief 기준 파티클에 적용되는 Old 위치 벡터입니다. */
         FVector mOldLocation{};
 
+        /** @brief 기준 파티클에 적용되는 위치 벡터입니다. */
         FVector mLocation{};
 
         /**
@@ -28,6 +30,7 @@ namespace Engine {
          */
         FVector mBaseVelocity{};
 
+        /** @brief 기준 파티클에 적용되는 속도 벡터입니다. */
         FVector mVelocity{};
 
         /**
@@ -35,10 +38,13 @@ namespace Engine {
          */
         FVector mBaseSize{};
 
+        /** @brief 기준 파티클에 사용하는 크기입니다. */
         FVector mSize{};
 
+        /** @brief 기준 파티클에 사용하는 색상입니다. */
         FVector4 mColor{};
 
+        /** @brief 기준 파티클에 사용하는 기본색입니다. */
         FVector4 mBaseColor{};
 
         /**
@@ -56,8 +62,10 @@ namespace Engine {
          */
         float mRotation{};
 
+        /** @brief 기준 회전 빈도입니다. */
         float mBaseRotationRate{};
 
+        /** @brief 회전 빈도입니다. */
         float mRotationRate{};
 
         /**
@@ -65,6 +73,7 @@ namespace Engine {
          */
         Uint32 mFlags{};
 
+        /** @brief 기준 파티클에 사용하는 여백입니다. */
         float mPadding[2]{};
     };
 
@@ -74,14 +83,23 @@ namespace Engine {
      * @brief FBaseParticle::mFlags의 상태 비트입니다.
      */
     namespace EParticleState {
+        /** @brief 파티클 상태에서 사용하는 Just Spawned 상수입니다. */
         inline constexpr Uint32 JustSpawned{0x02000000u};
+        /** @brief 파티클 상태에서 사용하는 Freeze 상수입니다. */
         inline constexpr Uint32 Freeze{0x04000000u};
+        /** @brief 파티클 상태에서 사용하는 무시 충돌 목록 상수입니다. */
         inline constexpr Uint32 IgnoreCollisions{0x08000000u};
+        /** @brief 파티클 상태에서 사용하는 Freeze 이동 상수입니다. */
         inline constexpr Uint32 FreezeTranslation{0x10000000u};
+        /** @brief 파티클 상태에서 사용하는 Freeze 회전 상수입니다. */
         inline constexpr Uint32 FreezeRotation{0x20000000u};
+        /** @brief 파티클 상태에서 사용하는 지연 충돌 목록 상수입니다. */
         inline constexpr Uint32 DelayCollisions{0x40000000u};
+        /** @brief 파티클 상태에서 사용하는 충돌 유무 Occurred 상수입니다. */
         inline constexpr Uint32 CollisionHasOccurred{0x80000000u};
+        /** @brief 파티클 상태에서 사용하는 마스크 상수입니다. */
         inline constexpr Uint32 Mask{0xFE000000u};
+        /** @brief 파티클 상태에서 사용하는 Counter 마스크 상수입니다. */
         inline constexpr Uint32 CounterMask{~Mask};
     }
 

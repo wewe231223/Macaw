@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 월드 충돌 지오메트리로 Recast 내비게이션 타일을 생성합니다.
+ * @ingroup Engine
+ */
+
 #include "Navigation/RecastNavMeshGenerator.h"
 
 #include "Core/Literals/AngleFunctions.h"
@@ -31,39 +37,110 @@
 
 namespace Engine {
 
+    /** @brief 내비게이션 빌드가 복셀화할 정점과 삼각형을 보관합니다. */
     struct FRecastNavMeshGenerator::FRecastGeometry {
+        /** @brief Recast 지오메트리에 사용하는 경계입니다. */
         FBox mBounds{};
+        /** @brief Recast 지오메트리에서 사용하는 정점 목록입니다. */
         Core::TArray<float> mVertices{};
+        /** @brief Recast 지오메트리에서 사용하는 인덱스 목록입니다. */
         Core::TArray<int> mIndices{};
+        /** @brief Recast 지오메트리에서 사용하는 Boundary 평면 목록입니다. */
         Core::TArray<FVector4> mBoundaryPlanes{};
     };
 
+    /** @brief 내비게이션 빌드 단계에서 사용할 Recast 높이장 데이터입니다. */
     struct FRecastNavMeshGenerator::FRecastHeightField {
+        /** @brief Recast 높이장에 사용하는 경계입니다. */
         FBox mBounds{};
+        /** @brief 로컬에서 월드로의 변환입니다. */
         FMatrix mLocalToWorld{};
+        /** @brief 월드에서 로컬로의 변환입니다. */
         FMatrix mWorldToLocal{};
+        /** @brief 데이터에 접근하는 포인터입니다. */
         const PhysicsRuntime::FHeightFieldData* mData{};
     };
 
+    /** @brief Recast 타일 생성에 필요한 에이전트 제약과 복셀화 설정입니다. */
     struct FRecastNavMeshGenerator::FRecastBuildSettings {
+        /** @brief Recast 빌드 설정에 사용하는 설정입니다. */
         rcConfig mConfig{};
+        /** @brief 에이전트 높이입니다. */
         float mAgentHeight{};
+        /** @brief 에이전트 반경입니다. */
         float mAgentRadius{};
+        /** @brief 타일 월드 크기입니다. */
         float mTileWorldSize{};
     };
 
+    /** @brief 충돌 지오메트리로 한 타일의 Detour 데이터를 생성합니다. */
     class FRecastNavMeshGenerator::FRecastTileGenerator {
     public:
+        /**
+         * @brief Recast 타일 생성기를 빌드합니다.
+         * @param Settings 처리에 사용할 설정입니다.
+         * @param Bounds 처리에 사용할 경계입니다.
+         * @param Geometry 처리에 사용할 지오메트리입니다.
+         * @param HeightFields 처리에 사용할 높이장 목록입니다.
+         * @param TileX 처리에 사용할 타일 X입니다.
+         * @param TileY 처리에 사용할 타일 Y입니다.
+         * @param NavMesh 처리에 사용할 내비게이션 메시입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool Build(const FRecastBuildSettings& Settings, const Core::TArray<FBox>& Bounds, const Core::TArray<FRecastGeometry>& Geometry, const Core::TArray<FRecastHeightField>& HeightFields, int TileX, int TileY, dtNavMesh& NavMesh, Core::FString& Error);
 
     private:
+        /**
+         * @brief Recast 타일 생성기의 겹침 목록 타일 동작을 처리합니다.
+         * @param Bounds 처리에 사용할 경계입니다.
+         * @param Config 처리에 사용할 설정입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool OverlapsTile(const FBox& Bounds, const rcConfig& Config);
+        /**
+         * @brief 점을 포함하는지 검사합니다.
+         * @param Box 처리에 사용할 상자입니다.
+         * @param Point 처리에 사용할 점입니다.
+         * @return 점을 포함하면 true입니다.
+         */
         static bool ContainsPoint(const FBox& Box, const FVector& Point);
+        /**
+         * @brief Inside 단색 상태인지 확인합니다.
+         * @param Point 처리에 사용할 점입니다.
+         * @param Shape 처리에 사용할 형상입니다.
+         * @return Inside 단색 조건을 만족하면 true입니다.
+         */
         static bool IsInsideSolid(const FVector& Point, const FRecastGeometry& Shape);
 
+        /**
+         * @brief Recast 타일 생성기의 필터 보행가능 Spans 동작을 처리합니다.
+         * @param Field 처리에 사용할 필드입니다.
+         * @param Bounds 처리에 사용할 경계입니다.
+         * @param Geometry 처리에 사용할 지오메트리입니다.
+         */
         static void FilterWalkableSpans(rcCompactHeightfield& Field, const Core::TArray<FBox>& Bounds, const Core::TArray<const FRecastGeometry*>& Geometry);
 
+        /**
+         * @brief Recast 타일 생성기의 Rasterize 지오메트리 동작을 처리합니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         * @param Config 처리에 사용할 설정입니다.
+         * @param Vertices 처리에 사용할 정점 목록입니다.
+         * @param Indices 처리에 사용할 인덱스입니다.
+         * @param Areas 처리에 사용할 영역 목록입니다.
+         * @param Solid 처리에 사용할 단색입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool RasterizeGeometry(rcContext& Context, const rcConfig& Config, const Core::TArray<float>& Vertices, const Core::TArray<int>& Indices, Core::TArray<unsigned char>& Areas, rcHeightfield& Solid);
+        /**
+         * @brief Recast 타일 생성기에서 계산하거나 보관한 Rasterize 높이장을 반환합니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         * @param Config 처리에 사용할 설정입니다.
+         * @param HeightField 처리에 사용할 높이장입니다.
+         * @param Areas 처리에 사용할 영역 목록입니다.
+         * @param Solid 처리에 사용할 단색입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool RasterizeHeightField(rcContext& Context, const rcConfig& Config, const FRecastHeightField& HeightField, Core::TArray<unsigned char>& Areas, rcHeightfield& Solid);
     };
 

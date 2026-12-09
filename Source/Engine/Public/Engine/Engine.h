@@ -203,6 +203,7 @@ namespace Engine {
          * @param Replacement 교체 후 월드 핸들을 받을 출력 값입니다.
          * @param Error 실패 원인을 기록할 출력 문자열입니다.
          * @return 전환 처리에 성공하면 true이며 새 핸들은 Replacement에 기록합니다.
+         * @param RequireActiveCamera 요구 활성 카메라 여부를 지정합니다.
          */
         bool ProcessSceneTransition(Engine::FWorldHandle Source, Engine::FWorldHandle& Replacement, Core::FString& Error, bool RequireActiveCamera = true);
 
@@ -254,12 +255,40 @@ namespace Engine {
         Engine::FWorldContext* FindContext(Engine::FWorldHandle Handle) const;
 
 		// 컨텍스트 내부 월드를 지정한 장면으로 교체하고 이전 월드를 완전히 정리
+		/**
+		 * @brief 엔진에서 계산하거나 보관한 전환 컨텍스트 대상 장면을 반환합니다.
+		 * @param Context 처리에 사용할 컨텍스트입니다.
+		 * @param ScenePath 처리에 사용할 장면 경로입니다.
+		 * @param PlayerStartTag 처리에 사용할 플레이어 시작점 태그입니다.
+		 * @param RequireActiveCamera 요구 활성 카메라 여부를 지정합니다.
+		 * @param RestorePaused 복원 일시 정지 여부를 지정합니다.
+		 * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+		 * @return 요청한 작업을 처리했으면 true입니다.
+		 */
 		bool TransitionContextToScene(Engine::FWorldContext& Context, const Core::FString& ScenePath, const Core::FString& PlayerStartTag, bool RequireActiveCamera, bool RestorePaused, Core::FString& Error);
 
 		// 점진적 로딩이 완료된 월드를 컨텍스트에 장착하고 실행 시작
+		/**
+		 * @brief 엔진에서 계산하거나 보관한 Complete 로딩된장면 컨텍스트를 반환합니다.
+		 * @param Context 처리에 사용할 컨텍스트입니다.
+		 * @param LoadedContext 소유권을 전달할 로드된 컨텍스트 객체입니다.
+		 * @param ScenePath 처리에 사용할 장면 경로입니다.
+		 * @param PlayerStartTag 처리에 사용할 플레이어 시작점 태그입니다.
+		 * @param RequireActiveCamera 요구 활성 카메라 여부를 지정합니다.
+		 * @param RestorePaused 복원 일시 정지 여부를 지정합니다.
+		 * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+		 * @return 요청한 작업을 처리했으면 true입니다.
+		 */
 		bool CompleteLoadedSceneContext(Engine::FWorldContext& Context, std::unique_ptr<Engine::FWorldContext> LoadedContext, const Core::FString& ScenePath, const Core::FString& PlayerStartTag, bool RequireActiveCamera, bool RestorePaused, Core::FString& Error);
 
 		// 전환 실패 시 직전 씬을 다시 로드해 복구를 시도
+		/**
+		 * @brief 복원 이전 장면 작업을 시도합니다.
+		 * @param Context 처리에 사용할 컨텍스트입니다.
+		 * @param WorldType 처리에 사용할 월드 타입입니다.
+		 * @param PreviousScenePath 처리에 사용할 이전 장면 경로입니다.
+		 * @return 요청한 작업을 처리했으면 true입니다.
+		 */
 		bool TryRestorePreviousScene(Engine::FWorldContext& Context, Engine::EWorldType WorldType, const Core::FString& PreviousScenePath);
 
         /**
@@ -307,6 +336,7 @@ namespace Engine {
         Uint64 mWorldGeneration{};
 
 		// 프레임당 한 번씩 증가하는 엔진 틱 카운터
+		/** @brief 프레임 단계 Counter입니다. */
 		Uint64 mFrameStepCounter{};
 
         /**

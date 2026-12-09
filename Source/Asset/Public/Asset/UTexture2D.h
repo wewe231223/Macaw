@@ -26,9 +26,13 @@ namespace DirectX {
 namespace Asset {
     class FAssetManager;
 
+    /** @brief 정규화된 UV 좌표가 텍스처 범위를 벗어났을 때 샘플링할 방식을 구분합니다. */
     enum class ETextureAddressMode : Uint32 {
+        /** @brief 정규화 범위를 넘어선 텍스처 좌표를 주기적으로 반복합니다. */
         Wrap,
+        /** @brief 범위를 벗어난 텍스처 좌표를 가장자리로 제한합니다. */
         Clamp,
+        /** @brief 정규화 범위를 넘을 때마다 텍스처 좌표를 반전해 반복합니다. */
         Mirror
     };
 
@@ -88,7 +92,15 @@ namespace Asset {
          * @return 객체가 보유한 데이터의 참조이며 소유 객체의 수명 동안 유효합니다.
          */
         const Core::TArray<Uint8>& GetDDSData() const;
+        /**
+         * @brief 에디터 레이어 데이터를 반환합니다.
+         * @return 에디터 레이어 데이터에 대한 읽기 전용 참조입니다.
+         */
         const Core::FString& GetEditorLayerData() const;
+        /**
+         * @brief 에디터 레이어 데이터를 설정합니다.
+         * @param Data 처리에 사용할 데이터입니다.
+         */
         void SetEditorLayerData(Core::FString Data);
 
         /**
@@ -155,10 +167,33 @@ namespace Asset {
          */
         bool SetSRGB(bool SRGB);
 
+        /**
+         * @brief 주소 U를 반환합니다.
+         * @return 주소 U입니다.
+         */
         Asset::ETextureAddressMode GetAddressU() const;
+        /**
+         * @brief 주소 V를 반환합니다.
+         * @return 주소 V입니다.
+         */
         Asset::ETextureAddressMode GetAddressV() const;
+        /**
+         * @brief 주소 모드 목록을 설정합니다.
+         * @param U U축 값입니다.
+         * @param V V축 값입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetAddressModes(Asset::ETextureAddressMode U, Asset::ETextureAddressMode V);
+        /**
+         * @brief 머티리얼 샘플러를 생성합니다.
+         * @param Device 처리에 사용할 장치입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool CreateMaterialSampler(ID3D11Device* Device);
+        /**
+         * @brief 머티리얼 샘플러를 반환합니다.
+         * @return 머티리얼 샘플러의 주소입니다.
+         */
         ID3D11SamplerState* GetMaterialSampler() const;
 
         /**
@@ -237,8 +272,13 @@ namespace Asset {
         std::size_t GetResourceBytes() const;
 
     private:
+        /** @brief 에셋 관리자에서 텍스처 2 D의 내부 상태에 접근할 수 있도록 허용합니다. */
         friend class Asset::FAssetManager;
 
+        /**
+         * @brief 텍스처 2 D의 Swap 이미지 데이터 동작을 처리합니다.
+         * @param Other 처리에 사용할 Other입니다.
+         */
         void SwapImageData(Asset::UTexture2D& Other);
 
         /**
@@ -354,6 +394,7 @@ namespace Asset {
          * @brief 밉 레벨과 형식을 유지하기 위해 보존한 DDS 이미지 바이트입니다.
          */
         Core::TArray<Uint8> mDDSData{};
+        /** @brief 텍스처 2 D에 사용하는 에디터 레이어 데이터 문자열입니다. */
         Core::FString mEditorLayerData{};
 
         /**
@@ -361,8 +402,11 @@ namespace Asset {
          */
         UPROPERTY(Edit, Serialize, Category = "Settings", Getter = IsSRGB, Setter = SetSRGB)
         bool mSRGB{true};
+        /** @brief 주소 U입니다. */
         Asset::ETextureAddressMode mAddressU{};
+        /** @brief 주소 V입니다. */
         Asset::ETextureAddressMode mAddressV{};
+        /** @brief 머티리얼 샘플러입니다. */
         Microsoft::WRL::ComPtr<ID3D11SamplerState> mMaterialSampler{};
 
         /**

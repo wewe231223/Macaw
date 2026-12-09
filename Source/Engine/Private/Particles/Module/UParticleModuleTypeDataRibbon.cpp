@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 리본 폭과 연결 방식에 필요한 렌더링 구성을 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleTypeDataRibbon.h"
 #include "Engine/Particles/FParticleRibbonEmitterInstance.h"
 

@@ -74,6 +74,7 @@ namespace Renderer {
 
         /**
          * @brief GPU 파이프라인에 적용된 가장 최근 셰이더 리비전을 반환합니다.
+         * @return 셰이더 리비전입니다.
          */
         Uint64 GetShaderRevision() const;
 
@@ -111,6 +112,7 @@ namespace Renderer {
          */
         bool mWritesGBuffer{};
 
+        /** @brief 채우기 모드입니다. */
         D3D11_FILL_MODE mFillMode{D3D11_FILL_SOLID};
 
         /**

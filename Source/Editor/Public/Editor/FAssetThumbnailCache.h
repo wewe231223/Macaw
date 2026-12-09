@@ -75,8 +75,11 @@ namespace Editor {
              */
             Uint64 mLastUsed{};
 
+            /** @brief 마지막 Checked입니다. */
             Uint64 mLastChecked{};
+            /** @brief 파일 시간입니다. */
             std::filesystem::file_time_type mFileTime{};
+            /** @brief 내장된 여부를 나타냅니다. */
             bool mEmbedded{};
 
             /**
@@ -152,12 +155,18 @@ namespace Editor {
 
     public:
 
+        /**
+         * @brief 에셋 썸네일 캐시의 지원 동작을 처리합니다.
+         * @param Type 처리에 사용할 타입입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool Supports(Asset::EAssetType Type);
 
         /**
          * @brief 이전 프레임의 임시 캡처를 정리하고 대기 중인 썸네일 요청을 처리합니다.
          */
         void BeginFrame();
+        /** @brief 저장된 썸네일 목록을 남은 항목을 처리합니다. */
         void FlushSavedThumbnails();
 
         /**
@@ -172,7 +181,17 @@ namespace Editor {
          * @return 캐시 소유의 네이티브 텍스처 핸들이며 아직 없으면 nullptr입니다.
          */
         void* GetThumbnail(const std::filesystem::path& Path, Asset::EAssetType Type);
+        /**
+         * @brief 텍스처 썸네일을 반환합니다.
+         * @param Guid 처리에 사용할 GUID입니다.
+         * @return 텍스처 썸네일의 주소입니다.
+         */
         void* GetTextureThumbnail(const Core::FGuid& Guid);
+        /**
+         * @brief 텍스처 경로를 반환합니다.
+         * @param Guid 처리에 사용할 GUID입니다.
+         * @return 텍스처 경로입니다.
+         */
         std::filesystem::path GetTexturePath(const Core::FGuid& Guid);
 
         /**
@@ -211,10 +230,34 @@ namespace Editor {
          */
         static std::size_t MaterialSignature(const Asset::UMaterial* Material);
 
+        /**
+         * @brief 에셋 썸네일 캐시의 대기열 저장된 썸네일 동작을 처리합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Type 처리에 사용할 타입입니다.
+         */
         void QueueSavedThumbnail(const std::filesystem::path& Path, Asset::EAssetType Type);
+        /** @brief 다음 썸네일을 저장합니다. */
         void SaveNextThumbnail();
+        /**
+         * @brief 캡처를 교체합니다.
+         * @param Thumbnail 처리한 썸네일을 기록할 인수입니다.
+         * @param Capture 소유권을 전달할 캡처 객체입니다.
+         */
         void ReplaceCapture(FThumbnail& Thumbnail, std::unique_ptr<Viewer::FViewerCapture> Capture);
+        /**
+         * @brief 내장된 썸네일을 읽어 들입니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Type 처리에 사용할 타입입니다.
+         * @return 호출자가 소유권을 받는 내장된 썸네일 객체입니다.
+         */
         std::unique_ptr<Viewer::FViewerCapture> LoadEmbeddedThumbnail(const std::filesystem::path& Path, Asset::EAssetType Type) const;
+        /**
+         * @brief 에셋 썸네일 캐시에서 계산하거나 보관한 캡처 썸네일을 반환합니다.
+         * @param Pending 처리에 사용할 대기 중인입니다.
+         * @param Object 처리에 사용할 객체입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 호출자가 소유권을 받는 캡처 썸네일 객체입니다.
+         */
         std::unique_ptr<Viewer::FViewerCapture> CaptureThumbnail(const FPendingThumbnail& Pending, CoreUObject::UObject* Object, Core::FString& Error);
 
         /**
@@ -231,6 +274,7 @@ namespace Editor {
          * @param Object 외부에서 수명을 보장하는 에셋 객체입니다.
          * @param Type 처리할 에셋 또는 노드 종류입니다.
          * @return 현재 에셋 내용의 변경 비교용 해시입니다.
+         * @param Path 작업 대상 경로입니다.
          */
         std::size_t AssetSignature(const std::filesystem::path& Path, CoreUObject::UObject* Object, Asset::EAssetType Type);
 
@@ -239,6 +283,7 @@ namespace Editor {
          * @param Pending 현재 처리할 썸네일 요청입니다.
          * @param Error 실패 원인을 기록할 출력 문자열입니다.
          * @return 촬영 콘텐츠를 준비했으면 true이며 실패 원인은 Error에 기록합니다.
+         * @param Object 처리한 객체를 기록할 인수입니다.
          */
         bool BindCaptureAsset(const FPendingThumbnail& Pending, CoreUObject::UObject* Object, Core::FString& Error);
 
@@ -260,6 +305,7 @@ namespace Editor {
 
     private:
 
+        /** @brief 카탈로그입니다. */
         Editor::FEditorAssetCatalog& mCatalog;
 
         /**
@@ -282,6 +328,7 @@ namespace Editor {
          */
         std::unique_ptr<Asset::UMaterial> mDefaultMaterial{};
 
+        /** @brief 에셋 썸네일 캐시에서 수명을 관리하는 캡처 머티리얼 객체입니다. */
         std::unique_ptr<Asset::UMaterial> mCaptureMaterial{};
 
         /**
@@ -293,12 +340,14 @@ namespace Editor {
          * @brief 에셋 키별 촬영 이미지와 요청 상태입니다.
          */
         Core::TMap<Core::FString, FThumbnail> mThumbnails{};
+        /** @brief 텍스처 경로 목록 항목을 키로 조회하는 매핑입니다. */
         Core::TMap<Core::FGuid, std::filesystem::path, Core::FGuidHash> mTexturePaths{};
 
         /**
          * @brief 아직 촬영이 완료되지 않은 썸네일 요청 큐입니다.
          */
         std::deque<FPendingThumbnail> mRequests{};
+        /** @brief 저장된 썸네일 목록 항목을 키로 조회하는 매핑입니다. */
         Core::TMap<std::filesystem::path, std::pair<Asset::EAssetType, std::filesystem::file_time_type>> mSavedThumbnails{};
 
         /**

@@ -23,8 +23,14 @@
 
 namespace Asset {
 
+    /** @brief 스켈레탈 메시 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
+        /**
+         * @brief 스켈레탈 메시의 포함 경계 동작을 처리합니다.
+         * @param Bounds 처리한 경계를 기록할 인수입니다.
+         * @param IncludedBounds 처리에 사용할 Included 경계입니다.
+         */
         void IncludeBounds(std::optional<FBox>& Bounds, const FBox& IncludedBounds) {
             if (Bounds.has_value()) {
                 Bounds->mMinimum = Bounds->mMinimum.Min(IncludedBounds.mMinimum);

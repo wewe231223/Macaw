@@ -45,21 +45,35 @@ namespace Engine {
         GENERATED_BODY()
 
     private:
+        /** @brief 물리 갱신 뒤 실행할 컴포넌트 틱을 연결합니다. */
         class FPostPhysicsTick final : public Engine::FTickFunction {
         public:
+            /**
+             * @brief 전달받은 대상 정보로 이후 물리 프레임 갱신을 초기화합니다.
+             * @param Target 처리에 사용할 대상입니다.
+             */
             explicit FPostPhysicsTick(Engine::USkeletalMeshComponent& Target);
 
         private:
+            /**
+             * @brief 이 Tick의 등록과 실행 조건을 확인할 대상 객체를 반환합니다.
+             * @return 대상의 주소입니다.
+             */
             const CoreUObject::UObject* GetTarget() const override;
             void ExecuteTick(float DeltaTime) override;
 
         private:
+            /** @brief 이후 물리 프레임 갱신에 사용하는 대상입니다. */
             Engine::USkeletalMeshComponent& mTarget;
         };
 
+        /** @brief 래그돌에서 본과 연결된 물리 바디의 정보를 보관합니다. */
         struct FArticulatedBody {
+            /** @brief Articulated 바디에서 수명을 관리하는 인스턴스 객체입니다. */
             std::unique_ptr<PhysicsRuntime::FBodyInstance> mInstance{};
+            /** @brief 블렌딩 가중치입니다. */
             float mBlendWeight{1.0f};
+            /** @brief 시뮬레이션 가능 여부를 나타냅니다. */
             bool mCanSimulate{};
         };
 
@@ -167,10 +181,14 @@ namespace Engine {
          */
         bool SetPhysicsAssetOverride(const Core::FString& Path);
 
-        /** @brief 메시가 뼈별 바디나 메시 전체 바디로 물리 충돌을 만드는지 반환합니다. */
+        /** @brief 메시가 뼈별 바디나 메시 전체 바디로 물리 충돌을 만드는지 반환합니다.
+         * @return 충돌 활성화되어 있으면 true입니다.
+         */
         bool IsCollisionEnabled() const;
 
-        /** @brief 메시의 표시를 유지하며 물리 충돌을 켜거나 끄고 물리 상태를 다시 만듭니다. */
+        /** @brief 메시의 표시를 유지하며 물리 충돌을 켜거나 끄고 물리 상태를 다시 만듭니다.
+         * @param Enabled 이 기능의 활성화 여부입니다.
+         */
         void SetCollisionEnabled(bool Enabled);
 
         /**
@@ -193,14 +211,59 @@ namespace Engine {
          * @param[in] Simulate true이면 물리로 움직이고, false이면 키네마틱으로 애니메이션을 따라갑니다.
          */
         void SetAllBodiesSimulatePhysics(bool Simulate);
+        /**
+         * @brief 바디 시뮬레이션 물리를 설정합니다.
+         * @param BoneName 처리에 사용할 본 이름입니다.
+         * @param Simulate 시뮬레이션 여부를 지정합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetBodySimulatePhysics(const Core::FString& BoneName, bool Simulate);
+        /**
+         * @brief 전체 바디 목록 아래 시뮬레이션 물리를 설정합니다.
+         * @param BoneName 처리에 사용할 본 이름입니다.
+         * @param Simulate 시뮬레이션 여부를 지정합니다.
+         * @param IncludeSelf Self를 포함할지 지정합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetAllBodiesBelowSimulatePhysics(const Core::FString& BoneName, bool Simulate, bool IncludeSelf = true);
+        /**
+         * @brief 바디 Simulating 물리 상태인지 확인합니다.
+         * @param BoneName 처리에 사용할 본 이름입니다.
+         * @return 바디 Simulating 물리 조건을 만족하면 true입니다.
+         */
         bool IsBodySimulatingPhysics(const Core::FString& BoneName) const;
 
+        /**
+         * @brief 바디 물리 블렌딩 가중치를 설정합니다.
+         * @param BoneName 처리에 사용할 본 이름입니다.
+         * @param Weight 처리에 사용할 가중치입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetBodyPhysicsBlendWeight(const Core::FString& BoneName, float Weight);
+        /**
+         * @brief 전체 바디 목록 아래 물리 블렌딩 가중치를 설정합니다.
+         * @param BoneName 처리에 사용할 본 이름입니다.
+         * @param Weight 처리에 사용할 가중치입니다.
+         * @param IncludeSelf Self를 포함할지 지정합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetAllBodiesBelowPhysicsBlendWeight(const Core::FString& BoneName, float Weight, bool IncludeSelf = true);
 
+        /**
+         * @brief 충격량 대상 바디를 추가합니다.
+         * @param BoneName 처리에 사용할 본 이름입니다.
+         * @param Impulse 처리에 사용할 충격량입니다.
+         * @param VelocityChange 속도 변경 여부를 지정합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool AddImpulseToBody(const Core::FString& BoneName, const FVector& Impulse, bool VelocityChange = false);
+        /**
+         * @brief 충격량 위치의 위치 대상 바디를 추가합니다.
+         * @param BoneName 처리에 사용할 본 이름입니다.
+         * @param Impulse 처리에 사용할 충격량입니다.
+         * @param Location 처리에 사용할 위치입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool AddImpulseAtLocationToBody(const Core::FString& BoneName, const FVector& Impulse, const FVector& Location);
 
         /**
@@ -585,9 +648,30 @@ namespace Engine {
          */
         bool ShouldSimulateBodies() const;
 
+        /**
+         * @brief Animate 물리 포즈가 필요한 시점인지 확인합니다.
+         * @return Animate 물리 포즈 조건을 만족하면 true입니다.
+         */
         bool ShouldAnimatePhysicsPose() const;
+        /**
+         * @brief 물리 바디 인덱스를 찾습니다.
+         * @param BoneName 처리에 사용할 본 이름입니다.
+         * @return 물리 바디 인덱스입니다.
+         */
         Index_t FindPhysicsBodyIndex(const Core::FString& BoneName) const;
+        /**
+         * @brief 물리 바디 목록 Below를 찾습니다.
+         * @param BoneName 처리에 사용할 본 이름입니다.
+         * @param IncludeSelf Self를 포함할지 지정합니다.
+         * @return 물리 바디 목록 Below입니다.
+         */
         Core::TArray<Index_t> FindPhysicsBodiesBelow(const Core::FString& BoneName, bool IncludeSelf) const;
+        /**
+         * @brief 바디 시뮬레이션을 설정합니다.
+         * @param Body 처리에 사용할 바디입니다.
+         * @param Simulate 시뮬레이션 여부를 지정합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetBodySimulation(FArticulatedBody& Body, bool Simulate);
 
         /**
@@ -601,6 +685,10 @@ namespace Engine {
          */
         void UpdateKinematicBonesToAnim();
 
+        /**
+         * @brief Assigned 물리 에셋 경로를 반환합니다.
+         * @return Assigned 물리 에셋 경로에 대한 읽기 전용 참조입니다.
+         */
         const Core::FString& GetAssignedPhysicsAssetPath() const;
 
         /**
@@ -781,7 +869,9 @@ namespace Engine {
          * @note 바디는 userData가 주소를 가리키므로 포인터로 보관합니다.
          */
         Core::TArray<FArticulatedBody> mBodies{};
+        /** @brief 스켈레탈 메시 컴포넌트에서 사용하는 Unblended 로컬 포즈 목록입니다. */
         Core::TArray<FMatrix> mUnblendedLocalPose{};
+        /** @brief 이후 물리 프레임 갱신입니다. */
         FPostPhysicsTick mPostPhysicsTick{*this};
 
         /**

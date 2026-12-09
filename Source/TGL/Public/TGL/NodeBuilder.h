@@ -40,6 +40,7 @@ namespace TGL {
          * @brief 입출력 핀 이름과 아이콘이 들어가도록 노드 너비를 반영합니다.
          * @param Input 입력 핀 표시 이름입니다.
          * @param Output 출력 핀 표시 이름이며 없으면 nullptr입니다.
+         * @param DefaultValue 처리에 사용할 기본 값입니다.
          */
         void FitPins(const char* Input, const char* Output = nullptr, const char* DefaultValue = nullptr);
 
@@ -47,8 +48,14 @@ namespace TGL {
          * @brief 속성 이름·값 열의 최대 너비를 갱신합니다.
          * @param Label UI 항목의 표시 이름입니다.
          * @param Value 표시·비교하거나 적용할 값입니다.
+         * @param ValuePadding 처리에 사용할 값 여백입니다.
          */
         void FitProperty(const char* Label, const char* Value, float ValuePadding = 0.0f);
+        /**
+         * @brief 노드 생성기의 맞추기 열 목록 동작을 처리합니다.
+         * @param InputMinimum 처리에 사용할 입력 최소입니다.
+         * @param OutputMinimum 처리에 사용할 출력 최소입니다.
+         */
         void FitColumns(float InputMinimum, float OutputMinimum);
 
         /**
@@ -73,6 +80,8 @@ namespace TGL {
          * @param[in] Label 핀 이름입니다.
          * @param[in] Connected 연결되어 있으면 아이콘을 채웁니다.
          * @param[in] Color 핀 아이콘 색입니다.
+         * @param DefaultValue 처리에 사용할 기본 값입니다.
+         * @param Transition 전환 여부를 지정합니다.
          */
         void InputPin(TGL::Canvas::PinId Id, const char* Label, bool Connected, const ImVec4& Color, const char* DefaultValue = nullptr, bool Transition = false);
 
@@ -83,6 +92,7 @@ namespace TGL {
          * @param[in] Connected 연결되어 있으면 아이콘을 채웁니다.
          * @param[in] Color 핀 아이콘 색입니다.
          * @param[in] SameLine 바로 앞 입력 핀과 같은 줄에 놓으려면 true입니다.
+         * @param Transition 전환 여부를 지정합니다.
          */
         void OutputPin(TGL::Canvas::PinId Id, const char* Label, bool Connected, const ImVec4& Color, bool SameLine, bool Transition = false);
 
@@ -111,7 +121,18 @@ namespace TGL {
          */
         void BeginPropertyInput(const char* Label) const;
 
+        /**
+         * @brief 미리 보기를 그립니다.
+         * @param Texture 처리에 사용할 텍스처입니다.
+         * @param Placeholder 처리에 사용할 Placeholder입니다.
+         * @param Size 처리에 사용할 크기입니다.
+         * @param AlignRight Align 오른쪽 여부를 지정합니다.
+         */
         void DrawPreview(ImTextureID Texture, const char* Placeholder, float Size, bool AlignRight) const;
+        /**
+         * @brief 고급 Options를 그립니다.
+         * @param Open 열기 여부를 지정합니다.
+         */
         void DrawAdvancedOptions(bool& Open) const;
 
         /**
@@ -140,6 +161,13 @@ namespace TGL {
 
     private:
 
+        /**
+         * @brief 핀 행을 시작합니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         * @param Kind 처리에 사용할 Kind입니다.
+         * @param Width 처리에 사용할 너비입니다.
+         * @return 시작 핀 행입니다.
+         */
         ImVec2 BeginPinRow(TGL::Canvas::PinId Id, TGL::Canvas::PinKind Kind, float Width) const;
 
         /**
@@ -147,6 +175,8 @@ namespace TGL {
          * @param[in] Kind 핀의 입력 또는 출력 방향입니다.
          * @param[in] Connected 연결되어 있으면 아이콘을 채웁니다.
          * @param[in] Color 아이콘 색입니다.
+         * @param Anchor 처리에 사용할 앵커입니다.
+         * @param Transition 전환 여부를 지정합니다.
          */
         void PinIcon(ImVec2 Anchor, TGL::Canvas::PinKind Kind, bool Connected, const ImVec4& Color, bool Transition) const;
 
@@ -166,8 +196,11 @@ namespace TGL {
          * @brief 속성 값 열의 계산된 픽셀 너비입니다.
          */
         float mValueWidth{};
+        /** @brief 입력 너비입니다. */
         float mInputWidth{};
+        /** @brief 출력 너비입니다. */
         float mOutputWidth{};
+        /** @brief 출력 공간입니다. */
         float mOutputSpace{};
 
         /**

@@ -57,19 +57,24 @@ namespace CoreUObject {
         std::size_t operator()(const CoreUObject::FObjectHandle& Handle) const;
     };
 
+    /** @brief 객체 핸들 내부 관련 타입과 연산을 묶습니다. */
     namespace ObjectHandlePrivate {
 
+        /** @brief 객체 참조를 키로 사용하는 컨테이너의 해시 타입을 선택합니다. */
         template <typename Key>
         struct TObjectHashType;
 
+        /** @brief 객체 참조를 키로 사용하는 컨테이너의 해시 타입을 선택합니다. */
         template <>
         struct TObjectHashType<CoreUObject::FObjectHandle> {
         public:
+            /** @brief 객체 해시 타입에서 사용하는 타입 별칭입니다. */
             using Type = CoreUObject::FObjectHandleHash;
         };
 
     }
 
+    /** @brief 코어 U 객체에서 사용하는 객체 해시 맵의 타입 별칭입니다. */
     template <typename Key, typename Value>
     using ObjectHashMap = Core::TMap<Key, Value, typename CoreUObject::ObjectHandlePrivate::TObjectHashType<Key>::Type>;
 

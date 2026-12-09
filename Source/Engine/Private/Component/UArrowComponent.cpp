@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 컴포넌트 방향을 보여 주는 화살표의 화면 표시를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Component/UArrowComponent.h"
 #include "Core/Math/FBox.h"
 #include "Engine/FPrimitiveDrawInterface.h"

@@ -22,6 +22,7 @@ namespace PhysicsRuntime {
      * @brief 장면 생성에 쓰는 충돌 필터와 접촉 수집 설정입니다.
      */
     namespace {
+        /** @brief 물리 장면에서 사용하는 로컬 로그 카테고리입니다. */
         DEFINE_LOG_CATEGORY_STATIC(LogPhysics, Log, All);
 
         /**
@@ -36,6 +37,9 @@ namespace PhysicsRuntime {
 
         /**
          * @brief 충돌 그룹 안의 바디 쌍을 하나의 키로 만듭니다. 순서와 상관없이 같은 키가 나옵니다.
+         * @param A 처리에 사용할 A입니다.
+         * @param B 처리에 사용할 B입니다.
+         * @return Pair 키입니다.
          */
         Uint64 MakePairKey(physx::PxU32 A, physx::PxU32 B) {
             return (static_cast<Uint64>(std::min(A, B)) << 32) | static_cast<Uint64>(std::max(A, B));
@@ -362,12 +366,23 @@ namespace PhysicsRuntime {
     namespace {
 
         // 구 쓸기에서 Block 응답 형상만 받고 제외 조건에 맞는 바디는 거릅니다.
+        /** @brief 구 스윕 질의에서 후보 충돌 형상을 걸러냅니다. */
         class FSphereSweepFilter final : public physx::PxQueryFilterCallback {
         public:
+            /**
+             * @brief 전달받은 필요 무시 정보로 구 스윕 필터를 초기화합니다.
+             * @param ShouldIgnore 처리에 사용할 필요 무시입니다.
+             */
             explicit FSphereSweepFilter(const PhysicsRuntime::FIgnoreBodyPredicate& ShouldIgnore)
                 : mShouldIgnore{ShouldIgnore} {
             }
 
+            /**
+             * @brief 구 스윕 필터에서 계산하거나 보관한 pre 필터를 반환합니다.
+             * @param Shape 처리에 사용할 형상입니다.
+             * @param Actor 처리에 사용할 액터입니다.
+             * @return pre 필터입니다.
+             */
             physx::PxQueryHitType::Enum preFilter(const physx::PxFilterData&, const physx::PxShape* Shape, const physx::PxRigidActor* Actor, physx::PxHitFlags&) override {
                 if (Shape == nullptr || Actor == nullptr) {
                     return physx::PxQueryHitType::eNONE;
@@ -383,11 +398,16 @@ namespace PhysicsRuntime {
                 return static_cast<PhysicsRuntime::ECollisionResponse>(Shape->getQueryFilterData().word0) == PhysicsRuntime::ECollisionResponse::Block ? physx::PxQueryHitType::eTOUCH : physx::PxQueryHitType::eNONE;
             }
 
+            /**
+             * @brief 구 스윕 필터에서 계산하거나 보관한 이후 필터를 반환합니다.
+             * @return 이후 필터입니다.
+             */
             physx::PxQueryHitType::Enum postFilter(const physx::PxFilterData&, const physx::PxQueryHit&) override {
                 return physx::PxQueryHitType::eNONE;
             }
 
         private:
+            /** @brief 필요 무시입니다. */
             const PhysicsRuntime::FIgnoreBodyPredicate& mShouldIgnore;
         };
 

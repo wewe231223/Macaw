@@ -83,17 +83,29 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 파티클 모듈 충돌을 기본 초기 상태로 구성합니다. */
         UParticleModuleCollision();
 
+        /** @brief 파티클 모듈 충돌의 수명을 종료합니다. */
         ~UParticleModuleCollision() override;
 
     public:
         void Spawn(Engine::FParticleEmitterInstance& Owner, Int32 Offset, float SpawnTime, Engine::FBaseParticle& Particle) const override;
 
+        /**
+         * @brief 매 프레임 살아 있는 파티클을 갱신합니다. IsUpdateModule()이 true일 때만 불립니다.
+         * @param Owner 처리에 사용할 소유자입니다.
+         * @param Offset 처리에 사용할 오프셋입니다.
+         * @param DeltaTime 이전 갱신 이후 경과한 시간입니다. 단위는 초입니다.
+         */
         void Update(Engine::FParticleEmitterInstance& Owner, Int32 Offset, float DeltaTime) const override;
 
         void BakeDistributions() override;
 
+        /**
+         * @brief 파티클마다 필요한 페이로드 크기(바이트)입니다.
+         * @return 필수 바이트입니다.
+         */
         Uint32 RequiredBytes() const override;
 
     private:
@@ -109,6 +121,7 @@ namespace Engine {
         UPROPERTY(Edit, Serialize, Category = "Collision")
         Engine::FFloatDistribution mFriction{};
 
+        /** @brief 회전 감쇠입니다. */
         UPROPERTY(Edit, Serialize, Category = "Collision")
         Engine::FFloatDistribution mRotationDamping{};
 
@@ -124,6 +137,7 @@ namespace Engine {
         UPROPERTY(Edit, Serialize, Category = "Collision")
         Int32 mMaxCollisions{3};
 
+        /** @brief Completion Option입니다. */
         UPROPERTY(Edit, Serialize, Category = "Collision")
         Engine::EParticleCollisionComplete mCompletionOption{Engine::EParticleCollisionComplete::Kill};
 

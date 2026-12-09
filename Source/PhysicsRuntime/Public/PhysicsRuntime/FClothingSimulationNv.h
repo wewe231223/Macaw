@@ -18,6 +18,12 @@
 
 #include <array>
 
+/**
+ * @namespace nv
+ * @brief 천 시뮬레이션에 사용하는 외부 NVIDIA 타입의 최상위 네임스페이스입니다.
+ */
+
+/** @brief NvCloth 시뮬레이션에 사용하는 외부 솔버, 패브릭과 팩터리 타입입니다. */
 namespace nv::cloth {
     class Cloth;
     class ClothMeshQuadifier;
@@ -433,6 +439,10 @@ namespace PhysicsRuntime {
 
     private:
 
+        /**
+         * @brief 천 시뮬레이션 Nv의 Solve 동작을 처리합니다.
+         * @param DeltaTime 이전 갱신 이후 경과한 시간입니다. 단위는 초입니다.
+         */
         void Solve(float DeltaTime);
 
         /**

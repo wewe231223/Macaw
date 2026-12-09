@@ -17,6 +17,7 @@ namespace PhysicsRuntime {
      * @brief 정점 대응 로그 범주와 내부 계산 함수입니다.
      */
     namespace {
+        /** @brief 클로딩 메시 도우미에서 사용하는 로컬 로그 카테고리입니다. */
         DEFINE_LOG_CATEGORY_STATIC(LogClothingMeshUtils, Log, All);
 
         /**

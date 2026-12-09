@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 레벨 에디터의 액터 선택과 편집 요청을 처리합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Subsystem/UEditorActorSubsystem.h"
 #include "Editor/EditorEngine.h"
 #include "Editor/FEditorContext.h"

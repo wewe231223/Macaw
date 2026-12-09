@@ -46,6 +46,10 @@ namespace Editor {
          * @param[in] Mode 전환할 레벨 편집 모드입니다.
          */
         void ActivateMode(Editor::ELevelEditorMode Mode);
+        /**
+         * @brief 지형 위젯을 반환합니다.
+         * @return 지형 위젯에 대한 참조입니다.
+         */
         Editor::FLandscapeWidget& GetLandscapeWidget();
 
     private:

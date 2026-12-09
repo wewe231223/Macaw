@@ -79,6 +79,10 @@ namespace Engine {
          * @param[in] Length 초 단위 재생 길이입니다.
          */
         void AdvanceTime(float DeltaTime, double Length);
+        /**
+         * @brief 애니메이션 노드 에셋 플레이어 기준의 획득 Playback 시작 동작을 처리합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool TakePlaybackStart();
 
         /**
@@ -128,6 +132,7 @@ namespace Engine {
          * @brief 최근 갱신에서 진행한 에셋 시간(초)이며 역재생 시 음수입니다.
          */
         double mAssetTimeDelta{};
+        /** @brief Playback 시작 대기 중인 여부를 나타냅니다. */
         bool mPlaybackStartPending{};
 
         /**

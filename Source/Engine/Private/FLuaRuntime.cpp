@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 월드에서 사용할 Lua 실행 환경과 스크립트 호출 수명을 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "FLuaRuntime.h"
 
 #include "Core/Base/ErrorHandler.h"

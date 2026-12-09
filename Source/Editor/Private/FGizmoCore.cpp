@@ -77,6 +77,13 @@ namespace Editor {
             return Enabled && std::isfinite(Step) && Step > 0.0f ? std::round(Value / Step) * Step : Value;
         }
 
+        /**
+         * @brief 기즈모 코어의 스냅 동작을 처리합니다.
+         * @param Value 처리에 사용할 값입니다.
+         * @param Step 처리에 사용할 단계입니다.
+         * @param Enabled 이 기능의 활성화 여부입니다.
+         * @return 스냅입니다.
+         */
         template <Core::FDimension Dimension>
         Core::TQuantity<Dimension, float> Snap(Core::TQuantity<Dimension, float> Value, Core::TQuantity<Dimension, float> Step, bool Enabled) {
             return Enabled && Step.IsFinite() && Step > Core::TQuantity<Dimension, float>{} ? std::round(static_cast<float>(Value / Step)) * Step : Value;

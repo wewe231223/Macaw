@@ -41,7 +41,9 @@ namespace Engine {
          * @brief 선분의 픽셀 두께입니다.
          */
         float mThickness{1.0f};
+        /** @brief 불투명도입니다. */
         float mOpacity{1.0f};
+        /** @brief 깊이 쓰기 여부를 나타냅니다. */
         bool mDepthWrite{true};
     };
 

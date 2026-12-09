@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 로딩 진행률과 관련 안내 정보를 화면에 표시합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/ULoadingScreenWidget.h"
 #include "CoreUObject/Reflection/NewObject.h"
 #include "Engine/UI/UCanvasPanel.h"

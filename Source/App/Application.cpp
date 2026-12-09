@@ -25,6 +25,7 @@ using namespace std::chrono_literals;
 
 namespace App {
 
+    /** @brief App에서 사용하는 로컬 로그 카테고리입니다. */
     DEFINE_LOG_CATEGORY_STATIC(LogApplication, Log, All);
 
     /**

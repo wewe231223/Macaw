@@ -106,6 +106,7 @@ namespace Engine {
         PhysicsBodies = 18, ///< 월드에 등록된 물리 바디와 해당 충돌 형상을 표시합니다.
 
 		// 월드 파티션 셀별 색상과 경계선을 시각화하는 모드
+		/** @brief 뷰포트에 월드 파티션 셀 경계와 상태를 표시합니다. */
 		WorldPartitionCells = 19,
 
         /**

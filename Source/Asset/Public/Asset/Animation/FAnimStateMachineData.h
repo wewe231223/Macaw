@@ -388,6 +388,7 @@ namespace Asset {
         Asset::FAnimTransitionGraph mRule{};
 
     private:
+        /** @brief 기본 지속 시간입니다. */
         static const Core::FTime mDefaultDuration;
     };
 
@@ -501,8 +502,14 @@ namespace Asset {
         void Serialize(Core::FArchive& Archive);
 
     private:
+        /** @brief 애니메이션 그래프에서 애니메이션 상태 머신 데이터의 내부 상태에 접근할 수 있도록 허용합니다. */
         friend class UAnimGraph;
 
+        /**
+         * @brief 애니메이션 상태 머신 데이터를 아카이브에 기록하거나 복원합니다.
+         * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+         * @param Depth 처리에 사용할 깊이입니다.
+         */
         void Serialize(Core::FArchive& Archive, Uint32 Depth);
 
     private:

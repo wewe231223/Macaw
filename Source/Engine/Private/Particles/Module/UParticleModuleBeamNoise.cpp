@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 빔을 구성하는 위치에 노이즈 변위를 적용합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleBeamNoise.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

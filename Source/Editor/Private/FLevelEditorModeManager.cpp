@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 레벨 에디터 모드를 전환하고 활성 모드의 입력과 도구를 갱신합니다.
+ * @ingroup Editor
+ */
+
 #include "FLevelEditorModeManager.h"
 #include "Editor/FEditorTabManager.h"
 

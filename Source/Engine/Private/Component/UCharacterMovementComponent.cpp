@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 캐릭터의 지상 이동, 낙하, 점프 및 충돌 응답을 계산합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Component/UCharacterMovementComponent.h"
 #include "Core/Literals/QuantityTypes.h"
 #include "Core/Math/FQuat.h"
@@ -11,11 +17,21 @@
 
 namespace Engine {
 
+	/** @brief 캐릭터 이동 컴포넌트 구현에서만 사용하는 보조 선언을 묶습니다. */
 	namespace {
+		/** @brief 캐릭터 이동 컴포넌트에서 사용하는 Standard 중력 Z 상수입니다. */
 		constexpr float StandardGravityZ = 9.81f;
+		/** @brief 캐릭터 이동 컴포넌트에서 사용하는 바닥 Probe 거리 상수입니다. */
 		constexpr float FloorProbeDistance = 0.08f;
+		/** @brief 캐릭터 이동 컴포넌트에서 사용하는 바닥 Recovery Lift 상수입니다. */
 		constexpr float FloorRecoveryLift{0.025f};
 
+		/**
+		 * @brief 바닥 이동 변화량을 구성합니다.
+		 * @param HorizontalDelta 처리에 사용할 가로 변화량입니다.
+		 * @param FloorNormal 처리에 사용할 바닥 법선입니다.
+		 * @return 바닥 이동 변화량입니다.
+		 */
 		FVector MakeFloorMoveDelta(const FVector& HorizontalDelta, const FVector& FloorNormal) {
 			if (FloorNormal.z <= 0.0001f) {
 				return HorizontalDelta;
@@ -24,6 +40,11 @@ namespace Engine {
 			return {HorizontalDelta.x, HorizontalDelta.y, -HorizontalDelta.Dot(FloorNormal) / FloorNormal.z};
 		}
 
+		/**
+		 * @brief 변화량 각도 Degrees를 정규화합니다.
+		 * @param DeltaDegrees 처리에 사용할 변화량 Degrees입니다.
+		 * @return 정규화 변화량 각도 Degrees입니다.
+		 */
 		float NormalizeDeltaAngleDegrees(float DeltaDegrees) {
 			float Wrapped{std::fmod(DeltaDegrees + 180.0f, 360.0f)};
 

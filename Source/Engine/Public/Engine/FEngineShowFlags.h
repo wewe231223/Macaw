@@ -80,9 +80,13 @@ namespace Engine {
          */
         bool mCollision{};
 
+        /** @brief 내비게이션 여부를 나타냅니다. */
         bool mNavigation{};
+        /** @brief 이동 경로 목록 여부를 나타냅니다. */
         bool mMovementPaths{};
+        /** @brief 지형 LOD 색상 목록 여부를 나타냅니다. */
         bool mLandscapeLodColors{};
+        /** @brief 지형 Wireframe 발생 시 위 여부를 나타냅니다. */
         bool mLandscapeWireframeOnTop{};
 
         /**

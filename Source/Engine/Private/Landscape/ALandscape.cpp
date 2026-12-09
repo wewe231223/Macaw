@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 지형 전체의 설정과 컴포넌트 또는 스트리밍 프록시 연결을 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/ALandscape.h"
 #include "Engine/Landscape/ULandscapeSubsystem.h"
 #include "Engine/Landscape/FLandscapeComponentSceneProxy.h"

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 브러시 입력에 따라 높이를 올리거나 내리고 평탄화 또는 평활화합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/FLandscapeSculptTool.h"
 
 #include "Engine/Landscape/FLandscapeBrush.h"
@@ -6,7 +12,15 @@
 #include <cmath>
 
 namespace Engine {
+    /** @brief 지형 스컬프 도구 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
+        /**
+         * @brief 블렌딩 Amount를 반환합니다.
+         * @param Strength 처리에 사용할 강도입니다.
+         * @param Seconds 처리에 사용할 초입니다.
+         * @param DabCount 처리에 사용할 Dab 개수입니다.
+         * @return 블렌딩 Amount입니다.
+         */
         float GetBlendAmount(float Strength, float Seconds, Index_t DabCount) {
             const float StrengthPerDab{Strength * Seconds / static_cast<float>(DabCount)};
             constexpr float BlendRate{12.0f};

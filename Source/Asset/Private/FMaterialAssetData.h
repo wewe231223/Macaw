@@ -52,6 +52,7 @@ namespace Asset {
          * @param[in,out] Material 읽거나 갱신할 재질입니다.
          * @param[out] Error 실패 원인을 기록할 문자열입니다.
          * @return 모든 값을 수락하면 true이며 하나라도 유효하지 않으면 Error를 기록하고 false입니다.
+         * @param Assets 처리에 사용할 에셋 목록입니다.
          */
         bool ApplyTo(Asset::UMaterial& Material, Core::FString& Error, Asset::FAssetManager* Assets = nullptr) const;
 
@@ -64,7 +65,16 @@ namespace Asset {
         bool ValidateReferences(const Asset::FAssetManager& Assets, Core::FString& Error) const;
 
     private:
+        /**
+         * @brief 셰이더 설정을 아카이브에 기록하거나 복원합니다.
+         * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+         * @param Version 처리에 사용할 버전입니다.
+         */
         void SerializeShaderSettings(Serialization::FMemoryArchive& Archive, Uint32 Version);
+        /**
+         * @brief 지형 레이어 목록을 아카이브에 기록하거나 복원합니다.
+         * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+         */
         void SerializeLandscapeLayers(Serialization::FMemoryArchive& Archive);
 
         /**
@@ -116,6 +126,7 @@ namespace Asset {
          * @brief 재질이 참조하는 셰이더 에셋의 GUID입니다.
          */
         Core::FGuid mShaderGuid{Core::FGuid::Null()};
+        /** @brief 머티리얼 에셋 데이터에 사용하는 Legacy 셰이더 경로 문자열입니다. */
         Core::FString mLegacyShaderPath{};
 
         /**
@@ -157,7 +168,9 @@ namespace Asset {
          * @brief 머티리얼 표면의 불투명·반투명 블렌드 방식입니다.
          */
         Asset::EBlendMode mBlendMode{Asset::EBlendMode::Opaque};
+        /** @brief 머티리얼 에셋 데이터에서 사용하는 지형 레이어 목록입니다. */
         Core::TArray<Asset::FLandscapeMaterialLayer> mLandscapeLayers{};
+        /** @brief 머티리얼 그래프입니다. */
         std::optional<Asset::FMaterialGraph> mMaterialGraph{};
     };
 

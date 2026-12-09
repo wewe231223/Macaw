@@ -16,8 +16,11 @@ namespace Asset {
 
     class FAssetManager;
 
+    /** @brief 애니메이션 타임라인의 지정 시각에 이름으로 발생시키는 이벤트입니다. */
     struct FAnimNotifyEvent {
+        /** @brief 리스너에 전달할 노티파이 이름입니다. */
         Core::FString mName{};
+        /** @brief 시퀀스 시작부터 노티파이를 발생시키는 지점까지의 시간입니다. */
         double mTime{};
     };
 
@@ -79,7 +82,17 @@ namespace Asset {
          */
         const Asset::FAnimDataModel& GetDataModel() const;
 
+        /**
+         * @brief 시퀀스에 등록된 애니메이션 노티파이 목록을 조회합니다.
+         * @return 시퀀스가 소유하는 노티파이 목록의 읽기 전용 참조입니다.
+         */
         const Core::TArray<Asset::FAnimNotifyEvent>& GetNotifies() const;
+        /**
+         * @brief 노티파이 목록을 설정합니다.
+         * @param Notifies 처리에 사용할 노티파이 목록입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetNotifies(Core::TArray<Asset::FAnimNotifyEvent> Notifies, Core::FString& Error);
 
         /**
@@ -234,6 +247,7 @@ namespace Asset {
          * @brief 본 트랙과 시간 정보입니다.
          */
         Asset::FAnimDataModel mDataModel{};
+        /** @brief 애니메이션시퀀스에서 사용하는 노티파이 목록입니다. */
         Core::TArray<Asset::FAnimNotifyEvent> mNotifies{};
 
         /**

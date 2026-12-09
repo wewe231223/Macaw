@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief Recast 타일과 Detour 질의를 사용해 이동 가능한 영역 및 경로를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Navigation/ARecastNavMesh.h"
 
 #include "Core/Literals/UnitLiterals.h"
@@ -21,15 +27,30 @@ using namespace Core::Literals;
 
 namespace Engine {
 
+    /** @brief Recast 내비게이션 메시 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
+        /** @brief Recast 내비게이션 메시에서 사용하는 베이크된 내비게이션 메시 버전 상수입니다. */
         constexpr Uint32 BakedNavMeshVersion{1};
+        /** @brief Recast 내비게이션 메시에서 사용하는 최대 베이크된 타일 목록 상수입니다. */
         constexpr Int32 MaxBakedTiles{1 << 14};
+        /** @brief Recast 내비게이션 메시에서 사용하는 최대 타일 및 폴리곤 Bits 상수입니다. */
         constexpr Int32 MaxTileAndPolyBits{22};
 
+        /**
+         * @brief Recast 내비게이션 메시의 Align 타일 크기 동작을 처리합니다.
+         * @param Size 처리에 사용할 크기입니다.
+         * @return Align 타일 크기입니다.
+         */
         std::size_t AlignTileSize(std::size_t Size) {
             return (Size + 3) & ~std::size_t{3};
         }
 
+        /**
+         * @brief 타일을 검증합니다.
+         * @param Bytes 처리에 사용할 바이트입니다.
+         * @param Params 처리에 사용할 Params입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ValidateTile(std::span<const Uint8> Bytes, const dtNavMeshParams& Params) {
             dtMeshHeader Header{};
             if (Bytes.size() < sizeof(Header) || Bytes.size() > std::numeric_limits<Int32>::max()) {
@@ -105,6 +126,14 @@ namespace Engine {
             return true;
         }
 
+        /**
+         * @brief 베이크된 타일을 추가합니다.
+         * @param Mesh 처리에 사용할 메시입니다.
+         * @param Bytes 처리에 사용할 바이트입니다.
+         * @param TileRef 처리에 사용할 타일 참조입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool AddBakedTile(dtNavMesh& Mesh, std::span<const Uint8> Bytes, dtTileRef TileRef, Core::FString& Error) {
             std::unique_ptr<Uint8, decltype(&dtFree)> Tile{static_cast<Uint8*>(dtAlloc(Bytes.size(), DT_ALLOC_PERM)), dtFree};
             if (Tile == nullptr) {
@@ -123,26 +152,68 @@ namespace Engine {
         }
     }
 
+    /** @brief Detour 메시와 경로 질의 객체를 내비게이션 액터 뒤에서 관리합니다. */
     class FPImplRecastNavMesh {
     public:
+        /**
+         * @brief 전달받은 메시 정보로 P 구현 Recast 내비게이션 메시를 초기화합니다.
+         * @param Mesh 처리에 사용할 메시입니다.
+         * @param HorizontalExtent 처리에 사용할 가로 반크기입니다.
+         * @param VerticalExtent 처리에 사용할 세로 반크기입니다.
+         */
         FPImplRecastNavMesh(Engine::ARecastNavMesh::FBakedNavMesh Mesh, float HorizontalExtent, float VerticalExtent);
 
     public:
+        /**
+         * @brief 질의를 초기화합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool InitializeQuery();
+        /**
+         * @brief 메시를 반환합니다.
+         * @return 메시에 대한 읽기 전용 참조입니다.
+         */
         const Engine::ARecastNavMesh::FBakedNavMesh& GetMesh() const;
+        /**
+         * @brief 경로를 찾습니다.
+         * @param Start 처리에 사용할 시작입니다.
+         * @param Goal 처리에 사용할 Goal입니다.
+         * @return 경로입니다.
+         */
         Engine::FNavigationPath FindPath(const FVector& Start, const FVector& Goal) const;
+        /**
+         * @brief P 구현 Recast 내비게이션 메시를 그립니다.
+         * @param DrawInterface 처리에 사용할 그리기 인터페이스입니다.
+         */
         void Draw(Engine::FPrimitiveDrawInterface& DrawInterface) const;
 
     private:
+        /**
+         * @brief 질의 한도 Exceeded 상태인지 확인합니다.
+         * @param Status 작업에서 참고할 상태입니다.
+         * @return 질의 한도 Exceeded 조건을 만족하면 true입니다.
+         */
         static bool IsQueryLimitExceeded(dtStatus Status);
+        /**
+         * @brief Within 투영 반크기 상태인지 확인합니다.
+         * @param Position 처리에 사용할 위치입니다.
+         * @param Projected 처리에 사용할 Projected입니다.
+         * @param Extents 처리에 사용할 반크기입니다.
+         * @return Within 투영 반크기 조건을 만족하면 true입니다.
+         */
         static bool IsWithinProjectionExtent(const float* Position, const float* Projected, const float* Extents);
 
     private:
+        /** @brief P 구현 Recast 내비게이션 메시에서 사용하는 최대 질의 노드 목록 상수입니다. */
         static constexpr int mMaxQueryNodes{4096};
 
+        /** @brief P 구현 Recast 내비게이션 메시에 사용하는 메시입니다. */
         Engine::ARecastNavMesh::FBakedNavMesh mMesh{};
+        /** @brief P 구현 Recast 내비게이션 메시에서 수명을 관리하는 질의 객체입니다. */
         std::unique_ptr<dtNavMeshQuery, decltype(&dtFreeNavMeshQuery)> mQuery{nullptr, dtFreeNavMeshQuery};
+        /** @brief 가로 반크기입니다. */
         float mHorizontalExtent{};
+        /** @brief 세로 반크기입니다. */
         float mVerticalExtent{};
     };
 

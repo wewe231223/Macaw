@@ -31,10 +31,18 @@
 
 using namespace Editor;
 
+/** @brief 에디터 명령 목록 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
 
+    /** @brief 에디터 명령 목록에서 사용하는 썸네일 크기 상수입니다. */
     constexpr Uint32 ThumbnailSize{192};
 
+    /**
+     * @brief 시작 레벨 상태인지 확인합니다.
+     * @param Project 처리에 사용할 프로젝트입니다.
+     * @param ScenePath 처리에 사용할 장면 경로입니다.
+     * @return 시작 레벨 조건을 만족하면 true입니다.
+     */
     bool IsStartupLevel(const Engine::FProject& Project, const std::filesystem::path& ScenePath) {
         const std::filesystem::path Startup{Project.GetAssets()->GetContentRoot() / Core::FilePath::FromUtf8(Project.GetStartupScene())};
         std::error_code Code{};
@@ -42,6 +50,13 @@ namespace {
         return std::filesystem::equivalent(ScenePath, Startup, Code);
     }
 
+    /**
+     * @brief 에디터 명령 목록에서 계산하거나 보관한 인코딩 프로젝트 썸네일을 반환합니다.
+     * @param Target 처리에 사용할 대상입니다.
+     * @param Renderer 처리에 사용할 렌더러입니다.
+     * @param Png 처리에 사용할 Png입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool EncodeProjectThumbnail(const Engine::FRenderTarget& Target, const RenderCore::IRendererModule& Renderer, DirectX::Blob& Png) {
         auto* View{static_cast<ID3D11ShaderResourceView*>(Target.GetNativeTexture())};
         auto* Device{static_cast<ID3D11Device*>(Renderer.GetNativeDevice())};

@@ -24,20 +24,34 @@
 
 namespace PhysicsRuntime {
 
+    /** @brief 차량 관리자 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
         using namespace Core::Literals;
 
         // PhysX의 클러치 강도는 kg·m²/s로 전달합니다.
+        /** @brief 차량 관리자에서 사용하는 Clutch 강도의 타입 별칭입니다. */
         using FClutchStrength = Core::TQuantity<Core::Dim::MomentOfInertia - Core::Dim::Time, float>;
 
+        /** @brief 차량 관리자에서 사용하는 Drivable Surface 플래그 상수입니다. */
         constexpr physx::PxU32 DrivableSurfaceFlag{1u << 31};
+        /** @brief 차량 관리자에서 사용하는 Standard 타이어 타입 상수입니다. */
         constexpr physx::PxU32 StandardTireType{0};
 
+        /**
+         * @brief 차량 관리자의 필터 서스펜션 광선 동작을 처리합니다.
+         * @param ShapeFilter 처리에 사용할 형상 필터입니다.
+         * @return 필터 서스펜션 광선입니다.
+         */
         physx::PxQueryHitType::Enum FilterSuspensionRay(physx::PxFilterData, physx::PxFilterData ShapeFilter, const void*, physx::PxU32, physx::PxHitFlags&) {
             return (ShapeFilter.word3 & DrivableSurfaceFlag) != 0 ? physx::PxQueryHitType::eBLOCK : physx::PxQueryHitType::eNONE;
         }
 
+        /** @brief 차량 리소스의 수명이 끝날 때 해제하는 호출 객체입니다. */
         struct FFreeVehicle {
+            /**
+             * @brief 해제 차량에 정의된 호출 동작을 실행합니다.
+             * @param Vehicle 처리에 사용할 차량입니다.
+             */
             void operator()(physx::PxVehicleWheels* Vehicle) const {
                 switch (Vehicle->getVehicleType()) {
                 case physx::PxVehicleTypes::eDRIVE4W:
@@ -56,15 +70,27 @@ namespace PhysicsRuntime {
             }
         };
 
-        /** @brief 엔진이 있는 차량이면 공통 구동 상태를 반환합니다. NoDrive는 nullptr입니다. */
+        /** @brief 엔진이 있는 차량이면 공통 구동 상태를 반환합니다. NoDrive는 nullptr입니다.
+         * @param Vehicle 처리에 사용할 차량입니다.
+         * @return As 구동의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         physx::PxVehicleDrive* AsDrive(physx::PxVehicleWheels& Vehicle) {
             return Vehicle.getVehicleType() != physx::PxVehicleTypes::eNODRIVE ? static_cast<physx::PxVehicleDrive*>(&Vehicle) : nullptr;
         }
 
+        /**
+         * @brief 차량 관리자의 As 구동 동작을 처리합니다.
+         * @param Vehicle 처리에 사용할 차량입니다.
+         * @return As 구동의 주소입니다.
+         */
         const physx::PxVehicleDrive* AsDrive(const physx::PxVehicleWheels& Vehicle) {
             return AsDrive(const_cast<physx::PxVehicleWheels&>(Vehicle));
         }
 
+        /**
+         * @brief 구동 대상 Rest 상태를 설정합니다.
+         * @param Drive 처리에 사용할 구동입니다.
+         */
         void SetDriveToRestState(physx::PxVehicleDrive& Drive) {
             switch (Drive.getVehicleType()) {
             case physx::PxVehicleTypes::eDRIVE4W:
@@ -81,18 +107,28 @@ namespace PhysicsRuntime {
             }
         }
 
+        /** @brief 차량의 추진, 브레이크 및 조향 입력을 보관합니다. */
         struct FDriveInput {
+            /** @brief 가속 페달입니다. */
             float mThrottle{};
+            /** @brief 브레이크입니다. */
             float mBrake{};
+            /** @brief 구동 입력에 사용하는 조향입니다. */
             float mSteering{};
         };
 
+        /** @brief 가속과 제동에 적용할 페달 입력값입니다. */
         struct FPedals {
+            /** @brief Accel입니다. */
             float mAccel{};
+            /** @brief 브레이크입니다. */
             float mBrake{};
         };
 
-        /** @brief 엔진·기어·자동 변속·클러치를 설정합니다. 차종별 차이는 최대 토크로 지정합니다. */
+        /** @brief 엔진·기어·자동 변속·클러치를 설정합니다. 차종별 차이는 최대 토크로 지정합니다.
+         * @param Data 처리에 사용할 데이터입니다.
+         * @param PeakTorque 처리에 사용할 Peak 토크입니다.
+         */
         void FillDrivetrain(physx::PxVehicleDriveSimData& Data, Core::FTorque PeakTorque) {
             physx::PxVehicleEngineData Engine{};
             Engine.mPeakTorque = PeakTorque.GetBase();
@@ -125,12 +161,20 @@ namespace PhysicsRuntime {
             Data.setClutchData(Clutch);
         }
 
+        /**
+         * @brief 입력 첫 번째 Gear를 시작합니다.
+         * @param Drive 처리에 사용할 구동입니다.
+         */
         void StartInFirstGear(physx::PxVehicleDrive& Drive) {
             Drive.mDriveDynData.forceGearChange(physx::PxVehicleGearsData::eFIRST);
             Drive.mDriveDynData.setUseAutoGears(true);
         }
 
-        /** @brief 진행 방향을 바꿀 때는 먼저 멈추고, 전진 기어에 돌아오면 자동 변속을 이어갑니다. */
+        /** @brief 진행 방향을 바꿀 때는 먼저 멈추고, 전진 기어에 돌아오면 자동 변속을 이어갑니다.
+         * @param Drive 처리에 사용할 구동입니다.
+         * @param Input 현재 처리할 입력입니다.
+         * @return 구동 방향입니다.
+         */
         FPedals ResolveDriveDirection(physx::PxVehicleDrive& Drive, const FDriveInput& Input) {
             auto& Dynamics{Drive.mDriveDynData};
             FPedals Pedals{std::abs(Input.mThrottle), Input.mBrake};
@@ -154,6 +198,12 @@ namespace PhysicsRuntime {
             return Pedals;
         }
 
+        /**
+         * @brief 바퀴 결과 목록을 초기 상태로 되돌립니다.
+         * @param Results 처리에 사용할 결과 목록입니다.
+         * @param Wheels 처리에 사용할 바퀴 목록입니다.
+         * @param Actor 처리에 사용할 액터입니다.
+         */
         void ResetWheelResults(std::span<physx::PxWheelQueryResult> Results, const physx::PxVehicleWheelsSimData& Wheels,
                                const physx::PxRigidDynamic& Actor) {
             // 첫 물리 스텝 전에는 차체 로컬 기준 자세를 사용합니다.
@@ -165,7 +215,9 @@ namespace PhysicsRuntime {
             }
         }
 
-        /** @brief 조향 차량(4W, 2W)이 공유하는 페달·조향 스무딩입니다. */
+        /** @brief 조향 차량(4W, 2W)이 공유하는 페달·조향 스무딩입니다.
+         * @return Steered Smoothing에 대한 읽기 전용 참조입니다.
+         */
         const physx::PxVehiclePadSmoothingData& GetSteeredSmoothing() {
             constexpr auto AccelRise{4.0f / 1_s};
             constexpr auto AccelFall{8.0f / 1_s};
@@ -180,7 +232,9 @@ namespace PhysicsRuntime {
             return Smoothing;
         }
 
-        /** @brief 속도가 높을수록 허용 조향 비율을 줄입니다. */
+        /** @brief 속도가 높을수록 허용 조향 비율을 줄입니다.
+         * @return Steer 기준 속력에 대한 읽기 전용 참조입니다.
+         */
         const physx::PxFixedSizeLookupTable<8>& GetSteerBySpeed() {
             static const auto SteerBySpeed{[] {
                 physx::PxFixedSizeLookupTable<8> Table{};
@@ -194,7 +248,11 @@ namespace PhysicsRuntime {
             return SteerBySpeed;
         }
 
-        /** @brief 4W와 NW의 원시 입력은 같은 구조입니다. */
+        /** @brief 4W와 NW의 원시 입력은 같은 구조입니다.
+         * @param Drive 처리에 사용할 구동입니다.
+         * @param Input 현재 처리할 입력입니다.
+         * @param Raw 처리에 사용할 원시입니다.
+         */
         void FillSteeredRawInput(physx::PxVehicleDrive& Drive, const FDriveInput& Input, physx::PxVehicleDrive4WRawInputData& Raw) {
             const auto Pedals{ResolveDriveDirection(Drive, Input)};
             Raw.setAnalogAccel(Pedals.mBrake > 0.0f ? 0.0f : Pedals.mAccel);
@@ -202,12 +260,26 @@ namespace PhysicsRuntime {
             Raw.setAnalogSteer(Input.mSteering);
         }
 
+        /**
+         * @brief 구동 4 W 입력을 적용합니다.
+         * @param Drive 처리에 사용할 구동입니다.
+         * @param Input 현재 처리할 입력입니다.
+         * @param StepTime 처리에 사용할 단계 시간입니다.
+         * @param InAir 공중 여부를 지정합니다.
+         */
         void ApplyDrive4WInput(physx::PxVehicleDrive4W& Drive, const FDriveInput& Input, Core::FTime StepTime, bool InAir) {
             physx::PxVehicleDrive4WRawInputData Raw{};
             FillSteeredRawInput(Drive, Input, Raw);
             physx::PxVehicleDrive4WSmoothAnalogRawInputsAndSetAnalogInputs(GetSteeredSmoothing(), GetSteerBySpeed(), Raw, StepTime.GetBase(), InAir, Drive);
         }
 
+        /**
+         * @brief 구동 NW 입력을 적용합니다.
+         * @param Drive 처리에 사용할 구동입니다.
+         * @param Input 현재 처리할 입력입니다.
+         * @param StepTime 처리에 사용할 단계 시간입니다.
+         * @param InAir 공중 여부를 지정합니다.
+         */
         void ApplyDriveNWInput(physx::PxVehicleDriveNW& Drive, const FDriveInput& Input, Core::FTime StepTime, bool InAir) {
             physx::PxVehicleDriveNWRawInputData Raw{};
             FillSteeredRawInput(Drive, Input, Raw);
@@ -219,6 +291,10 @@ namespace PhysicsRuntime {
          * @details 목표 기울기는 원심력 평형각 atan(v·ω_yaw / g)을 줄여 쓰는 게임식 값이라, 회전하는 쪽으로 살짝 기울고 직진·정지 중에는 수직을 유지합니다.
          *          요 각속도는 차체 흔들림에 민감하므로 목표를 저역 통과로 다듬어 기울기와 요 각속도가 서로 키우는 진동을 막습니다.
          *          질량·관성에 무관하게 튜닝하도록 각가속도로 가합니다.
+         * @param Actor 처리에 사용할 액터입니다.
+         * @param Gravity 처리에 사용할 중력입니다.
+         * @param StepTime 처리에 사용할 단계 시간입니다.
+         * @param SmoothedTargetRoll 처리에 사용할 Smoothed 대상 롤입니다.
          */
         void ApplyRollStabilizer(physx::PxRigidDynamic& Actor, const physx::PxVec3& Gravity, Core::FTime StepTime, float& SmoothedTargetRoll) {
             constexpr float RollStiffness{150.0f}; // 1/s²
@@ -247,6 +323,12 @@ namespace PhysicsRuntime {
             Actor.addTorque(Forward * RollAcceleration, physx::PxForceMode::eACCELERATION);
         }
 
+        /**
+         * @brief 구동 Tank 입력을 적용합니다.
+         * @param Drive 처리에 사용할 구동입니다.
+         * @param Input 현재 처리할 입력입니다.
+         * @param StepTime 처리에 사용할 단계 시간입니다.
+         */
         void ApplyDriveTankInput(physx::PxVehicleDriveTank& Drive, const FDriveInput& Input, Core::FTime StepTime) {
             constexpr auto AccelRise{4.0f / 1_s};
             constexpr auto AccelFall{8.0f / 1_s};
@@ -294,27 +376,45 @@ namespace PhysicsRuntime {
         }
     }
 
+    /** @brief 바퀴에 적용할 조향과 구동 제어값을 보관합니다. */
     struct FVehicleManager::FWheelControl {
+        /** @brief 구동 토크입니다. */
         Core::FTorque mDriveTorque{};
+        /** @brief 브레이크 토크입니다. */
         Core::FTorque mBrakeTorque{};
+        /** @brief Steer 각도입니다. */
         Core::FAngle mSteerAngle{};
     };
 
+    /** @brief 물리 장면에서 차량 시뮬레이션에 쓰는 상태와 리소스를 보관합니다. */
     struct FVehicleManager::FVehicle {
+        /** @brief 차량에서 수명을 관리하는 구동 객체입니다. */
         std::unique_ptr<physx::PxVehicleWheels, FFreeVehicle> mDrive{};
+        /** @brief 차량에서 사용하는 바퀴 제어 목록입니다. */
         Core::TArray<FWheelControl> mWheelControls{};
+        /** @brief 차량에서 사용하는 바퀴 결과 목록입니다. */
         Core::TArray<physx::PxWheelQueryResult> mWheelResults{};
+        /** @brief 구동 입력입니다. */
         FDriveInput mDriveInput{};
+        /** @brief Balanced 여부를 나타냅니다. */
         bool mBalanced{};
+        /** @brief 대상 롤입니다. */
         float mTargetRoll{};
     };
 
+    /** @brief 바퀴 레이캐스트의 질의와 결과를 담습니다. */
     struct FVehicleManager::FRaycastBatch {
+        /** @brief 레이캐스트 배치에서 사용하는 레이캐스트 결과 목록입니다. */
         Core::TArray<physx::PxRaycastQueryResult> mRaycastResults{};
+        /** @brief 레이캐스트 배치에서 사용하는 레이캐스트 히트 목록입니다. */
         Core::TArray<physx::PxRaycastHit> mRaycastHits{};
+        /** @brief 레이캐스트 배치에서 사용하는 단계 차량 목록입니다. */
         Core::TArray<physx::PxVehicleWheels*> mStepVehicles{};
+        /** @brief 레이캐스트 배치에서 사용하는 단계 바퀴 결과 목록입니다. */
         Core::TArray<physx::PxVehicleWheelQueryResult> mStepWheelResults{};
+        /** @brief 레이캐스트 배치에서 수명을 관리하는 마찰 객체입니다. */
         std::unique_ptr<physx::PxVehicleDrivableSurfaceToTireFrictionPairs, FPhysXRelease> mFriction{};
+        /** @brief 레이캐스트 배치에서 수명을 관리하는 질의 객체입니다. */
         std::unique_ptr<physx::PxBatchQuery, FPhysXRelease> mQuery{};
     };
 

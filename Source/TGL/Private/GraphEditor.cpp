@@ -24,6 +24,7 @@ namespace {
         const char* mLabel{}; ///< 핀의 표시 이름입니다.
         ImVec4 mColor{}; ///< 핀 아이콘 색입니다.
         bool mConnected{}; ///< 현재 뷰에서 사용 중인 핀인지 나타냅니다.
+        /** @brief 핀 Presentation에 사용하는 기본 값 문자열입니다. */
         std::optional<std::string> mDefaultValue{};
     };
 
@@ -50,6 +51,12 @@ namespace {
         return Search.empty() || std::search(Text.begin(), Text.end(), Search.begin(), Search.end(), Equal) != Text.end();
     }
 
+    /**
+     * @brief Option를 선택합니다.
+     * @param Property 처리에 사용할 속성입니다.
+     * @param Choice 처리한 Choice를 기록할 인수입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool SelectOption(const FPropertyView& Property, std::string& Choice) {
         for (const std::string& Option : Property.mOptions) {
             if (ImGui::Selectable(Option.empty() ? "(값)" : Option.c_str(), Option == Choice) && Option != Choice) {
@@ -61,6 +68,12 @@ namespace {
         return false;
     }
 
+    /**
+     * @brief 그래프 에디터에서 계산하거나 보관한 편집 노드 Choice를 반환합니다.
+     * @param Property 처리에 사용할 속성입니다.
+     * @param Choice 처리에 사용할 Choice입니다.
+     * @return 호출 중 편집 값이나 상태가 바뀌었으면 true입니다.
+     */
     bool EditNodeChoice(const FPropertyView& Property, std::string& Choice) {
         const ImGuiStyle& Style{ImGui::GetStyle()};
         const float Height{ImGui::GetFrameHeight()};
@@ -98,6 +111,7 @@ namespace {
      * @param Property 속성의 표시 정보와 편집 설정입니다.
      * @param[in,out] Value 입력에 의해 바뀌는 값의 복사본입니다.
      * @return 입력으로 값이 바뀌었으면 true입니다.
+     * @param InNode 그래프 노드 안에 속성 입력을 그리는 경우 true입니다.
      */
     bool EditProperty(const FPropertyView& Property, FPropertyValue& Value, bool InNode = false) {
         if (!Property.mOptions.empty()) {

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 언어 서버 프로세스와 JSON-RPC 요청 및 응답을 처리합니다.
+ * @ingroup NativeIDE
+ */
+
 #include "FLanguageServer.h"
 #include "Core/Types.h"
 
@@ -10,8 +16,14 @@
 
 using namespace NativeIDE;
 
+/** @brief 언어 서버 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
+    /** @brief 운영체제 핸들의 수명이 끝날 때 핸들을 닫습니다. */
     struct FHandleCloser {
+        /**
+         * @brief 핸들 Closer에 정의된 호출 동작을 실행합니다.
+         * @param Handle 처리에 사용할 핸들입니다.
+         */
         void operator()(HANDLE Handle) const;
     };
 
@@ -19,8 +31,15 @@ namespace {
         CloseHandle(Handle);
     }
 
+    /** @brief 언어 서버에서 사용하는 핸들의 타입 별칭입니다. */
     using FHandle = std::unique_ptr<void, FHandleCloser>;
 
+    /**
+     * @brief Pipe를 구성합니다.
+     * @param Read 처리에 사용할 읽기입니다.
+     * @param Write 처리에 사용할 쓰기입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool MakePipe(FHandle& Read, FHandle& Write) {
         SECURITY_ATTRIBUTES Attributes{sizeof(SECURITY_ATTRIBUTES), nullptr, TRUE};
         HANDLE ReadHandle{};
@@ -34,6 +53,12 @@ namespace {
         return true;
     }
 
+    /**
+     * @brief Packet를 기록합니다.
+     * @param Output 처리에 사용할 출력입니다.
+     * @param Packet 처리에 사용할 Packet입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool WritePacket(HANDLE Output, std::string_view Packet) {
         while (!Packet.empty()) {
             DWORD Count{};

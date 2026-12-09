@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 브러시가 적용된 높이 샘플을 지형 컴포넌트에 반영합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/FLandscapeHeightEdit.h"
 #include "FLandscapeHeightmapSource.h"
 

@@ -49,12 +49,28 @@ namespace Engine {
          */
         bool CalcSceneView(const FVector2& Size, Engine::FSceneView& View) const;
 
-        /** @brief 이 게임 뷰포트의 피사계 심도 표시 플래그를 설정합니다. */
+        /** @brief 이 게임 뷰포트의 피사계 심도 표시 플래그를 설정합니다.
+         * @param Enabled 이 기능의 활성화 여부입니다.
+         */
         void SetDepthOfFieldShowFlag(bool Enabled);
+        /**
+         * @brief 이동 경로 목록 표시 플래그를 설정합니다.
+         * @param Enabled 이 기능의 활성화 여부입니다.
+         * @param LineThickness 처리에 사용할 선 두께입니다.
+         */
         void SetMovementPathsShowFlag(bool Enabled, float LineThickness);
+        /**
+         * @brief 물리 바디 목록 뷰를 설정합니다.
+         * @param Enabled 이 기능의 활성화 여부입니다.
+         * @param LineThickness 처리에 사용할 선 두께입니다.
+         */
         void SetPhysicsBodiesView(bool Enabled, float LineThickness);
 
 		// 게임 뷰포트에서 월드 파티션 셀 시각화 모드 활성 여부를 설정
+		/**
+		 * @brief 월드 파티션 셀 목록 뷰를 설정합니다.
+		 * @param Enabled 이 기능의 활성화 여부입니다.
+		 */
 		void SetWorldPartitionCellsView(bool Enabled);
 
         /**
@@ -80,11 +96,17 @@ namespace Engine {
          * @brief 클라이언트가 사용하는 실행 월드의 세대 핸들입니다.
          */
         Engine::FWorldHandle mWorld{};
+        /** @brief 깊이 의 필드 표시할지 지정합니다. */
         bool mShowDepthOfField{true};
+        /** @brief 이동 경로 선 두께입니다. */
         float mMovementPathLineThickness{};
+        /** @brief 물리 바디 선 두께입니다. */
         float mPhysicsBodyLineThickness{};
+		/** @brief 월드 파티션 셀 목록 표시할지 지정합니다. */
 		bool mShowWorldPartitionCells{};
+		/** @brief 마지막 뷰포트 크기입니다. */
 		FVector2 mLastViewportSize{};
+		/** @brief 위젯 그리기목록입니다. */
 		Engine::FWidgetDrawList mWidgetDrawList{};
     };
 

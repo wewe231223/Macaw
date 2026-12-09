@@ -83,7 +83,9 @@ namespace PhysicsRuntime {
          */
         PhysicsRuntime::FPhysicsRuntime* GetRuntime() const;
 
-        /** @brief 이 장면의 차량 관리자이며, 초기화 전에는 nullptr입니다. */
+        /** @brief 이 장면의 차량 관리자이며, 초기화 전에는 nullptr입니다.
+         * @return 차량 관리자의 주소입니다.
+         */
         PhysicsRuntime::FVehicleManager* GetVehicleManager() const;
 
         /**
@@ -142,16 +144,37 @@ namespace PhysicsRuntime {
 
         /**
          * @brief 같은 충돌 그룹의 바디 쌍이 비활성으로 등록되어 있으면 그 쌍을 충돌에서 제외합니다.
+         * @param PairId 처리에 사용할 Pair 식별자입니다.
+         * @param Attributes0 처리에 사용할 Attributes 0입니다.
+         * @param FilterData0 처리에 사용할 필터 데이터 0입니다.
+         * @param Actor0 처리에 사용할 액터 0입니다.
+         * @param Shape0 처리에 사용할 형상 0입니다.
+         * @param Attributes1 처리에 사용할 Attributes 1입니다.
+         * @param FilterData1 처리에 사용할 필터 데이터 1입니다.
+         * @param Actor1 처리에 사용할 액터 1입니다.
+         * @param Shape1 처리에 사용할 형상 1입니다.
+         * @param PairFlags 처리에 사용할 Pair 플래그입니다.
+         * @return pair Found입니다.
          */
         physx::PxFilterFlags pairFound(physx::PxU32 PairId, physx::PxFilterObjectAttributes Attributes0, physx::PxFilterData FilterData0, const physx::PxActor* Actor0, const physx::PxShape* Shape0, physx::PxFilterObjectAttributes Attributes1, physx::PxFilterData FilterData1, const physx::PxActor* Actor1, const physx::PxShape* Shape1, physx::PxPairFlags& PairFlags) override;
 
         /**
          * @brief 쌍이 사라져도 보관한 상태가 없으므로 아무것도 하지 않습니다.
+         * @param PairId 처리에 사용할 Pair 식별자입니다.
+         * @param Attributes0 처리에 사용할 Attributes 0입니다.
+         * @param FilterData0 처리에 사용할 필터 데이터 0입니다.
+         * @param Attributes1 처리에 사용할 Attributes 1입니다.
+         * @param FilterData1 처리에 사용할 필터 데이터 1입니다.
+         * @param ObjectRemoved 객체 Removed 여부를 지정합니다.
          */
         void pairLost(physx::PxU32 PairId, physx::PxFilterObjectAttributes Attributes0, physx::PxFilterData FilterData0, physx::PxFilterObjectAttributes Attributes1, physx::PxFilterData FilterData1, bool ObjectRemoved) override;
 
         /**
          * @brief 추적 중인 쌍의 상태를 바꾸지 않습니다.
+         * @param PairId 처리에 사용할 Pair 식별자입니다.
+         * @param PairFlags 처리에 사용할 Pair 플래그입니다.
+         * @param FilterFlags 처리에 사용할 필터 플래그입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
          */
         bool statusChange(physx::PxU32& PairId, physx::PxPairFlags& PairFlags, physx::PxFilterFlags& FilterFlags) override;
 
@@ -195,6 +218,7 @@ namespace PhysicsRuntime {
          */
         std::unique_ptr<physx::PxScene, PhysicsRuntime::FPhysXRelease> mScene{};
 
+        /** @brief 물리 장면에서 수명을 관리하는 차량 관리자 객체입니다. */
         std::unique_ptr<PhysicsRuntime::FVehicleManager> mVehicleManager{};
 
         /**

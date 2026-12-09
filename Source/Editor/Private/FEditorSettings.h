@@ -48,17 +48,28 @@ namespace Editor {
      */
     class FEditorSettings {
     private:
+        /** @brief 에디터 설정에서 사용하는 Action의 타입 별칭입니다. */
         using FAction = void (Editor::FEditorSettings::*)();
+        /** @brief 에디터 설정에서 사용하는 실수 조회함수의 타입 별칭입니다. */
         using FFloatGetter = float (Editor::FEditorSettings::*)() const;
+        /** @brief 에디터 설정에서 사용하는 실수 Setter의 타입 별칭입니다. */
         using FFloatSetter = void (Editor::FEditorSettings::*)(float);
+        /** @brief 에디터 설정에서 사용하는 불리언 조회함수의 타입 별칭입니다. */
         using FBoolGetter = bool (Editor::FEditorSettings::*)() const;
+        /** @brief 에디터 설정에서 사용하는 불리언 Setter의 타입 별칭입니다. */
         using FBoolSetter = void (Editor::FEditorSettings::*)(bool);
+        /** @brief 에디터 설정에서 사용하는 텍스트 조회함수의 타입 별칭입니다. */
         using FTextGetter = Core::FString (Editor::FEditorSettings::*)() const;
+        /** @brief 에디터 설정에서 사용하는 텍스트 Setter의 타입 별칭입니다. */
         using FTextSetter = void (Editor::FEditorSettings::*)(const Core::FString&);
 
+        /** @brief 에디터 설정에서 사용하는 입력 실수의 타입 별칭입니다. */
         using FInputFloat = float ImGuiIO::*;
+        /** @brief 에디터 설정에서 사용하는 뷰포트 실수 조회함수의 타입 별칭입니다. */
         using FViewportFloatGetter = float (Editor::FEditorViewportClient::*)() const;
+        /** @brief 에디터 설정에서 사용하는 뷰포트 실수 Setter의 타입 별칭입니다. */
         using FViewportFloatSetter = bool (Editor::FEditorViewportClient::*)(float);
+        /** @brief 에디터 설정에서 사용하는 표시 플래그의 타입 별칭입니다. */
         using FShowFlag = bool Engine::FEngineShowFlags::*;
 
     public:
@@ -132,97 +143,399 @@ namespace Editor {
         void OpenSettings(Index_t Section);
 
     private:
+        /** @brief 위젯 목록을 초기화합니다. */
         void InitializeWidgets();
+        /** @brief 동작 위젯 목록을 초기화합니다. */
         void InitializeActionWidgets();
 
+        /** @brief 인터페이스 위젯 목록을 초기화합니다. */
         void InitializeInterfaceWidgets();
+        /** @brief 입력 위젯 목록을 초기화합니다. */
         void InitializeInputWidgets();
 
+        /** @brief 뷰포트 위젯 목록을 초기화합니다. */
         void InitializeViewportWidgets();
+        /** @brief 기즈모 위젯 목록을 초기화합니다. */
         void InitializeGizmoWidgets();
 
+        /** @brief 렌더링 위젯 목록을 초기화합니다. */
         void InitializeRenderingWidgets();
+        /** @brief 패널 위젯 목록을 초기화합니다. */
         void InitializePanelWidgets();
+        /** @brief 프로젝트 위젯 목록을 초기화합니다. */
         void InitializeProjectWidgets();
 
+        /**
+         * @brief 위젯을 등록합니다.
+         * @param Widget 소유권을 전달할 위젯 객체입니다.
+         */
         void RegisterWidget(std::unique_ptr<Editor::FEditorWidget> Widget);
+        /**
+         * @brief 버튼을 등록합니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Handler 처리에 사용할 처리기입니다.
+         */
         void RegisterButton(Core::FString Label, FAction Handler);
+        /**
+         * @brief 텍스트 입력을 등록합니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Hint 처리에 사용할 Hint입니다.
+         * @param Getter 처리에 사용할 조회함수입니다.
+         * @param Setter 처리에 사용할 Setter입니다.
+         * @param Capacity 처리에 사용할 Capacity입니다.
+         */
         void RegisterTextInput(Core::FString Label, Core::FString Hint, FTextGetter Getter, FTextSetter Setter, Index_t Capacity);
 
+        /**
+         * @brief 슬라이더를 등록합니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Minimum 범위의 하한입니다.
+         * @param Maximum 범위의 상한입니다.
+         * @param Getter 처리에 사용할 조회함수입니다.
+         * @param Setter 처리에 사용할 Setter입니다.
+         * @param Format 처리에 사용할 형식입니다.
+         * @param DragSpeed 처리에 사용할 드래그 속력입니다.
+         */
         void RegisterSlider(Core::FString Label, float Minimum, float Maximum, FFloatGetter Getter, FFloatSetter Setter, Core::FString Format, float DragSpeed = 0.0f);
+        /**
+         * @brief 슬라이더를 등록합니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Minimum 범위의 하한입니다.
+         * @param Maximum 범위의 상한입니다.
+         * @param Getter 조회함수 단계에서 호출할 함수입니다.
+         * @param Setter 설정 함수 단계에서 호출할 함수입니다.
+         * @param Format 처리에 사용할 형식입니다.
+         * @param DragSpeed 처리에 사용할 드래그 속력입니다.
+         */
         void RegisterSlider(Core::FString Label, float Minimum, float Maximum, std::function<float()> Getter, std::function<void(float)> Setter, Core::FString Format, float DragSpeed = 0.0f);
+        /**
+         * @brief 검사 상자를 등록합니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Getter 처리에 사용할 조회함수입니다.
+         * @param Setter 처리에 사용할 Setter입니다.
+         */
         void RegisterCheckBox(Core::FString Label, FBoolGetter Getter, FBoolSetter Setter);
+        /**
+         * @brief 검사 상자를 등록합니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Getter 조회함수 단계에서 호출할 함수입니다.
+         * @param Setter 설정 함수 단계에서 호출할 함수입니다.
+         */
         void RegisterCheckBox(Core::FString Id, Core::FString Label, std::function<bool()> Getter, std::function<void(bool)> Setter);
 
+        /**
+         * @brief 입력 슬라이더를 등록합니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Member 처리에 사용할 Member입니다.
+         * @param Minimum 범위의 하한입니다.
+         * @param Maximum 범위의 상한입니다.
+         * @param Format 처리에 사용할 형식입니다.
+         */
         void RegisterInputSlider(Core::FString Label, FInputFloat Member, float Minimum, float Maximum, Core::FString Format);
+        /**
+         * @brief 뷰포트 슬라이더를 등록합니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Minimum 범위의 하한입니다.
+         * @param Maximum 범위의 상한입니다.
+         * @param Getter 처리에 사용할 조회함수입니다.
+         * @param Setter 처리에 사용할 Setter입니다.
+         * @param Format 처리에 사용할 형식입니다.
+         * @param DragSpeed 처리에 사용할 드래그 속력입니다.
+         */
         void RegisterViewportSlider(Core::FString Label, float Minimum, float Maximum, FViewportFloatGetter Getter, FViewportFloatSetter Setter, Core::FString Format, float DragSpeed);
+        /**
+         * @brief 기즈모 슬라이더를 등록합니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Setting 처리에 사용할 Setting입니다.
+         * @param Minimum 범위의 하한입니다.
+         * @param Maximum 범위의 상한입니다.
+         * @param Format 처리에 사용할 형식입니다.
+         * @param DragSpeed 처리에 사용할 드래그 속력입니다.
+         */
         void RegisterGizmoSlider(Core::FString Label, Editor::EGizmoSetting Setting, float Minimum, float Maximum, Core::FString Format, float DragSpeed = 0.0f);
+        /**
+         * @brief 통계 위젯을 등록합니다.
+         * @param Group 처리에 사용할 Group입니다.
+         */
         void RegisterStatisticsWidget(const Core::FString& Group);
 
+        /**
+         * @brief 실수 Change를 적용합니다.
+         * @param Setter 설정 함수 단계에서 호출할 함수입니다.
+         * @param Value 처리에 사용할 값입니다.
+         */
         void ApplyFloatChange(const std::function<void(float)>& Setter, float Value);
+        /**
+         * @brief 불리언 Change를 적용합니다.
+         * @param Setter 설정 함수 단계에서 호출할 함수입니다.
+         * @param Value 값 여부를 지정합니다.
+         */
         void ApplyBoolChange(const std::function<void(bool)>& Setter, bool Value);
 
+        /** @brief 설정 Action를 저장합니다. */
         void SaveSettingsAction();
+        /** @brief 초기화 설정 팝업을 엽니다. */
         void OpenResetSettingsPopup();
+        /** @brief 설정을 닫습니다. */
         void CloseSettings();
+        /** @brief 에디터 설정의 확인 초기화 설정 동작을 처리합니다. */
         void ConfirmResetSettings();
+        /** @brief 설정 팝업을 닫습니다. */
         void CloseSettingsPopup();
 
+        /** @brief 에디터 설정의 다시 로드 변경 사항 셰이더 목록 동작을 처리합니다. */
         void ReloadChangedShaders();
+        /** @brief 그림자 아틀라스를 엽니다. */
         void OpenShadowAtlas();
+        /** @brief 시작 장면을 저장합니다. */
         void SaveStartupScene();
 
+        /**
+         * @brief 테마 필터를 반환합니다.
+         * @return 테마 필터입니다.
+         */
         Core::FString GetThemeFilter() const;
+        /**
+         * @brief 테마 필터를 설정합니다.
+         * @param Value 테마 필터에 적용할 새 값입니다.
+         */
         void SetThemeFilter(const Core::FString& Value);
+        /**
+         * @brief 시작 장면을 반환합니다.
+         * @return 시작 장면입니다.
+         */
         Core::FString GetStartupScene() const;
+        /**
+         * @brief 시작 장면을 설정합니다.
+         * @param Value 시작 장면에 적용할 새 값입니다.
+         */
         void SetStartupScene(const Core::FString& Value);
 
+        /**
+         * @brief 자동 UI 스케일 상태인지 확인합니다.
+         * @return 자동 UI 스케일 조건을 만족하면 true입니다.
+         */
         bool IsAutomaticUIScale() const;
+        /**
+         * @brief 자동 UI 스케일을 설정합니다.
+         * @param Automatic 자동 여부를 지정합니다.
+         */
         void SetAutomaticUIScale(bool Automatic);
+        /**
+         * @brief 수동 UI 스케일 상태인지 확인합니다.
+         * @return 수동 UI 스케일 조건을 만족하면 true입니다.
+         */
         bool IsManualUIScale() const;
+        /**
+         * @brief 사용자 UI 스케일을 반환합니다.
+         * @return 사용자 UI 스케일입니다.
+         */
         float GetUserUIScale() const;
+        /**
+         * @brief 사용자 UI 스케일을 설정합니다.
+         * @param Scale 처리에 사용할 스케일입니다.
+         */
         void SetUserUIScale(float Scale);
+        /**
+         * @brief 글꼴 크기를 반환합니다.
+         * @return 글꼴 크기입니다.
+         */
         float GetFontSize() const;
+        /**
+         * @brief 글꼴 크기를 설정합니다.
+         * @param Size 처리에 사용할 크기입니다.
+         */
         void SetFontSize(float Size);
 
+        /**
+         * @brief 키보드 내비게이션 활성화되어 있는지 확인합니다.
+         * @return 키보드 내비게이션 활성화되어 있으면 true입니다.
+         */
         bool IsKeyboardNavigationEnabled() const;
+        /**
+         * @brief 키보드 내비게이션 활성화를 설정합니다.
+         * @param Enabled 이 기능의 활성화 여부입니다.
+         */
         void SetKeyboardNavigationEnabled(bool Enabled);
+        /**
+         * @brief 제목 막대 이동 전용 상태인지 확인합니다.
+         * @return 제목 막대 이동 전용 조건을 만족하면 true입니다.
+         */
         bool IsTitleBarMoveOnly() const;
+        /**
+         * @brief 제목 막대 이동 전용을 설정합니다.
+         * @param Enabled 이 기능의 활성화 여부입니다.
+         */
         void SetTitleBarMoveOnly(bool Enabled);
+        /**
+         * @brief 입력 실수를 반환합니다.
+         * @param Member 처리에 사용할 Member입니다.
+         * @return 입력 실수입니다.
+         */
         float GetInputFloat(FInputFloat Member) const;
+        /**
+         * @brief 입력 실수를 설정합니다.
+         * @param Member 처리에 사용할 Member입니다.
+         * @param Value 입력 실수에 적용할 새 값입니다.
+         */
         void SetInputFloat(FInputFloat Member, float Value);
 
+        /**
+         * @brief 가로 분할을 반환합니다.
+         * @return 가로 분할입니다.
+         */
         float GetHorizontalSplit() const;
+        /**
+         * @brief 가로 분할을 설정합니다.
+         * @param Value 가로 분할에 적용할 새 값입니다.
+         */
         void SetHorizontalSplit(float Value);
+        /**
+         * @brief 세로 분할을 반환합니다.
+         * @return 세로 분할입니다.
+         */
         float GetVerticalSplit() const;
+        /**
+         * @brief 세로 분할을 설정합니다.
+         * @param Value 세로 분할에 적용할 새 값입니다.
+         */
         void SetVerticalSplit(float Value);
+        /**
+         * @brief 뷰포트 실수를 반환합니다.
+         * @param Getter 처리에 사용할 조회함수입니다.
+         * @return 뷰포트 실수입니다.
+         */
         float GetViewportFloat(FViewportFloatGetter Getter) const;
+        /**
+         * @brief 뷰포트 실수를 설정합니다.
+         * @param Setter 처리에 사용할 Setter입니다.
+         * @param Value 뷰포트 실수에 적용할 새 값입니다.
+         */
         void SetViewportFloat(FViewportFloatSetter Setter, float Value);
 
+        /**
+         * @brief 필드 의 뷰를 반환합니다.
+         * @return 필드 의 뷰입니다.
+         */
         float GetFieldOfView() const;
+        /**
+         * @brief 필드 의 뷰를 설정합니다.
+         * @param Value 필드 의 뷰에 적용할 새 값입니다.
+         */
         void SetFieldOfView(float Value);
+        /**
+         * @brief 근거리 클립을 반환합니다.
+         * @return 근거리 클립입니다.
+         */
         float GetNearClip() const;
+        /**
+         * @brief 근거리 클립을 설정합니다.
+         * @param Value 근거리 클립에 적용할 새 값입니다.
+         */
         void SetNearClip(float Value);
+        /**
+         * @brief 원거리 클립을 반환합니다.
+         * @return 원거리 클립입니다.
+         */
         float GetFarClip() const;
+        /**
+         * @brief 원거리 클립을 설정합니다.
+         * @param Value 원거리 클립에 적용할 새 값입니다.
+         */
         void SetFarClip(float Value);
 
+        /**
+         * @brief 기즈모 실수를 반환합니다.
+         * @param Setting 처리에 사용할 Setting입니다.
+         * @return 기즈모 실수입니다.
+         */
         float GetGizmoFloat(Editor::EGizmoSetting Setting) const;
+        /**
+         * @brief 기즈모 실수를 설정합니다.
+         * @param Setting 처리에 사용할 Setting입니다.
+         * @param Value 기즈모 실수에 적용할 새 값입니다.
+         */
         void SetGizmoFloat(Editor::EGizmoSetting Setting, float Value);
+        /**
+         * @brief 표시 Option를 반환합니다.
+         * @param Member 처리에 사용할 Member입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool GetShowOption(FShowFlag Member) const;
+        /**
+         * @brief 표시 Option를 설정합니다.
+         * @param Member 처리에 사용할 Member입니다.
+         * @param Value 값 여부를 지정합니다.
+         */
         void SetShowOption(FShowFlag Member, bool Value);
+        /**
+         * @brief 뷰포트 명령 선택 표시 상태인지 확인합니다.
+         * @param Command 처리에 사용할 명령입니다.
+         * @return 뷰포트 명령 선택 표시 조건을 만족하면 true입니다.
+         */
         bool IsViewportCommandChecked(Editor::EViewportCommand Command) const;
+        /**
+         * @brief 뷰포트 명령 Checked를 설정합니다.
+         * @param Command 처리에 사용할 명령입니다.
+         * @param Enabled 이 기능의 활성화 여부입니다.
+         */
         void SetViewportCommandChecked(Editor::EViewportCommand Command, bool Enabled);
 
+        /**
+         * @brief 수직 동기화 활성화되어 있는지 확인합니다.
+         * @return 수직 동기화 활성화되어 있으면 true입니다.
+         */
         bool IsVSyncEnabled() const;
+        /**
+         * @brief 수직 동기화 활성화를 설정합니다.
+         * @param Enabled 이 기능의 활성화 여부입니다.
+         */
         void SetVSyncEnabled(bool Enabled);
+        /**
+         * @brief 통계 창 표시 상태인지 확인합니다.
+         * @return 통계 창 표시 조건을 만족하면 true입니다.
+         */
         bool IsStatisticsWindowVisible() const;
+        /**
+         * @brief 통계 창 표시를 설정합니다.
+         * @param Visible 표시 여부를 지정합니다.
+         */
         void SetStatisticsWindowVisible(bool Visible);
+        /**
+         * @brief 탭 표시 상태인지 확인합니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         * @return 탭 표시 조건을 만족하면 true입니다.
+         */
         bool IsTabVisible(const Core::FString& Id) const;
+        /**
+         * @brief 탭 표시를 설정합니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         * @param Visible 표시 여부를 지정합니다.
+         */
         void SetTabVisible(const Core::FString& Id, bool Visible);
+        /**
+         * @brief 통계 활성화되어 있는지 확인합니다.
+         * @param Group 처리에 사용할 Group입니다.
+         * @return 통계 활성화되어 있으면 true입니다.
+         */
         bool IsStatisticEnabled(const Core::FString& Group) const;
+        /**
+         * @brief 통계 활성화를 설정합니다.
+         * @param Group 처리에 사용할 Group입니다.
+         * @param Enabled 이 기능의 활성화 여부입니다.
+         */
         void SetStatisticEnabled(const Core::FString& Group, bool Enabled);
 
+        /**
+         * @brief 위젯을 그립니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         */
         void DrawWidget(const char* Id);
+        /**
+         * @brief 설정 클라이언트를 반환합니다.
+         * @return 설정 클라이언트에 대한 참조입니다.
+         */
         Editor::FEditorViewportClient& GetSettingsClient() const;
 
         /**
@@ -277,6 +590,7 @@ namespace Editor {
         void ResetSettings();
 
     private:
+        /** @brief 위젯 목록 항목을 키로 조회하는 매핑입니다. */
         std::unordered_map<Core::FString, std::unique_ptr<Editor::FEditorWidget>> mWidgets{};
 
         /**

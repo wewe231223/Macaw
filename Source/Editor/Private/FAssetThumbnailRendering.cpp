@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 에셋 종류에 따라 콘텐츠 브라우저의 썸네일을 준비하고 그립니다.
+ * @ingroup Editor
+ */
+
 #include "FAssetThumbnailRendering.h"
 
 #include "FPhysicsAssetEditing.h"
@@ -24,17 +30,31 @@
 
 using namespace Editor;
 
+/** @brief 에셋 썸네일 렌더링 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
+    /** @brief 미리 보기에서 메시와 애니메이션 재생에 사용하는 구성 요소를 보관합니다. */
     struct FPreviewRig {
+        /** @brief 메시에 접근하는 포인터입니다. */
         Asset::USkeletalMesh* mMesh{};
+        /** @brief 스켈레톤에 접근하는 포인터입니다. */
         Asset::USkeleton* mSkeleton{};
     };
 
+    /** @brief 미리 보기에서 재생할 애니메이션의 트랙을 보관합니다. */
     struct FAnimationTracks {
+        /** @brief 순번 경로입니다. */
         std::filesystem::path mSequencePath{};
+        /** @brief 애니메이션 트랙 목록에 사용하는 본 이름 목록 문자열입니다. */
         std::unordered_set<Core::FString> mBoneNames{};
     };
 
+    /**
+     * @brief Nearby 에셋 목록을 찾습니다.
+     * @param Catalog 처리에 사용할 카탈로그입니다.
+     * @param Path 작업 대상 경로입니다.
+     * @param Type 처리에 사용할 타입입니다.
+     * @return Nearby 에셋 목록입니다.
+     */
     Core::TArray<std::filesystem::path> FindNearbyAssets(const FEditorAssetCatalog& Catalog, const std::filesystem::path& Path, Asset::EAssetType Type) {
         const auto Folder{Core::FilePath::ToLower(Path.parent_path())};
         const auto Parent{Folder.parent_path()};
@@ -67,6 +87,13 @@ namespace {
         return Result;
     }
 
+    /**
+     * @brief 호환 상태인지 확인합니다.
+     * @param Mesh 처리에 사용할 메시입니다.
+     * @param Skeleton 처리에 사용할 스켈레톤입니다.
+     * @param Names 작업 대상의 이름 목록입니다.
+     * @return 호환 조건을 만족하면 true입니다.
+     */
     bool IsCompatible(const Asset::USkeletalMesh& Mesh, const Asset::USkeleton& Skeleton, const std::unordered_set<Core::FString>& Names) {
         const auto& Bones{Skeleton.GetBones()};
 
@@ -81,6 +108,14 @@ namespace {
         return static_cast<std::size_t>(Matches) == Names.size();
     }
 
+    /**
+     * @brief 애니메이션 스켈레톤을 찾습니다.
+     * @param Catalog 처리에 사용할 카탈로그입니다.
+     * @param Path 작업 대상 경로입니다.
+     * @param Mesh 처리에 사용할 메시입니다.
+     * @param Names 작업 대상의 이름 목록입니다.
+     * @return 애니메이션 스켈레톤의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+     */
     Asset::USkeleton* FindAnimationSkeleton(FEditorAssetCatalog& Catalog, const std::filesystem::path& Path, const Asset::USkeletalMesh& Mesh, const std::unordered_set<Core::FString>& Names) {
         Asset::FAssetManager& Assets{*Catalog.GetAssets()};
         Core::FString SkeletonPath{};
@@ -102,6 +137,11 @@ namespace {
         return nullptr;
     }
 
+    /**
+     * @brief 트랙 목록을 수집합니다.
+     * @param Sequence 처리에 사용할 순번입니다.
+     * @param Tracks 처리한 트랙 목록을 기록할 인수입니다.
+     */
     void CollectTracks(const Asset::UAnimSequence& Sequence, FAnimationTracks& Tracks) {
         if (Tracks.mSequencePath.empty()) {
             Tracks.mSequencePath = Core::FilePath::FromUtf8(Sequence.GetAssetPath());
@@ -112,6 +152,11 @@ namespace {
         }
     }
 
+    /**
+     * @brief 트랙 목록을 수집합니다.
+     * @param BlendSpace 처리에 사용할 블렌딩 공간입니다.
+     * @param Tracks 처리에 사용할 트랙 목록입니다.
+     */
     void CollectTracks(const Asset::UBlendSpace& BlendSpace, FAnimationTracks& Tracks) {
         for (const auto& Sample : BlendSpace.GetSamples()) {
             if (const auto* Sequence{Sample.mAnimation.Get()}) {
@@ -120,6 +165,12 @@ namespace {
         }
     }
 
+    /**
+     * @brief 트랙 목록을 수집합니다.
+     * @param Assets 처리에 사용할 에셋 목록입니다.
+     * @param Graph 처리에 사용할 그래프입니다.
+     * @param Tracks 처리에 사용할 트랙 목록입니다.
+     */
     void CollectTracks(Asset::FAssetManager& Assets, const Asset::UAnimGraph& Graph, FAnimationTracks& Tracks) {
         Core::FString Error{};
 
@@ -148,6 +199,16 @@ namespace {
         }
     }
 
+    /**
+     * @brief 애니메이션 리그를 찾습니다.
+     * @param Catalog 처리에 사용할 카탈로그입니다.
+     * @param Path 작업 대상 경로입니다.
+     * @param Tracks 처리에 사용할 트랙 목록입니다.
+     * @param MeshPath 처리에 사용할 메시 경로입니다.
+     * @param SkeletonPath 처리에 사용할 스켈레톤 경로입니다.
+     * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+     * @return 애니메이션 리그입니다.
+     */
     FPreviewRig FindAnimationRig(FEditorAssetCatalog& Catalog, const std::filesystem::path& Path, const FAnimationTracks& Tracks, const Core::FString& MeshPath, const Core::FString& SkeletonPath, Core::FString& Error) {
         Asset::FAssetManager& Assets{*Catalog.GetAssets()};
 
@@ -184,6 +245,12 @@ namespace {
         return {};
     }
 
+    /**
+     * @brief 포즈를 적용합니다.
+     * @param Component 처리에 사용할 컴포넌트입니다.
+     * @param Pose 처리에 사용할 포즈입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool ApplyPose(Engine::USkeletalMeshComponent& Component, const Core::TArray<FTransform>& Pose) {
         Core::TArray<FMatrix> Transforms{};
         Transforms.reserve(Pose.size());
@@ -195,6 +262,14 @@ namespace {
         return Component.SetLocalPose(Transforms);
     }
 
+    /**
+     * @brief 메시 미리 보기를 설정합니다.
+     * @param Display 처리에 사용할 표시입니다.
+     * @param Mesh 처리에 사용할 메시입니다.
+     * @param Skeleton 처리에 사용할 스켈레톤입니다.
+     * @param ShowBones 스켈레톤의 본을 화면에 함께 표시할지 지정합니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool SetMeshPreview(Viewer::FAssetViewer& Display, Asset::USkeletalMesh* Mesh, Asset::USkeleton* Skeleton, bool ShowBones) {
         if (Mesh == nullptr || !Mesh->IsValid() || (Skeleton != nullptr && !IsCompatible(*Mesh, *Skeleton, {})) || !Display.SetAsset(Mesh, Asset::EAssetType::SkeletalMesh)) {
             return false;

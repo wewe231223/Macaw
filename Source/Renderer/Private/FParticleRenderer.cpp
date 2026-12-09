@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 이미터에서 생성한 스프라이트, 메시, 리본 및 빔 렌더링 데이터를 제출합니다.
+ * @ingroup Renderer
+ */
+
 #include "FParticleRenderer.h"
 #include "RendererStats.h"
 #include "Asset/UMaterial.h"
@@ -10,8 +16,10 @@
 
 namespace Renderer {
 
+    /** @brief 파티클 렌더러 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
+        /** @brief 파티클 렌더러에서 사용하는 기본 텍스처 크기 상수입니다. */
         constexpr Uint32 DefaultTextureSize{64};
 
         /**
@@ -20,6 +28,12 @@ namespace Renderer {
         constexpr float MinimumPinch{0.1f};
 
         // 90°보다 더 꺾인 점에서 폭 배율을 줄여, 되돌아가는 꼭짓점에서 폭이 진행 방향으로 누워 띠가 접히는 것을 막습니다.
+        /**
+         * @brief Pinch를 계산합니다.
+         * @param Points 처리에 사용할 점 목록입니다.
+         * @param Index 처리에 사용할 인덱스입니다.
+         * @return Pinch입니다.
+         */
         float ComputePinch(std::span<const Engine::FParticleTrailPoint> Points, Index_t Index) {
             if (Index == 0 || Index + 1 >= Points.size()) {
                 return 1.0f;

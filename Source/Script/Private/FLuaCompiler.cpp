@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief LuaJIT에서 소스의 구문을 검사하고 실패하면 컴파일러 진단을 돌려줍니다.
+ * @ingroup Script
+ */
+
 #include "Script/FLuaCompiler.h"
 
 #include "Core/FilePath.h"

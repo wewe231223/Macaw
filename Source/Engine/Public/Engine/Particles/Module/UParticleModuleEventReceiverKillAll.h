@@ -20,11 +20,18 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 파티클 모듈 이벤트 수신자 제거 전체를 기본 초기 상태로 구성합니다. */
         UParticleModuleEventReceiverKillAll();
 
+        /** @brief 파티클 모듈 이벤트 수신자 제거 전체의 수명을 종료합니다. */
         ~UParticleModuleEventReceiverKillAll() override;
 
     public:
+        /**
+         * @brief 배달할 때 이 모듈을 가진 에미터 인스턴스로 부릅니다.
+         * @param Owner 처리에 사용할 소유자입니다.
+         * @param Event 처리에 사용할 이벤트입니다.
+         */
         void ProcessEvent(Engine::FParticleEmitterInstance& Owner, const Engine::FParticleEventData& Event) const override;
 
     private:

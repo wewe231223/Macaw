@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 생성 시 파티클 초기 속도를 설정합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleVelocity.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

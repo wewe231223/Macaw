@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief GUID로 에셋의 위치와 식별 정보를 조회하고 셰이더 에셋의 로드, 저장 및 임포트를 처리합니다.
+ * @ingroup Asset
+ */
+
 #include "Asset/FAssetManager.h"
 
 #include "Asset/UMaterial.h"

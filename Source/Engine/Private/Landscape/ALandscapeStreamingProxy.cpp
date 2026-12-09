@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 스트리밍 가능한 지형 구역을 대표 액터에 연결합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/ALandscapeStreamingProxy.h"
 #include "Engine/Landscape/ALandscape.h"
 #include "Engine/Landscape/ULandscapeComponent.h"

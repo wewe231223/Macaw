@@ -65,6 +65,10 @@ namespace Editor {
         ~FSequencerWidget() override;
 
     public:
+        /**
+         * @brief 액터를 설정합니다.
+         * @param Actor 처리에 사용할 액터입니다.
+         */
         void SetActor(CoreUObject::TObjectRef<Engine::ALevelSequenceActor> Actor);
 
     public:

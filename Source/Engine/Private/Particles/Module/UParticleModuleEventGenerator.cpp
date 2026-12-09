@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 설정된 발생 조건에 따라 파티클 이벤트를 전달합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleEventGenerator.h"
 
 namespace Engine {

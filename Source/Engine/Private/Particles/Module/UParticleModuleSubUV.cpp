@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 텍스처 아틀라스의 서브 이미지 프레임을 선택합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleSubUV.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

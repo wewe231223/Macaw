@@ -73,8 +73,23 @@ namespace Editor {
          * @return 폴더 검색을 완료하면 true입니다.
          */
         bool Refresh(Core::FString& Error);
+        /**
+         * @brief Loose 텍스처 목록을 가져옵니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ImportLooseTextures(Core::FString& Error);
+        /**
+         * @brief 임포트된 텍스처 소스 상태인지 확인합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @return 임포트된 텍스처 소스 조건을 만족하면 true입니다.
+         */
         bool IsImportedTextureSource(const std::filesystem::path& Path) const;
+        /**
+         * @brief 텍스처 소스를 찾습니다.
+         * @param AssetPath 처리에 사용할 에셋 경로입니다.
+         * @return 텍스처 소스입니다.
+         */
         std::filesystem::path FindTextureSource(const std::filesystem::path& AssetPath) const;
 
         /**

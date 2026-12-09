@@ -142,6 +142,12 @@ namespace Asset {
          */
         const FBox& GetBounds() const;
 
+        /**
+         * @brief 스켈레탈 메시의 계산 스키닝된 월드 경계 동작을 처리합니다.
+         * @param SkinMatrices 처리에 사용할 스킨 Matrices입니다.
+         * @param ComponentToWorld 처리에 사용할 컴포넌트 대상 월드입니다.
+         * @return 계산 스키닝된 월드 경계입니다.
+         */
         FBox CalcSkinnedWorldBounds(std::span<const FMatrix> SkinMatrices, const FMatrix& ComponentToWorld) const;
 
         /**
@@ -334,7 +340,9 @@ namespace Asset {
          */
         Uint32 mSkinMatrixCount{};
 
+        /** @brief 스켈레탈 메시에서 사용하는 스킨 Influence 경계 목록입니다. */
         Core::TArray<std::optional<FBox>> mSkinInfluenceBounds{};
+        /** @brief Unweighted 경계입니다. */
         std::optional<FBox> mUnweightedBounds{};
 
         /**

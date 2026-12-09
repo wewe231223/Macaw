@@ -102,19 +102,85 @@ namespace Asset {
 
     public:
 
+        /**
+         * @brief 에셋 레지스트리를 갱신합니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool RefreshAssetRegistry(Core::FString& Error);
+        /**
+         * @brief 임포트 소스 상태인지 확인합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @return 임포트 소스 조건을 만족하면 true입니다.
+         */
         static bool IsImportSource(const std::filesystem::path& Path);
+        /**
+         * @brief 텍스처 소스 상태인지 확인합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @return 텍스처 소스 조건을 만족하면 true입니다.
+         */
         static bool IsTextureSource(const std::filesystem::path& Path);
+        /**
+         * @brief 에셋 경로를 찾습니다.
+         * @param Guid 처리에 사용할 GUID입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 에셋 경로입니다.
+         */
         std::filesystem::path FindAssetPath(const Core::FGuid& Guid, Core::FString& Error);
+        /**
+         * @brief 에셋을 읽어 들입니다.
+         * @param Guid 처리에 사용할 GUID입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @param ExpectedClass 처리에 사용할 Expected 클래스입니다.
+         * @return 에셋의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         CoreUObject::UObject* LoadAsset(const Core::FGuid& Guid, Core::FString& Error, const CoreUObject::UClass* ExpectedClass = nullptr);
 
+        /**
+         * @brief 참조를 해석합니다.
+         * @param Reference 처리한 참조를 기록할 인수입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         template <typename T>
         bool ResolveReference(CoreUObject::TObjectRef<T>& Reference, Core::FString& Error);
 
+        /**
+         * @brief 셰이더를 읽어 들입니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 셰이더의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         RenderCore::UShader* LoadShader(const std::filesystem::path& Path, Core::FString& Error);
+        /**
+         * @brief 셰이더 소스를 읽어 들입니다.
+         * @param SourcePath 처리에 사용할 소스 경로입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 셰이더 소스의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         RenderCore::UShader* LoadShaderSource(const Core::FString& SourcePath, Core::FString& Error);
+        /**
+         * @brief 셰이더를 가져옵니다.
+         * @param Source 처리에 사용할 소스입니다.
+         * @param Directory 처리에 사용할 디렉터리입니다.
+         * @param ImportedPath 처리에 사용할 임포트된 경로입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ImportShader(const std::filesystem::path& Source, const std::filesystem::path& Directory, std::filesystem::path& ImportedPath, Core::FString& Error);
+        /**
+         * @brief 셰이더를 저장합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Shader 처리에 사용할 셰이더입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SaveShader(const std::filesystem::path& Path, RenderCore::UShader& Shader, Core::FString& Error);
+        /**
+         * @brief 셰이더 경로를 반환합니다.
+         * @param Shader 처리에 사용할 셰이더입니다.
+         * @return 셰이더 경로입니다.
+         */
         Core::FString GetShaderPath(const RenderCore::UShader* Shader) const;
 
         /**
@@ -122,7 +188,15 @@ namespace Asset {
          * @return 객체가 보유한 데이터의 참조이며 소유 객체의 수명 동안 유효합니다.
          */
         const std::filesystem::path& GetContentRoot() const;
+        /**
+         * @brief 엔진 콘텐츠 루트를 반환합니다.
+         * @return 엔진 콘텐츠 루트에 대한 읽기 전용 참조입니다.
+         */
         const std::filesystem::path& GetEngineContentRoot() const;
+        /**
+         * @brief 엔진 셰이더 루트를 반환합니다.
+         * @return 엔진 셰이더 루트에 대한 읽기 전용 참조입니다.
+         */
         const std::filesystem::path& GetEngineShaderRoot() const;
 
         /**
@@ -131,13 +205,29 @@ namespace Asset {
          * @note 런타임은 이 관리자가 임포트하는 동안 유지되어야 하며, 엔진은 런타임을 종료하기 전에 nullptr로 되돌립니다.
          */
         void SetPhysicsRuntime(PhysicsRuntime::FPhysicsRuntime* Runtime);
+        /**
+         * @brief 에셋 저장된 처리기를 설정합니다.
+         * @param Handler 처리기 단계에서 호출할 함수입니다.
+         */
         void SetAssetSavedHandler(std::function<void(const std::filesystem::path&, Asset::EAssetType)> Handler);
+        /**
+         * @brief 에셋 관리자에서 계산하거나 보관한 Migrate 에셋을 반환합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool MigrateAsset(const std::filesystem::path& Path, Core::FString& Error);
 
 		// 단일 월드 전환 시 이전 맵의 에셋 캐시와 은퇴 목록을 비워 피크 메모리를 낮춤
+		/** @brief 레벨 캐시 목록을 해제합니다. */
 		void ReleaseLevelCaches();
 
 		// 활성 월드에서 참조하지 않는 정적 및 스켈레탈 메시 캐시만 선택 회수
+		/**
+		 * @brief 에셋 관리자에서 계산하거나 보관한 Prune Unused Meshes를 반환합니다.
+		 * @param ActiveMeshAssets 처리에 사용할 활성 메시 에셋 목록입니다.
+		 * @return Prune Unused Meshes입니다.
+		 */
 		Uint32 PruneUnusedMeshes(const Core::TArray<const CoreUObject::UObject*>& ActiveMeshAssets);
 
         /**
@@ -184,9 +274,36 @@ namespace Asset {
          * @return 검증한 콘텐츠 내부 경로이며 실패하면 비어 있습니다.
          */
         std::filesystem::path ResolvePath(const std::filesystem::path& Path, Core::FString& Error) const;
+        /**
+         * @brief 쓰기허용 경로를 해석합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 쓰기허용 경로입니다.
+         */
         std::filesystem::path ResolveWritablePath(const std::filesystem::path& Path, Core::FString& Error) const;
+        /**
+         * @brief Redirected 경로를 해석합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Redirectors 처리에 사용할 리디렉터 목록입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return Redirected 경로입니다.
+         */
         std::filesystem::path ResolveRedirectedPath(const std::filesystem::path& Path, Core::TArray<std::filesystem::path>& Redirectors, Core::FString& Error) const;
+        /**
+         * @brief 에셋 관리자에서 계산하거나 보관한 Rewrite 바이너리 에셋 참조 목록을 반환합니다.
+         * @param Type 처리에 사용할 타입입니다.
+         * @param Payload 처리한 페이로드를 기록할 인수입니다.
+         * @param Remap 재매핑 단계에서 호출할 함수입니다.
+         * @param Changed 변경 사항 여부를 지정합니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool RewriteBinaryAssetReferences(Asset::EAssetType Type, Core::TArray<Uint8>& Payload, const std::function<Core::FString(const Core::FString&, bool)>& Remap, bool& Changed, Core::FString& Error) const;
+        /**
+         * @brief 리디렉터 디렉터리 상태인지 확인합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @return 리디렉터 디렉터리 조건을 만족하면 true입니다.
+         */
         bool IsRedirectorDirectory(const std::filesystem::path& Path) const;
 
         /**
@@ -258,6 +375,12 @@ namespace Asset {
          * @return 캐시된 에셋의 비소유 주소이며, 로드에 실패하면 nullptr입니다.
          */
         Asset::UTexture2D* LoadTexture(const std::filesystem::path& Path, Core::FString& Error);
+        /**
+         * @brief 텍스처 기준 GUID를 읽어 들입니다.
+         * @param Guid 처리에 사용할 GUID입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 텍스처 기준 GUID의 주소입니다.
+         */
         Asset::UTexture2D* LoadTextureByGuid(const Core::FGuid& Guid, Core::FString& Error);
 
         /**
@@ -368,6 +491,7 @@ namespace Asset {
         /**
          * @brief 등록된 에셋 종류의 생성·로드 방법을 찾습니다.
          * @return 등록되지 않았으면 nullptr입니다.
+         * @param Type 처리에 사용할 타입입니다.
          */
         const Asset::FAssetTypeHandler* FindAssetTypeHandler(Asset::EAssetType Type) const;
 
@@ -398,6 +522,7 @@ namespace Asset {
          * @param[in] Object 저장할 객체이며 등록한 클래스여야 합니다.
          * @param[out] Error 실패 원인입니다.
          * @return 저장에 성공하면 true입니다.
+         * @param ReplaceCached 교체 Cached 여부를 지정합니다.
          */
         bool SaveRegisteredAsset(const std::filesystem::path& Path, Asset::EAssetType Type, CoreUObject::UObject& Object, Core::FString& Error, bool ReplaceCached = false);
 
@@ -417,6 +542,13 @@ namespace Asset {
          * @return 저장과 캐시 갱신에 성공하면 true입니다.
          */
         bool SaveMaterial(const std::filesystem::path& Path, const Asset::UMaterial& Material, Core::FString& Error);
+        /**
+         * @brief 머티리얼 인스턴스를 저장합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Instance 처리에 사용할 인스턴스입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SaveMaterialInstance(const std::filesystem::path& Path, const Asset::UMaterialInstance& Instance, Core::FString& Error);
 
         /**
@@ -481,6 +613,14 @@ namespace Asset {
          * @return 요청한 처리를 완료하면 true, 실패하면 false입니다.
          */
         bool SaveTexture(const std::filesystem::path& Path, const Asset::UTexture2D& Texture, Core::FString& Error);
+        /**
+         * @brief 텍스처를 저장합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Texture 처리에 사용할 텍스처입니다.
+         * @param Updated 처리에 사용할 갱신됨입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SaveTexture(const std::filesystem::path& Path, Asset::UTexture2D& Texture, Asset::UTexture2D& Updated, Core::FString& Error);
 
         /**
@@ -520,20 +660,92 @@ namespace Asset {
          * @param[in] Path 은퇴시킬 에셋 파일 또는 폴더 경로입니다.
          */
         void RetireAssets(const std::filesystem::path& Path);
+        /**
+         * @brief 에셋 관리자에서 계산하거나 보관한 Rename 콘텐츠 경로를 반환합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Destination 처리에 사용할 목적지입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool RenameContentPath(const std::filesystem::path& Path, const std::filesystem::path& Destination, Core::FString& Error);
 
     private:
 
+        /**
+         * @brief 콘텐츠 경로를 해석합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param ReferencePath 처리한 참조 경로를 기록할 인수입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 콘텐츠 경로입니다.
+         */
         std::filesystem::path ResolveContentPath(const std::filesystem::path& Path, std::filesystem::path& ReferencePath, Core::FString& Error) const;
+        /**
+         * @brief 에셋 경로를 해석합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param ReferencePath 처리에 사용할 참조 경로입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @param Redirectors 처리에 사용할 리디렉터 목록입니다.
+         * @return 에셋 경로입니다.
+         */
         std::filesystem::path ResolveAssetPath(const std::filesystem::path& Path, std::filesystem::path& ReferencePath, Core::FString& Error, Core::TArray<std::filesystem::path>* Redirectors = nullptr) const;
+        /**
+         * @brief 에셋 로드 경로를 해석합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Key 처리한 키를 기록할 인수입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 에셋 로드 경로입니다.
+         */
         std::filesystem::path ResolveAssetLoadPath(const std::filesystem::path& Path, Core::FString& Key, Core::FString& Error) const;
+        /**
+         * @brief 콘텐츠 리디렉터를 찾습니다.
+         * @param Resolved 처리에 사용할 Resolved입니다.
+         * @param ReferencePath 처리에 사용할 참조 경로입니다.
+         * @param Suffix 처리한 Suffix를 기록할 인수입니다.
+         * @return 콘텐츠 리디렉터입니다.
+         */
         std::filesystem::path FindContentRedirector(const std::filesystem::path& Resolved, const std::filesystem::path& ReferencePath, std::filesystem::path& Suffix) const;
+        /**
+         * @brief 경로 Within 루트를 반환합니다.
+         * @param Root 처리에 사용할 루트입니다.
+         * @param Path 작업 대상 경로입니다.
+         * @return 경로 Within 루트입니다.
+         */
         std::filesystem::path GetPathWithinRoot(const std::filesystem::path& Root, const std::filesystem::path& Path) const;
 
+        /**
+         * @brief 에셋 파일을 저장합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Type 처리에 사용할 타입입니다.
+         * @param Payload 처리에 사용할 페이로드입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @param Guid 처리에 사용할 GUID입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SaveAssetFile(const std::filesystem::path& Path, Asset::EAssetType Type, std::span<const Uint8> Payload, Core::FString& Error, const Core::FGuid& Guid);
+        /**
+         * @brief 저장 식별정보를 반환합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Guid 처리에 사용할 GUID입니다.
+         * @return 저장 식별정보입니다.
+         */
         Core::FGuid GetSaveIdentity(const std::filesystem::path& Path, const Core::FGuid& Guid) const;
+        /**
+         * @brief 에셋 식별정보를 검증합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Guid 처리에 사용할 GUID입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ValidateAssetIdentity(const std::filesystem::path& Path, const Core::FGuid& Guid, Core::FString& Error);
 
+        /**
+         * @brief 네이티브 에셋을 가져옵니다.
+         * @param Source 처리에 사용할 소스입니다.
+         * @param Parent 처리에 사용할 부모입니다.
+         * @param ImportedPath 처리한 임포트된 경로를 기록할 인수입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ImportNativeAsset(const std::filesystem::path& Source, const std::filesystem::path& Parent, std::filesystem::path& ImportedPath, Core::FString& Error);
 
         /**
@@ -549,15 +761,20 @@ namespace Asset {
 
     private:
 
+        /** @brief 에셋 경로 목록 항목을 키로 조회하는 매핑입니다. */
         Core::TMap<Core::FGuid, std::filesystem::path, Core::FGuidHash> mAssetPaths{};
+        /** @brief 셰이더 목록 항목을 키로 조회하는 매핑입니다. */
         Core::TMap<Core::FString, std::unique_ptr<RenderCore::UShader>> mShaders{};
 
         /**
          * @brief 에셋 접근을 제한하는 프로젝트 콘텐츠 폴더의 절대 경로입니다.
          */
         std::filesystem::path mContentRoot{};
+        /** @brief 엔진 콘텐츠 루트입니다. */
         std::filesystem::path mEngineContentRoot{};
+        /** @brief 엔진 셰이더 루트입니다. */
         std::filesystem::path mEngineShaderRoot{};
+        /** @brief 에셋 저장된입니다. */
         std::function<void(const std::filesystem::path&, Asset::EAssetType)> mAssetSaved{};
 
         /**

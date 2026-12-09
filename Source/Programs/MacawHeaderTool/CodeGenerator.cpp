@@ -13,6 +13,7 @@
 #include <map>
 #include <set>
 
+/** @brief 헤더 도구 관련 타입과 연산을 묶습니다. */
 namespace HeaderTool {
 
     /**

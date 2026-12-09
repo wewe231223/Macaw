@@ -28,6 +28,7 @@ namespace PhysicsRuntime {
      * @brief 바디 생성과 설정 검증에 쓰는 로그 범주와 보조 함수입니다.
      */
     namespace {
+        /** @brief 바디 인스턴스에서 사용하는 로컬 로그 카테고리입니다. */
         DEFINE_LOG_CATEGORY_STATIC(LogPhysics, Log, All);
 
         /**
@@ -39,6 +40,11 @@ namespace PhysicsRuntime {
             return std::isfinite(Value) && Value >= 0.0f;
         }
 
+        /**
+         * @brief 차량을 등록 해제합니다.
+         * @param Scene 처리에 사용할 장면입니다.
+         * @param Body 처리에 사용할 바디입니다.
+         */
         void UnregisterVehicle(FPhysicsScene* Scene, const FBodyInstance& Body) {
             if (auto* Vehicles{Scene != nullptr ? Scene->GetVehicleManager() : nullptr}) {
                 Vehicles->UnregisterVehicle(Body);
@@ -93,6 +99,9 @@ namespace PhysicsRuntime {
 
             /**
              * @brief 대상 형상의 응답과 제외 조건으로 결과 종류를 정합니다.
+             * @param Shape 처리에 사용할 형상입니다.
+             * @param Actor 처리에 사용할 액터입니다.
+             * @return pre 필터입니다.
              */
             physx::PxQueryHitType::Enum preFilter(const physx::PxFilterData&, const physx::PxShape* Shape, const physx::PxRigidActor* Actor, physx::PxHitFlags&) override {
                 if (Shape == nullptr || Actor == nullptr || Actor == mQuerier.GetPxRigidActor()) {
@@ -119,6 +128,7 @@ namespace PhysicsRuntime {
 
             /**
              * @brief 사후 필터는 쓰지 않습니다.
+             * @return 이후 필터입니다.
              */
             physx::PxQueryHitType::Enum postFilter(const physx::PxFilterData&, const physx::PxQueryHit&) override {
                 return physx::PxQueryHitType::eNONE;

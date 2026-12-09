@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 내장 소스 편집기의 파일, 탭, 진단과 편집 작업을 관리합니다.
+ * @ingroup NativeIDE
+ */
+
 #include "NativeIDE/FIDEContent.h"
 #include "FSourceIntellisense.h"
 #include "Core/FAtomicFileWriter.h"
@@ -14,9 +20,17 @@ using namespace std::chrono_literals;
 
 using namespace NativeIDE;
 
+/** @brief IDE 콘텐츠 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
+    /** @brief IDE 콘텐츠에서 사용하는 Utf 8 Bom 상수입니다. */
     constexpr std::string_view Utf8Bom{"\xEF\xBB\xBF"};
 
+    /**
+     * @brief 소스를 읽습니다.
+     * @param Path 작업 대상 경로입니다.
+     * @param Source 처리에 사용할 소스입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool ReadSource(const std::filesystem::path& Path, std::string& Source) {
         std::ifstream File{Path, std::ios::binary | std::ios::ate};
         const std::streamoff Size{File.tellg()};
@@ -29,6 +43,12 @@ namespace {
         return File.seekg(0) && File.read(Source.data(), Size);
     }
 
+    /**
+     * @brief 선 Endings를 변환합니다.
+     * @param Text 처리에 사용할 텍스트입니다.
+     * @param LineEnding 처리에 사용할 선 Ending입니다.
+     * @return 선 Endings입니다.
+     */
     std::string ConvertLineEndings(std::string_view Text, std::string_view LineEnding) {
         std::string Result{};
         Result.reserve(Text.size());

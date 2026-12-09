@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 위젯 트리와 속성을 직렬화하는 UI 에셋 형식을 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UWidgetAsset.h"
 #include "Asset/FAssetManager.h"
 #include "Asset/UTexture2D.h"
@@ -18,9 +24,17 @@
 
 namespace Engine {
 
+	/** @brief 위젯 에셋 구현에서만 사용하는 보조 선언을 묶습니다. */
 	namespace {
+		/** @brief 위젯 에셋에서 사용하는 위젯 에셋 버전 상수입니다. */
 		constexpr Uint32 WidgetAssetVersion{1u};
 
+		/**
+		 * @brief Vec 2 필드를 아카이브에 기록하거나 복원합니다.
+		 * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+		 * @param Name 작업 대상의 이름입니다.
+		 * @param Value 처리에 사용할 값입니다.
+		 */
 		void SerializeVec2Field(Core::FArchive& Archive, std::string_view Name, FVector2& Value) {
 			if (Archive.IsLoading() && !Archive.HasField(Name)) {
 				return;
@@ -33,6 +47,12 @@ namespace Engine {
 			}
 		}
 
+		/**
+		 * @brief Vec 4 필드를 아카이브에 기록하거나 복원합니다.
+		 * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+		 * @param Name 작업 대상의 이름입니다.
+		 * @param Value 처리에 사용할 값입니다.
+		 */
 		void SerializeVec4Field(Core::FArchive& Archive, std::string_view Name, FVector4& Value) {
 			if (Archive.IsLoading() && !Archive.HasField(Name)) {
 				return;
@@ -47,6 +67,11 @@ namespace Engine {
 			}
 		}
 
+		/**
+		 * @brief 노드 데이터를 아카이브에 기록하거나 복원합니다.
+		 * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+		 * @param Node 처리한 노드를 기록할 인수입니다.
+		 */
 		void SerializeNodeData(Core::FArchive& Archive, Engine::FWidgetNodeData& Node) {
 			if (!Archive.IsLoading() || Archive.HasField("Name")) {
 				Archive.Serialize("Name", Node.mName);

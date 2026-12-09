@@ -51,6 +51,12 @@ using namespace Editor;
  * @brief FAssetEditorManager 구현에 한정되는 내부 형식·상수·도우미 함수입니다.
  */
 namespace {
+    /**
+     * @brief 셰이더 진단을 추가합니다.
+     * @param Line 처리에 사용할 선입니다.
+     * @param SourcePath 처리에 사용할 소스 경로입니다.
+     * @param Diagnostics 처리에 사용할 진단입니다.
+     */
     void AddShaderDiagnostic(std::string_view Line, const std::filesystem::path& SourcePath, std::vector<NativeIDE::FIDEContent::FDiagnostic>& Diagnostics) {
         const auto Suffix{Line.find("): ")};
         const auto Prefix{Suffix != std::string_view::npos ? Line.rfind('(', Suffix) : std::string_view::npos};
@@ -90,6 +96,13 @@ namespace {
         }
     }
 
+    /**
+     * @brief 셰이더 소스를 검증합니다.
+     * @param Context 처리에 사용할 컨텍스트입니다.
+     * @param Path 작업 대상 경로입니다.
+     * @param Source 처리에 사용할 소스입니다.
+     * @return 검증 셰이더 소스입니다.
+     */
     std::future<NativeIDE::FIDEContent::FBuildResult> ValidateShaderSource(FEditorContext& Context, const std::filesystem::path& Path, std::string_view Source) {
         const auto* Renderer{Context.GetRenderer()};
         if (Renderer == nullptr) {
@@ -157,6 +170,7 @@ namespace {
          * @param[in] Type 편집할 에셋의 종류입니다.
          * @param[in] WindowName 탭 콘텐츠에 사용할 고유 ImGui 창 이름입니다.
          * @param[in] Content 호스트 툴킷이 소유할 메시 또는 애니메이션 편집기입니다.
+         * @param Messages 처리에 사용할 메시지 목록입니다.
          */
         FHostedAssetEditorToolkit(FEditorContext* Context, Platform::FWindowsApplication* Platform, const std::filesystem::path& Path, Asset::EAssetType Type, Core::FString WindowName, FContent Content, FMessageBox& Messages);
 
@@ -180,10 +194,15 @@ namespace {
 
         /**
          * @brief 애니메이션 시퀀스 편집기의 미저장 변경을 확인할 항목을 반환합니다.
+         * @return 닫기 확인창 값입니다. 결과가 없으면 빈 값입니다.
          */
         std::optional<FMessageBox::FSavePrompt> GetClosePrompt() override;
 
     private:
+        /**
+         * @brief 탭 닫기를 요청합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool RequestTabClose();
 
         /**
@@ -212,6 +231,7 @@ namespace {
          * @brief 호스팅한 메시 또는 애니메이션 편집기의 소유 객체입니다.
          */
         FContent mContent{};
+        /** @brief 메시지 목록입니다. */
         FMessageBox& mMessages;
     };
 

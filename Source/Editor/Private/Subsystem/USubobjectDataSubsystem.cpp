@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 액터 하위 오브젝트의 계층과 편집에 필요한 데이터를 관리합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Subsystem/USubobjectDataSubsystem.h"
 #include "CoreUObject/Reflection/Cast.h"
 #include "CoreUObject/Reflection/FArrayOps.h"

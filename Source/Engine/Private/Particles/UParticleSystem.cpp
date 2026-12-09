@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 파티클 시스템을 이루는 이미터 목록과 시스템 공통 설정을 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/UParticleSystem.h"
 #include "Engine/Particles/UParticleEmitter.h"
 #include "Core/Literals/UnitLiterals.h"
@@ -8,12 +14,14 @@
 #include <algorithm>
 #include <string>
 
+/** @brief 파티클 시스템에서 사용하는 로컬 로그 카테고리입니다. */
 DEFINE_LOG_CATEGORY_STATIC(LogParticles, Log, All);
 
 using namespace Core::Literals;
 
 namespace Engine {
 
+    /** @brief 파티클 시스템 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
         /**

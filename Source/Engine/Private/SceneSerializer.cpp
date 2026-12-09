@@ -20,11 +20,20 @@
 
 namespace Engine {
 
+    /** @brief 장면 직렬화기 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
+        /** @brief 장면 직렬화기에서 사용하는 장면 페이로드 Magic 상수입니다. */
         constexpr Core::TStaticArray<Uint8, 8> ScenePayloadMagic{'M', 'A', 'C', 'A', 'W', 'S', 'C', 'N'};
+        /** @brief 장면 직렬화기에서 사용하는 장면 페이로드 버전 상수입니다. */
         constexpr Uint32 ScenePayloadVersion{1};
+        /** @brief 장면 직렬화기에서 사용하는 장면 페이로드 헤더 크기 상수입니다. */
         constexpr std::size_t ScenePayloadHeaderSize{ScenePayloadMagic.size() + sizeof(Uint32) * 2};
 
+        /**
+         * @brief 내비게이션을 저장합니다.
+         * @param Level 처리에 사용할 레벨입니다.
+         * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+         */
         void SaveNavigation(const Engine::ULevel& Level, Serialization::FMemoryArchive& Archive) {
             for (const auto& Actor : Level.GetActors()) {
                 auto* NavMesh{CoreUObject::Cast<Engine::ARecastNavMesh>(Actor.get())};
@@ -35,6 +44,11 @@ namespace Engine {
             }
         }
 
+        /**
+         * @brief 내비게이션을 읽어 들입니다.
+         * @param Level 처리에 사용할 레벨입니다.
+         * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+         */
         void LoadNavigation(const Engine::ULevel& Level, Serialization::FMemoryArchive& Archive) {
             Core::TMap<Core::FGuid, Engine::ARecastNavMesh*, Core::FGuidHash> NavMeshes{};
             for (const auto& Actor : Level.GetActors()) {

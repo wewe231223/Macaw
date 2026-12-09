@@ -85,7 +85,9 @@ namespace Asset {
         PhysicsAsset,
         Redirector, ///< 옮기거나 이름을 바꾼 에셋의 새 경로를 가리킵니다.
 		// 인게임 UI 위젯 트리를 JSON 본문으로 저장하는 위젯 에셋
+		/** @brief 위젯 트리와 스타일을 직렬화한 UI 에셋입니다. */
 		Widget,
+        /** @brief 부모 머티리얼과 파라미터 재정의를 직렬화한 에셋입니다. */
         MaterialInstance
     };
 
@@ -111,9 +113,18 @@ namespace Asset {
          * @param[in] Payload 헤더를 제외한 에셋 본문의 바이트 데이터입니다.
          * @param[out] Error 실패 원인을 받을 오류 문자열입니다.
          * @return 요청한 처리를 완료하면 true, 실패하면 false입니다.
+         * @param Guid 처리에 사용할 GUID입니다.
          */
         static bool Save(const std::filesystem::path& Path, Asset::EAssetType Type, std::span<const Uint8> Payload, Core::FString& Error, const Core::FGuid& Guid = Core::FGuid::Null());
 
+        /**
+         * @brief 식별정보를 반환합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Type 처리에 사용할 타입입니다.
+         * @param Guid 처리에 사용할 GUID입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool GetIdentity(const std::filesystem::path& Path, Asset::EAssetType& Type, Core::FGuid& Guid, Core::FString& Error);
 
         /**
@@ -126,11 +137,39 @@ namespace Asset {
          */
         static bool Load(const std::filesystem::path& Path, Asset::EAssetType Type, Core::TArray<Uint8>& Payload, Core::FString& Error);
 
+        /**
+         * @brief 에셋 파일에서 계산하거나 보관한 Migrate를 반환합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Type 처리에 사용할 타입입니다.
+         * @param Migrated Migrated 여부를 지정합니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool Migrate(const std::filesystem::path& Path, Asset::EAssetType& Type, bool& Migrated, Core::FString& Error);
 
+        /**
+         * @brief 최대 페이로드 크기를 반환합니다.
+         * @return 최대 페이로드 크기입니다.
+         */
         static Uint64 GetMaximumPayloadSize();
 
+        /**
+         * @brief 썸네일을 읽어 들입니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Type 처리에 사용할 타입입니다.
+         * @param Thumbnail 처리한 썸네일을 기록할 인수입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool LoadThumbnail(const std::filesystem::path& Path, Asset::EAssetType Type, Core::TArray<Uint8>& Thumbnail);
+        /**
+         * @brief 썸네일을 저장합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Type 처리에 사용할 타입입니다.
+         * @param Thumbnail 처리에 사용할 썸네일입니다.
+         * @param SavedTime 처리에 사용할 저장된 시간입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool SaveThumbnail(const std::filesystem::path& Path, Asset::EAssetType Type, std::span<const Uint8> Thumbnail, std::filesystem::file_time_type SavedTime, Core::FString& Error);
     };
 

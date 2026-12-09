@@ -37,9 +37,14 @@ namespace Engine {
      */
     struct FPrimitiveSceneProxy {
     public:
+        /** @brief 프리미티브 장면 프록시의 수명을 종료합니다. */
         virtual ~FPrimitiveSceneProxy();
 
     public:
+        /**
+         * @brief 정점 팩터리 타입을 반환합니다.
+         * @return 정점 팩터리 타입입니다.
+         */
         virtual Engine::EVertexFactoryType GetVertexFactoryType() const;
 
         /**
@@ -102,6 +107,7 @@ namespace Engine {
          */
         bool mCastShadow{true};
 
+        /** @brief 캐스팅 원거리 그림자 여부를 나타냅니다. */
         bool mCastFarShadow{};
 
         /**

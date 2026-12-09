@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 생성 시 위치 분포를 샘플링해 파티클 초기 위치를 정합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleLocation.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

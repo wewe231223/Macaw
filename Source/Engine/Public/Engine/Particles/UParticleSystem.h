@@ -49,8 +49,10 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 파티클 시스템을 기본 초기 상태로 구성합니다. */
         UParticleSystem();
 
+        /** @brief 파티클 시스템의 수명을 종료합니다. */
         ~UParticleSystem() override;
 
     public:
@@ -67,76 +69,129 @@ namespace Engine {
         /**
          * @brief 직렬화로 깊게 복사한 편집용 복사본입니다. Build까지 끝냅니다.
          * @return 실패하면 nullptr입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
          */
         std::unique_ptr<Engine::UParticleSystem> Duplicate(Core::FString& Error) const;
 
         /**
          * @brief LOD 수이며 LODDistances 항목 수와 같습니다.
+         * @return 개수 LOD 목록입니다.
          */
         Index_t GetNumLODs() const;
 
         /**
          * @brief LOD i를 쓰기 시작하는 카메라 거리(m)입니다. [0]은 항상 0입니다.
+         * @return LOD 거리 목록에 대한 읽기 전용 참조입니다.
          */
         const Core::TArray<Core::FLength>& GetLODDistances() const;
 
+        /**
+         * @brief LOD 거리를 반환합니다.
+         * @param Index 처리에 사용할 인덱스입니다.
+         * @return LOD 거리입니다.
+         */
         Core::FLength GetLODDistance(Index_t Index) const;
 
         /**
          * @brief LOD 0의 거리는 바꿀 수 없습니다.
+         * @param Index 처리에 사용할 인덱스입니다.
+         * @param Distance 처리에 사용할 거리입니다.
          */
         void SetLODDistance(Index_t Index, Core::FLength Distance);
 
+        /**
+         * @brief LOD 방식을 반환합니다.
+         * @return LOD 방식입니다.
+         */
         Engine::EParticleSystemLODMethod GetLODMethod() const;
 
+        /**
+         * @brief LOD 방식을 설정합니다.
+         * @param Method 처리에 사용할 방식입니다.
+         */
         void SetLODMethod(Engine::EParticleSystemLODMethod Method);
 
         /**
          * @brief Automatic에서 거리를 다시 재는 간격입니다.
+         * @return LOD 거리 검사 시간입니다.
          */
         Core::FTime GetLODDistanceCheckTime() const;
 
+        /**
+         * @brief LOD 거리 검사 시간을 설정합니다.
+         * @param Interval 처리에 사용할 간격입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetLODDistanceCheckTime(Core::FTime Interval);
 
         /**
          * @brief Index - 1 레벨을 복사해 Index에 넣습니다(1 <= Index <= GetNumLODs()). 모든 에미터에 적용합니다.
+         * @param Index 처리에 사용할 인덱스입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
          */
         bool InsertLOD(Index_t Index);
 
         /**
          * @brief LOD 0은 지울 수 없습니다(1 <= Index < GetNumLODs()). 모든 에미터에 적용합니다.
+         * @param Index 처리에 사용할 인덱스입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
          */
         bool RemoveLOD(Index_t Index);
 
+        /**
+         * @brief 이미터 목록을 반환합니다.
+         * @return 이미터 목록에 대한 읽기 전용 참조입니다.
+         */
         const Core::TArray<std::unique_ptr<Engine::UParticleEmitter>>& GetEmitters() const;
 
         /**
          * @return 범위 밖이면 nullptr입니다.
+         * @param Index 처리에 사용할 인덱스입니다.
          */
         Engine::UParticleEmitter* GetEmitter(Index_t Index) const;
 
+        /**
+         * @brief 개수 이미터 목록을 반환합니다.
+         * @return 이미터 목록입니다.
+         */
         Index_t GetNumEmitters() const;
 
         /**
          * @return 없으면 -1입니다.
+         * @param Emitter 처리에 사용할 이미터입니다.
          */
         Int32 FindEmitterIndex(const Engine::UParticleEmitter* Emitter) const;
 
+        /**
+         * @brief 이미터를 추가합니다.
+         * @param Emitter 소유권을 전달할 이미터 객체입니다.
+         */
         void AddEmitter(std::unique_ptr<Engine::UParticleEmitter> Emitter);
 
         /**
          * @brief 지정 위치에 넣습니다. 범위를 넘으면 끝에 넣습니다.
+         * @param Emitter 소유권을 전달할 이미터 객체입니다.
+         * @param Index 처리에 사용할 인덱스입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
          */
         bool InsertEmitter(std::unique_ptr<Engine::UParticleEmitter> Emitter, Index_t Index);
 
         /**
          * @brief 배열에서 빼서 돌려줍니다.
          * @return 없으면 nullptr입니다.
+         * @param Emitter 처리에 사용할 이미터입니다.
          */
         std::unique_ptr<Engine::UParticleEmitter> RemoveEmitter(const Engine::UParticleEmitter* Emitter);
 
+        /**
+         * @brief 이미터를 이동합니다.
+         * @param From 처리에 사용할 시작입니다.
+         * @param To 처리에 사용할 대상입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool MoveEmitter(Index_t From, Index_t To);
 
+        /** @brief 이미터 목록을 비웁니다. */
         void ClearEmitters();
 
         void Serialize(Core::FArchive& Archive) override;
@@ -148,6 +203,7 @@ namespace Engine {
         void FixupLODSettings();
 
     private:
+        /** @brief 파티클 시스템에서 사용하는 이미터 목록입니다. */
         Core::TArray<std::unique_ptr<Engine::UParticleEmitter>> mEmitters{};
 
         /**
@@ -156,9 +212,11 @@ namespace Engine {
         UPROPERTY(Edit, Serialize, Category = "LOD")
         Core::TArray<Core::FLength> mLODDistances{};
 
+        /** @brief LOD 방식입니다. */
         UPROPERTY(Edit, Serialize, Category = "LOD", Name = "LODMethod", Getter = GetLODMethod, Setter = SetLODMethod)
         Engine::EParticleSystemLODMethod mLODMethod{Engine::EParticleSystemLODMethod::Automatic};
 
+        /** @brief LOD 거리 검사 시간입니다. */
         UPROPERTY(Edit, Serialize, Category = "LOD", Name = "LODDistanceCheckTime", Getter = GetLODDistanceCheckTime, Setter = SetLODDistanceCheckTime)
         Core::FTime mLODDistanceCheckTime{};
     };

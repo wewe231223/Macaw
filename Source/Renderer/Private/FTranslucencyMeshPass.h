@@ -33,6 +33,7 @@ namespace Renderer {
              * @brief 텍스트 그리기를 제공하는 렌더러의 비소유 주소입니다.
              */
             Renderer::FTextRenderer* mTextRenderer{};
+            /** @brief 파티클 렌더러에 접근하는 포인터입니다. */
             Renderer::FParticleRenderer* mParticleRenderer{};
 
             /**
@@ -59,12 +60,16 @@ namespace Renderer {
              * @brief 와이어프레임 반투명 렌더링 상태의 비소유 주소입니다.
              */
             ID3D11RasterizerState* mWireframeRasterizer{};
+            /** @brief 지형 LOD 목록에 접근하는 포인터입니다. */
             const FLandscapeViewLods* mLandscapeLods{};
         };
 
+        /** @brief 뷰 렌더링 완료 후 전달할 결과와 통계를 모읍니다. */
         struct FRenderResult {
         public:
+            /** @brief 그리기 Calls입니다. */
             Uint32 mDrawCalls{};
+            /** @brief 표시 프리미티브 목록입니다. */
             Uint32 mVisiblePrimitives{};
         };
 

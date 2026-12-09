@@ -63,7 +63,13 @@ namespace Renderer {
          */
         bool CreateShaders(ID3D11Device* Device, std::span<const Uint8> VertexCode, std::span<const Uint8> PixelCode);
 
-        /** @brief 세 DOF 픽셀 셰이더가 모두 준비되면 교체합니다. */
+        /** @brief 세 DOF 픽셀 셰이더가 모두 준비되면 교체합니다.
+         * @param Device 처리에 사용할 장치입니다.
+         * @param SeparateCode 처리에 사용할 Separate 코드입니다.
+         * @param BlurCode 처리에 사용할 흐림 코드입니다.
+         * @param CompositeCode 처리에 사용할 합성 코드입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool CreateDepthOfFieldShaders(ID3D11Device* Device, std::span<const Uint8> SeparateCode, std::span<const Uint8> BlurCode, std::span<const Uint8> CompositeCode);
 
         /**
@@ -82,6 +88,7 @@ namespace Renderer {
          * @param Context 드로·복사 명령을 제출할 D3D11 장치 컨텍스트입니다.
          * @param Source 복사하거나 읽을 원본 데이터입니다.
          * @param Destination 렌더 결과를 기록할 출력 텍스처입니다.
+         * @param Blend 처리에 사용할 블렌딩입니다.
          */
         void RenderTexture(ID3D11DeviceContext* Context, const Asset::UTexture2D& Source, Asset::UTexture2D& Destination, ID3D11BlendState* Blend);
 
@@ -89,6 +96,11 @@ namespace Renderer {
         /**
          * @brief 절반 해상도에서 전경과 배경을 분리 및 블러하고 전체 해상도에 합성합니다.
          * @param[in,out] Constants 레이어별 블러 패스마다 Settings.x를 바꿔 다시 올립니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         * @param Target 처리에 사용할 대상입니다.
+         * @param Source 처리에 사용할 소스입니다.
+         * @param Destination 처리에 사용할 목적지입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
          */
         bool RenderDepthOfField(ID3D11DeviceContext* Context, Renderer::FDXRenderTarget& Target, Renderer::FPostProcessConstants& Constants, const Asset::UTexture2D& Source, Asset::UTexture2D& Destination);
 
@@ -101,6 +113,14 @@ namespace Renderer {
          */
         void Draw(ID3D11DeviceContext* Context, const Asset::UTexture2D* Source, Asset::UTexture2D* Destination, const Asset::UTexture2D* Depth);
 
+        /**
+         * @brief 이후 처리 리소스 목록을 그립니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         * @param PixelShader 처리에 사용할 픽셀 셰이더입니다.
+         * @param Outputs 처리에 사용할 출력 목록입니다.
+         * @param Inputs 처리에 사용할 입력 목록입니다.
+         * @param Blend 처리에 사용할 블렌딩입니다.
+         */
         void Draw(ID3D11DeviceContext* Context, ID3D11PixelShader* PixelShader, std::span<ID3D11RenderTargetView* const> Outputs, std::span<ID3D11ShaderResourceView* const> Inputs, ID3D11BlendState* Blend = nullptr);
 
     private:
@@ -115,8 +135,11 @@ namespace Renderer {
          */
         Microsoft::WRL::ComPtr<ID3D11PixelShader> mPixelShader{};
 
+        /** @brief Separate 깊이 의 필드입니다. */
         Microsoft::WRL::ComPtr<ID3D11PixelShader> mSeparateDepthOfField{};
+        /** @brief 흐림 깊이 의 필드입니다. */
         Microsoft::WRL::ComPtr<ID3D11PixelShader> mBlurDepthOfField{};
+        /** @brief 합성 깊이 의 필드입니다. */
         Microsoft::WRL::ComPtr<ID3D11PixelShader> mCompositeDepthOfField{};
 
         /**

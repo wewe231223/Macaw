@@ -687,12 +687,23 @@ namespace Editor {
     }
 
     namespace {
+        /**
+         * @brief Neutral 버튼 색상을 반환합니다.
+         * @param Emphasis 처리에 사용할 Emphasis입니다.
+         * @return Neutral 버튼 색상입니다.
+         */
         ImVec4 GetNeutralButtonColor(float Emphasis) {
             const ImGuiStyle& Style{ImGui::GetStyle()};
 
             return ImLerp(Style.Colors[ImGuiCol_Button], Style.Colors[ImGuiCol_Text], Emphasis);
         }
 
+        /**
+         * @brief 에디터 스타일에서 계산하거나 보관한 호버 배경 버튼을 반환합니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Size 처리에 사용할 크기입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool HoverBackgroundButton(const char* Label, const ImVec2& Size) {
             const bool Pressed{ImGui::InvisibleButton(Label, Size, ImGuiButtonFlags_EnableNav)};
 

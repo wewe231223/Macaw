@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief Lua 가상 머신의 스택과 스크립트 호출 수명을 관리합니다.
+ * @ingroup Script
+ */
+
 #include "Script/FLuaVM.h"
 #include "Core/Types.h"
 
@@ -12,6 +18,7 @@
 
 using namespace Script;
 
+/** @brief Lua 가상머신 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
     constexpr Core::TStaticArray<const char*, static_cast<std::size_t>(ELuaCallback::Count)> CallbackNames{"BeginPlay", "Tick", "EndPlay", "OnOverlap", "OnEndOverlap", "OnHit", "OnAnimNotify"}; ///< 이벤트 슬롯 순서로 저장한 엔진 콜백의 Lua 함수 이름입니다.
 }

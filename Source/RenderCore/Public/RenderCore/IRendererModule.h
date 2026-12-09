@@ -55,6 +55,10 @@ namespace RenderCore {
          */
         virtual bool Initialize(void* WindowHandle, Uint32 Width, Uint32 Height) = 0;
 
+        /**
+         * @brief 앞 Shading를 사용하는지 확인합니다.
+         * @return 기본 구현에서는 false입니다.
+         */
         virtual bool UsesForwardShading() const;
 
         /**
@@ -100,6 +104,7 @@ namespace RenderCore {
          * @param Region 출력 이미지의 X, Y, 너비, 높이(픽셀)입니다.
          * @param Error 실패 원인을 기록할 출력 문자열입니다.
          * @return 호출자가 소유하는 출력 텍스처이며 실패하면 nullptr이고 Error에 원인을 기록합니다.
+         * @param CheckerboardBackground 투명도를 확인할 체크무늬 배경을 표시할지 지정합니다.
          */
         virtual std::unique_ptr<Asset::UTexture2D> CaptureTexture(const Asset::UTexture2D& Texture, Uint32 Width, Uint32 Height, const FVector4& Region, Core::FString& Error, bool CheckerboardBackground = false) = 0;
 
@@ -126,9 +131,19 @@ namespace RenderCore {
         virtual void BeginRenderingViewFamily(const Engine::FSceneViewFamily& Family) = 0;
 
 		// 씬 없이 뷰포트 렌더 타깃을 기본 배경색으로 초기화
+		/**
+		 * @brief 뷰포트 렌더 타깃을 비웁니다.
+		 * @param Target 처리에 사용할 대상입니다.
+		 */
 		virtual void ClearViewportRenderTarget(Engine::FRenderTarget* Target) = 0;
 
 		// 씬이나 카메라 없이 지정한 렌더 타깃에 뷰포트 UI를 출력
+		/**
+		 * @brief 뷰포트 UI를 렌더링합니다.
+		 * @param Target 처리에 사용할 대상입니다.
+		 * @param DrawList 처리에 사용할 그리기목록입니다.
+		 * @param ViewportSize 처리에 사용할 뷰포트 크기입니다.
+		 */
 		virtual void RenderViewportUI(Engine::FRenderTarget* Target, const Engine::FWidgetDrawList& DrawList, const FVector2& ViewportSize) = 0;
 
         /**
@@ -201,7 +216,16 @@ namespace RenderCore {
          * @return 요청한 처리를 완료하면 true, 실패하면 false입니다.
          */
         virtual bool ReloadChangedShaders() = 0;
+        /**
+         * @brief 렌더러 모듈의 다시 로드 전체 셰이더 목록 동작을 처리합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         virtual bool ReloadAllShaders() = 0;
+        /**
+         * @brief 셰이더 Validation 대상 목록을 반환합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @return 셰이더 Validation 대상 목록입니다.
+         */
         virtual Core::TArray<RenderCore::FShaderDescription> GetShaderValidationTargets(const std::filesystem::path& Path) const = 0;
 
         /**

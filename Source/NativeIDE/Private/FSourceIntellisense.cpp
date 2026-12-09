@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 편집 소스의 자동 완성 및 진단 정보를 언어 서버와 연결합니다.
+ * @ingroup NativeIDE
+ */
+
 #include "FSourceIntellisense.h"
 #include "Core/FilePath.h"
 #include "Core/Types.h"
@@ -14,16 +20,29 @@ using namespace std::chrono_literals;
 
 using namespace NativeIDE;
 
+/** @brief 소스 인텔리센스 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
+    /** @brief 소스 인텔리센스에서 사용하는 Syntax 진단 상수입니다. */
     constexpr size_t SyntaxDiagnostic{1};
+    /** @brief 소스 인텔리센스에서 사용하는 서버 진단 상수입니다. */
     constexpr size_t ServerDiagnostic{2};
 
+    /**
+     * @brief 프로그램 디렉터리를 반환합니다.
+     * @return 프로그램 디렉터리입니다.
+     */
     std::filesystem::path GetProgramDirectory() {
         Core::TStaticArray<wchar_t, 32768> Executable{};
         const DWORD Count{GetModuleFileNameW(nullptr, Executable.data(), static_cast<DWORD>(Executable.size()))};
         return Count > 0 && Count < Executable.size() ? std::filesystem::path{Executable.data()}.parent_path() : std::filesystem::path{};
     }
 
+    /**
+     * @brief 소스 인텔리센스에서 계산하거나 보관한 파일 Uri를 반환합니다.
+     * @param Path 작업 대상 경로입니다.
+     * @param Language 처리에 사용할 언어입니다.
+     * @return 파일 Uri입니다.
+     */
     std::string FileUri(const std::filesystem::path& Path, EIDELanguage Language) {
         constexpr char Hex[]{"0123456789ABCDEF"};
         const std::string Name{Core::FilePath::ToGenericUtf8(Path)};
@@ -42,6 +61,11 @@ namespace {
         return Uri;
     }
 
+    /**
+     * @brief 소스 인텔리센스의 Quote JSON 동작을 처리합니다.
+     * @param Text 처리에 사용할 텍스트입니다.
+     * @return Quote JSON입니다.
+     */
     std::string QuoteJson(std::string_view Text) {
         rapidjson::StringBuffer Buffer{};
         rapidjson::Writer<rapidjson::StringBuffer> Writer{Buffer};
@@ -49,6 +73,12 @@ namespace {
         return {Buffer.GetString(), Buffer.GetSize()};
     }
 
+    /**
+     * @brief 소스 인텔리센스를 반환합니다.
+     * @param Object 처리에 사용할 객체입니다.
+     * @param Key 처리에 사용할 키입니다.
+     * @return 조회에 대한 읽기 전용 참조입니다.
+     */
     const rapidjson::Value& Get(const rapidjson::Value& Object, const char* Key) {
         static const rapidjson::Value Null{};
         if (Object.IsObject()) {
@@ -60,10 +90,21 @@ namespace {
         return Null;
     }
 
+    /**
+     * @brief 소스 인텔리센스의 문자열 동작을 처리합니다.
+     * @param Value 처리에 사용할 값입니다.
+     * @return 문자열입니다.
+     */
     std::string_view String(const rapidjson::Value& Value) {
         return Value.IsString() ? std::string_view{Value.GetString(), Value.GetStringLength()} : std::string_view{};
     }
 
+    /**
+     * @brief 위치를 읽습니다.
+     * @param Value 처리에 사용할 값입니다.
+     * @param Position 처리한 위치를 기록할 인수입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool ReadPosition(const rapidjson::Value& Value, TextEditor::DocPos& Position) {
         const auto& Line{Get(Value, "line")};
         const auto& Column{Get(Value, "character")};

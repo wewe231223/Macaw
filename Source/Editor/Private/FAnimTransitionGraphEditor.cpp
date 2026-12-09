@@ -15,6 +15,7 @@
 using namespace Editor;
 using namespace TGL;
 
+/** @brief 애니메이션 전환 그래프 에디터 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
 
     using FRule = Asset::FAnimTransitionGraph; ///< 전이 조건의 원본 그래프 타입입니다.

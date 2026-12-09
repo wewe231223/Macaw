@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 하늘을 그리는 스카이 돔 컴포넌트를 소유합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/ASkyDomeActor.h"
 
 #include "CoreUObject/Reflection/NewObject.h"

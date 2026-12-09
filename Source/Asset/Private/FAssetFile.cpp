@@ -28,21 +28,27 @@ namespace Asset {
          * @brief 현재 지원하는 에셋 파일 형식 버전입니다.
          */
         constexpr Uint32 InitialAssetVersion{1};
+        /** @brief 에셋 파일에서 사용하는 GUID 에셋 버전 상수입니다. */
         constexpr Uint32 GuidAssetVersion{2};
+        /** @brief 에셋 파일에서 사용하는 썸네일 에셋 버전 상수입니다. */
         constexpr Uint32 ThumbnailAssetVersion{3};
 
         /**
          * @brief 에셋 파일에서 허용하는 최대 페이로드 바이트 수입니다.
          */
         constexpr Uint64 MaximumPayload{512ULL * 1024 * 1024};
+        /** @brief 에셋 파일에서 사용하는 최대 썸네일 상수입니다. */
         constexpr Uint32 MaximumThumbnail{1024 * 1024};
+        /** @brief 에셋 파일에서 사용하는 최대 리디렉터 페이로드 상수입니다. */
         constexpr Uint64 MaximumRedirectorPayload{128 * 1024};
 
         /**
          * @brief 페이로드 앞에 저장하는 에셋 헤더의 바이트 수입니다.
          */
         constexpr Uint64 HeaderSize{24};
+        /** @brief 에셋 파일에서 사용하는 GUID 헤더 크기 상수입니다. */
         constexpr Uint64 GuidHeaderSize{HeaderSize + 16};
+        /** @brief 에셋 파일에서 사용하는 썸네일 헤더 크기 상수입니다. */
         constexpr Uint64 ThumbnailHeaderSize{GuidHeaderSize + sizeof(Uint32)};
 
         /**
@@ -53,6 +59,9 @@ namespace Asset {
          * @param[out] Size 처리할 데이터의 바이트 수입니다.
          * @param[out] Error 실패 원인을 받을 오류 문자열입니다.
          * @return 요청한 처리를 완료하면 true, 실패하면 false입니다.
+         * @param Guid 처리한 GUID를 기록할 인수입니다.
+         * @param ThumbnailSize 처리한 썸네일 크기를 기록할 인수입니다.
+         * @param FileVersion 처리한 파일 버전을 기록할 인수입니다.
          */
         bool ReadHeader(const std::filesystem::path& Path, std::ifstream& Input, Asset::EAssetType& Type, Uint64& Size, Core::FGuid& Guid, Uint32& ThumbnailSize, Core::FString& Error, Uint32* FileVersion = nullptr) {
             Error.clear();
@@ -107,6 +116,14 @@ namespace Asset {
             return true;
         }
 
+        /**
+         * @brief 헤더를 기록합니다.
+         * @param Output 처리에 사용할 출력입니다.
+         * @param Type 처리에 사용할 타입입니다.
+         * @param Size 처리에 사용할 크기입니다.
+         * @param Guid 처리에 사용할 GUID입니다.
+         * @param ThumbnailSize 처리에 사용할 썸네일 크기입니다.
+         */
         void WriteHeader(std::ostream& Output, Asset::EAssetType Type, Uint64 Size, const Core::FGuid& Guid, Uint32 ThumbnailSize) {
             const Uint32 TypeValue{static_cast<Uint32>(Type)};
             Output.write(AssetMagic.data(), AssetMagic.size());
@@ -117,6 +134,18 @@ namespace Asset {
             Output.write(reinterpret_cast<const char*>(&ThumbnailSize), sizeof(ThumbnailSize));
         }
 
+        /**
+         * @brief 에셋 파일에서 계산하거나 보관한 Rewrite 에셋 파일을 반환합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Input 현재 처리할 입력입니다.
+         * @param Type 처리에 사용할 타입입니다.
+         * @param Size 처리에 사용할 크기입니다.
+         * @param Guid 처리에 사용할 GUID입니다.
+         * @param Thumbnail 처리에 사용할 썸네일입니다.
+         * @param SavedTime 처리에 사용할 저장된 시간입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool RewriteAssetFile(const std::filesystem::path& Path, std::ifstream& Input, Asset::EAssetType Type, Uint64 Size, const Core::FGuid& Guid, std::span<const Uint8> Thumbnail, std::filesystem::file_time_type SavedTime, Core::FString& Error) {
             Core::FAtomicFileWriter Writer{};
             if (!Writer.Open(Path, Error)) {

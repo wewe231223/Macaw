@@ -44,7 +44,9 @@
 using namespace Core::Literals;
 using namespace Editor;
 
+/** @brief 물리 에셋 에디터 툴킷 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
+    /** @brief 물리 에셋 에디터 툴킷에서 사용하는 각 모션 이름 목록 상수입니다. */
     constexpr const char* AngularMotionNames[]{"Free", "Limited", "Locked"};
 
     /**
@@ -188,6 +190,7 @@ namespace {
      * @param[in] Max 성분의 최대값입니다.
      * @param[in] Format 값이 같을 때 쓰는 printf 형식입니다.
      * @return 값이 바뀌었으면 true입니다.
+     * @param Defaults 처리에 사용할 기본 목록입니다.
      */
     template <typename TElem, typename TValue>
     bool EditVectorMember(const char* Label, const Core::TArray<TElem*>& Elems, const Core::TArray<TElem>& Defaults, TValue TElem::* Member, float Speed, float Min, float Max, const char* Format) {
@@ -250,6 +253,7 @@ namespace {
      * @param[in] Min 최소값입니다.
      * @param[in] Max 최대값입니다.
      * @return 값이 바뀌었으면 true입니다.
+     * @param Defaults 처리에 사용할 기본 목록입니다.
      */
     template <typename TElem>
     bool EditLengthMember(const char* Label, const Core::TArray<TElem*>& Elems, const Core::TArray<TElem>& Defaults, Core::FLength TElem::* Member, float Speed, float Min, float Max) {
@@ -290,21 +294,35 @@ namespace {
     }
 }
 
+/** @brief 편집 중 원래 값을 확인할 수 있도록 물리 바디의 기준 설정을 담습니다. */
 struct FPhysicsAssetEditorToolkit::FBaselineBody {
+    /** @brief 기준 상태 바디에서 사용하는 구 목록입니다. */
     Core::TArray<PhysicsRuntime::FKSphereElem> mSpheres{};
+    /** @brief 기준 상태 바디에서 사용하는 Boxes 목록입니다. */
     Core::TArray<PhysicsRuntime::FKBoxElem> mBoxes{};
+    /** @brief 기준 상태 바디에서 사용하는 Sphyls 목록입니다. */
     Core::TArray<PhysicsRuntime::FKSphylElem> mSphyls{};
+    /** @brief 시뮬레이션 물리 여부를 나타냅니다. */
     bool mSimulatePhysics{true};
+    /** @brief 충돌 활성화되어 있는지 나타냅니다. */
     bool mCollisionEnabled{true};
+    /** @brief 선형 감쇠입니다. */
     float mLinearDamping{0.1f};
+    /** @brief 각 감쇠입니다. */
     float mAngularDamping{0.5f};
+    /** @brief 질량 입력 Kg입니다. */
     float mMassInKg{0.0f};
+    /** @brief 관성 스케일입니다. */
     float mInertiaScale{1.0f};
+    /** @brief 바람 Influence입니다. */
     float mWindInfluence{0.0f};
 };
 
+/** @brief 물리 에셋 변경을 추적할 편집 전 상태를 보관합니다. */
 struct FPhysicsAssetEditorToolkit::FBaseline {
+    /** @brief 바디 목록 항목을 키로 조회하는 매핑입니다. */
     Core::TMap<Core::FString, FBaselineBody> mBodies{};
+    /** @brief 기준 상태에서 사용하는 제약 목록입니다. */
     Core::TArray<std::unique_ptr<PhysicsRuntime::FConstraintInstance>> mConstraints{};
 };
 

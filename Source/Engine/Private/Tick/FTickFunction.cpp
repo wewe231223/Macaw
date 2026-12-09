@@ -17,6 +17,7 @@
 
 namespace Engine {
 
+    /** @brief 프레임 갱신 함수 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
         /**

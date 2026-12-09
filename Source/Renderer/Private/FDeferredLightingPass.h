@@ -55,7 +55,9 @@ namespace Renderer {
              * @brief CPU와 셰이더 상수 배치의 정렬을 맞추는 패딩입니다.
              */
             Uint32 mDirectionalShadowCount{};
+            /** @brief 상수 목록에서 사용하는 방향광 그림자 방향 목록입니다. */
             Core::TStaticArray<float, 3> mDirectionalShadowDirection{};
+            /** @brief 방향광 그림자 시작입니다. */
             Uint32 mDirectionalShadowStart{};
         };
 
@@ -76,6 +78,7 @@ namespace Renderer {
          * @param VertexCode 컴파일된 정점 셰이더 바이트코드입니다.
          * @param PixelCode 컴파일된 픽셀 셰이더 바이트코드입니다.
          * @return 두 셰이더를 생성했으면 true입니다.
+         * @param DirectionalProjectionCode 처리에 사용할 방향광 투영 코드입니다.
          */
         bool CreateShaders(ID3D11Device* Device, std::span<const Uint8> VertexCode, std::span<const Uint8> PixelCode, std::span<const Uint8> DirectionalProjectionCode);
 
@@ -87,11 +90,19 @@ namespace Renderer {
          * @param Family 장면 뷰·조명·표시 모드를 제공하는 뷰 패밀리입니다.
          * @param Rasterizer 호출자가 소유하는 래스터라이저 상태입니다.
          * @return 제출한 드로 호출 수입니다.
+         * @param Shadows 처리에 사용할 그림자 목록입니다.
          */
         Uint32 Render(ID3D11DeviceContext* Context, const Renderer::FDXRenderTarget& Target, const Renderer::FPassTarget& Output, const Engine::FSceneViewFamily& Family, ID3D11RasterizerState* Rasterizer, const FShadowResources* Shadows);
 
     private:
 
+        /**
+         * @brief 지연 조명 패스에서 계산하거나 보관한 크기 조절 방향광 마스크를 반환합니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         * @param Width 처리에 사용할 너비입니다.
+         * @param Height 처리에 사용할 높이입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ResizeDirectionalMask(ID3D11DeviceContext* Context, Uint32 Width, Uint32 Height);
 
     private:
@@ -101,10 +112,15 @@ namespace Renderer {
          */
         RenderCore::TConstantBuffer<FConstants> mConstants{};
 
+        /** @brief 방향광 투영 셰이더입니다. */
         Microsoft::WRL::ComPtr<ID3D11PixelShader> mDirectionalProjectionShader{};
+        /** @brief 방향광 마스크 대상입니다. */
         Microsoft::WRL::ComPtr<ID3D11RenderTargetView> mDirectionalMaskTarget{};
+        /** @brief 방향광 마스크 리소스입니다. */
         Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> mDirectionalMaskResource{};
+        /** @brief 방향광 마스크 너비입니다. */
         Uint32 mDirectionalMaskWidth{};
+        /** @brief 방향광 마스크 높이입니다. */
         Uint32 mDirectionalMaskHeight{};
 
         /**

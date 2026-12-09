@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 레벨 액터를 스트리밍 셀로 나누고 셀 데이터와 매니페스트를 작성합니다.
+ * @ingroup Editor
+ */
+
 #include "WorldPartition/FWorldPartitionBuilder.h"
 #include "Core/FilePath.h"
 #include "Core/GuidHash.h"
@@ -42,9 +48,16 @@
 
 namespace Editor {
 
+	/** @brief 월드 파티션 생성기 구현에서만 사용하는 보조 선언을 묶습니다. */
 	namespace {
+		/** @brief 월드 파티션 생성기에서 사용하는 로컬 로그 카테고리입니다. */
 		DEFINE_LOG_CATEGORY_STATIC(LogWorldPartitionBuilder, Log, All);
 
+		/**
+		 * @brief 빌드 식별자를 구성합니다.
+		 * @param ContentHash 처리에 사용할 콘텐츠 해시입니다.
+		 * @return 빌드 식별자입니다.
+		 */
 		Core::FString MakeBuildId(Uint64 ContentHash) {
 			const std::chrono::system_clock::time_point Now{std::chrono::system_clock::now()};
 			const std::time_t RawTime{std::chrono::system_clock::to_time_t(Now)};
@@ -59,6 +72,11 @@ namespace Editor {
 			return Core::FString{Buffer};
 		}
 
+		/**
+		 * @brief 디렉터리 바이트를 계산합니다.
+		 * @param Directory 처리에 사용할 디렉터리입니다.
+		 * @return 디렉터리 바이트입니다.
+		 */
 		Uint64 ComputeDirectoryBytes(const std::filesystem::path& Directory) {
 			Uint64 TotalBytes{};
 			std::error_code Code{};

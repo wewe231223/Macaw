@@ -59,9 +59,11 @@ namespace Engine {
          */
         Core::FLength mSensorHeight{Core::FLength::FromBase(Engine::Lens::DefaultSensorHeightMillimeters * 0.001f)};
 
+        /** @brief 깊이 의 필드 설정입니다. */
         Engine::FDepthOfFieldSettings mDepthOfFieldSettings{};
 
     private:
+        /** @brief 기본 필드 의 뷰입니다. */
         static const Core::FAngle mDefaultFieldOfView;
     };
 

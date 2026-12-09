@@ -25,8 +25,22 @@ namespace Core {
             Engine ///< 엔진 공용 콘텐츠 마운트입니다.
         };
 
+        /**
+         * @brief 콘텐츠 Mount를 반환합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param RelativePath 처리한 상대 경로를 기록할 인수입니다.
+         * @return 콘텐츠 Mount입니다.
+         */
         EContentMount GetContentMount(const std::filesystem::path& Path, std::filesystem::path* RelativePath = nullptr);
+        /**
+         * @brief 엔진 콘텐츠 루트를 반환합니다.
+         * @return 엔진 콘텐츠 루트입니다.
+         */
         std::filesystem::path GetEngineContentRoot();
+        /**
+         * @brief 엔진 셰이더 루트를 반환합니다.
+         * @return 엔진 셰이더 루트입니다.
+         */
         std::filesystem::path GetEngineShaderRoot();
 
         /**

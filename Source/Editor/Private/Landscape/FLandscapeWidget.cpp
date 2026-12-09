@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 지형 생성, 높이 편집 및 레이어 페인팅에 사용하는 에디터 조작을 제공합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Landscape/FLandscapeWidget.h"
 #include "EditorStyle.h"
 #include "Editor/FEditorContext.h"
@@ -24,13 +30,19 @@
 #include <imgui_internal.h>
 
 namespace Editor {
+    /** @brief 지형 위젯 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
+        /** @brief 텍스처 편집 팔레트에 표시할 도구와 선택 정보를 묶습니다. */
         struct FPaletteTool {
+            /** @brief 레이블에 접근하는 포인터입니다. */
             const char* mLabel{};
+            /** @brief 팔레트 도구에 사용하는 아이콘입니다. */
             EEditorIcon mIcon{};
+            /** @brief 활성화되어 있는지 나타냅니다. */
             bool mEnabled{};
         };
 
+        /** @brief 지형 위젯에서 사용하는 Manage 도구 목록 상수입니다. */
         constexpr FPaletteTool ManageTools[]{
             {"New", EEditorIcon::Add, true},
             {"Import", EEditorIcon::Folder, true},
@@ -43,6 +55,7 @@ namespace Editor {
             {"Blueprint", EEditorIcon::Details}
         };
 
+        /** @brief 지형 위젯에서 사용하는 스컬프 도구 목록 상수입니다. */
         constexpr FPaletteTool SculptTools[]{
             {"Sculpt", EEditorIcon::Landscape, true},
             {"Erase", EEditorIcon::Eraser},
@@ -58,20 +71,28 @@ namespace Editor {
             {"Select", EEditorIcon::Marquee}
         };
 
+        /** @brief 지형 스컬프 도구 버튼 표시에 필요한 이름과 정보를 제공합니다. */
         struct FSculptToolPresentation {
+            /** @brief 스컬프 도구 Presentation에 사용하는 슬롯입니다. */
             Index_t mSlot{};
+            /** @brief 스컬프 도구 Presentation에 사용하는 최소입니다. */
             float mMinimum{};
+            /** @brief 스컬프 도구 Presentation에 사용하는 최대입니다. */
             float mMaximum{};
+            /** @brief 형식에 접근하는 포인터입니다. */
             const char* mFormat{};
+            /** @brief Hint에 접근하는 포인터입니다. */
             const char* mHint{};
         };
 
+        /** @brief 지형 위젯에서 사용하는 스컬프 도구 Presentations 상수입니다. */
         constexpr FSculptToolPresentation SculptToolPresentations[]{
             {0, 0.1f, 64.0f, "%.1f m/s", "LMB raises the terrain. Shift + LMB lowers it."},
             {2, 0.0f, 1.0f, "%.2f", "LMB smooths the terrain using nearby heights."},
             {3, 0.0f, 1.0f, "%.2f", "LMB flattens toward the height where the stroke started."}
         };
 
+        /** @brief 지형 위젯에서 사용하는 페인팅 도구 목록 상수입니다. */
         constexpr FPaletteTool PaintTools[]{
             {"Paint", EEditorIcon::PaintBrush},
             {"Smooth", EEditorIcon::PaintBucket},
@@ -80,6 +101,13 @@ namespace Editor {
             {"Select", EEditorIcon::Marquee}
         };
 
+        /**
+         * @brief 팔레트를 그립니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         * @param Tools 처리에 사용할 도구 목록입니다.
+         * @param Selected 처리에 사용할 선택입니다.
+         * @return 그리기 팔레트입니다.
+         */
         Index_t DrawPalette(const char* Id, std::span<const FPaletteTool> Tools, Index_t Selected) {
             const float Available{ImGui::GetContentRegionAvail().x};
             const float FontSize{ImGui::GetFontSize()};
@@ -131,6 +159,11 @@ namespace Editor {
             return Pressed;
         }
 
+        /**
+         * @brief 섹션을 그립니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool DrawSection(const char* Label) {
             ImGui::PushStyleColor(ImGuiCol_Header, ImGui::GetStyleColorVec4(ImGuiCol_TableHeaderBg));
             ImGui::PushStyleColor(ImGuiCol_HeaderHovered, ImGui::GetStyleColorVec4(ImGuiCol_ButtonHovered));
@@ -141,6 +174,11 @@ namespace Editor {
             return Expanded;
         }
 
+        /**
+         * @brief 설정을 시작합니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool BeginSettings(const char* Id) {
             if (!ImGui::BeginTable(Id, 2, ImGuiTableFlags_BordersInner | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
                 return false;
@@ -151,6 +189,10 @@ namespace Editor {
             return true;
         }
 
+        /**
+         * @brief Setting를 시작합니다.
+         * @param Name 작업 대상의 이름입니다.
+         */
         void BeginSetting(const char* Name) {
             ImGui::TableNextRow();
             ImGui::TableSetColumnIndex(0);
@@ -160,12 +202,22 @@ namespace Editor {
             ImGui::SetNextItemWidth(-1.0f);
         }
 
+        /**
+         * @brief Fixed Combo를 그립니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         * @param Value 처리에 사용할 값입니다.
+         */
         void DrawFixedCombo(const char* Id, const char* Value) {
             int Selected{};
             const char* Options[]{Value};
             FEditorComboWidget::EditIndex(Id, Selected, Options);
         }
 
+        /**
+         * @brief 패널 Action를 그립니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool DrawPanelAction(const char* Label) {
             const float Available{std::max(1.0f, ImGui::GetContentRegionAvail().x)};
             const float Width{std::min(Available, std::max(ImGui::GetFontSize() * 6.0f, ImGui::CalcTextSize(Label).x + ImGui::GetStyle().FramePadding.x * 2.0f))};
@@ -174,6 +226,16 @@ namespace Editor {
             return FEditorButtonWidget::Press(Label, {Width, 0.0f});
         }
 
+        /**
+         * @brief 실수 Setting를 그립니다.
+         * @param Name 작업 대상의 이름입니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         * @param Value 처리에 사용할 값입니다.
+         * @param Minimum 범위의 하한입니다.
+         * @param Maximum 범위의 상한입니다.
+         * @param Format 처리에 사용할 형식입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool DrawFloatSetting(const char* Name, const char* Id, float& Value, float Minimum, float Maximum, const char* Format) {
             BeginSetting(Name);
             return FEditorSliderWidget::EditValue(Id, Value, Minimum, Maximum, Format, 0.0f, ImGuiSliderFlags_AlwaysClamp);

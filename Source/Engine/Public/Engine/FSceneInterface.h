@@ -60,10 +60,26 @@ namespace Engine {
          */
         virtual void RemoveHeightFog(const Core::FGuid& Id);
 
+        /**
+         * @brief 하늘 대기를 추가합니다.
+         * @param Proxy 처리에 사용할 프록시입니다.
+         */
         virtual void AddSkyAtmosphere(const Engine::FSkyAtmosphereSceneProxy& Proxy);
+        /**
+         * @brief 하늘 대기를 제거합니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         */
         virtual void RemoveSkyAtmosphere(const Core::FGuid& Id);
 
+        /**
+         * @brief 하늘 돔을 추가합니다.
+         * @param Proxy 처리에 사용할 프록시입니다.
+         */
         virtual void AddSkyDome(const Engine::FSkyDomeSceneProxy& Proxy);
+        /**
+         * @brief 하늘 돔을 제거합니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         */
         virtual void RemoveSkyDome(const Core::FGuid& Id);
 
         /**

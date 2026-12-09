@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 지형 높이맵 내 컴포넌트의 영역과 샘플 범위를 나타냅니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/FLandscapeHeightmapRegion.h"
 #include "Asset/UTexture2D.h"
 

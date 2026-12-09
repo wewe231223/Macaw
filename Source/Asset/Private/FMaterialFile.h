@@ -48,8 +48,31 @@ namespace Asset {
          */
         static bool Save(const std::filesystem::path& Path, const Asset::FAssetManager& Assets, const Asset::UMaterial& Material, Core::FString& Error);
 
+        /**
+         * @brief 인스턴스를 읽어 들입니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Assets 처리에 사용할 에셋 목록입니다.
+         * @param Instance 처리에 사용할 인스턴스입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool LoadInstance(const std::filesystem::path& Path, Asset::FAssetManager& Assets, Asset::UMaterialInstance& Instance, Core::FString& Error);
+        /**
+         * @brief 인스턴스를 저장합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Instance 처리에 사용할 인스턴스입니다.
+         * @param Guid 처리에 사용할 GUID입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool SaveInstance(const std::filesystem::path& Path, const Asset::UMaterialInstance& Instance, const Core::FGuid& Guid, Core::FString& Error);
+        /**
+         * @brief 인스턴스를 아카이브에 기록하거나 복원합니다.
+         * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+         * @param Parent 처리에 사용할 부모입니다.
+         * @param Overrides 처리에 사용할 재정의목록입니다.
+         * @param PreviewMesh 처리에 사용할 미리 보기 메시입니다.
+         */
         static void SerializeInstance(Serialization::FMemoryArchive& Archive, Core::FGuid& Parent, Core::TArray<Asset::FMaterialParameterOverride>& Overrides, Core::FGuid& PreviewMesh);
     };
 

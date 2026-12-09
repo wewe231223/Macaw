@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 파티클 모듈에서 사용하는 상수, 범위 및 커브 분포를 샘플링합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/FParticleDistribution.h"
 #include "Core/Math/FRandomStream.h"
 
@@ -7,6 +13,7 @@
 
 namespace Engine {
 
+    /** @brief 파티클 분포 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
         /**
@@ -19,6 +26,16 @@ namespace Engine {
          */
         constexpr Int32 CurveBakeSampleCount{32};
 
+        /**
+         * @brief 조회 테이블을 빌드합니다.
+         * @param Table 처리한 테이블을 기록할 인수입니다.
+         * @param Operation 처리에 사용할 연산입니다.
+         * @param ValuesPerEntry 처리에 사용할 값 목록 당 항목입니다.
+         * @param EntryCount 처리에 사용할 항목 개수입니다.
+         * @param MinimumTime 처리에 사용할 최소 시간입니다.
+         * @param MaximumTime 처리에 사용할 최대 시간입니다.
+         * @param Sample 처리에 사용할 샘플입니다.
+         */
         template <typename FSample>
         void BuildLookupTable(Engine::FDistributionLookupTable& Table, Engine::EDistributionLookupOperation Operation, Int32 ValuesPerEntry, Int32 EntryCount, float MinimumTime, float MaximumTime, FSample&& Sample) {
             const bool Random{Operation == Engine::EDistributionLookupOperation::Random};
@@ -43,6 +60,13 @@ namespace Engine {
             }
         }
 
+        /**
+         * @brief 파티클 분포의 선형 보간 동작을 처리합니다.
+         * @param A 처리에 사용할 A입니다.
+         * @param B 처리에 사용할 B입니다.
+         * @param Alpha 처리에 사용할 알파입니다.
+         * @return 선형 보간입니다.
+         */
         float Lerp(float A, float B, float Alpha) {
             return A + (B - A) * Alpha;
         }

@@ -70,27 +70,49 @@ namespace Editor {
     struct FLandscapeCreateSettings;
 
 	// 에디터에서 사륜 차량 폰을 일괄 생성할 때 사용하는 설정 구조체
+	/** @brief 차량 액터 생성 시 사용할 물리와 메시 옵션을 지정합니다. */
 	struct FVehicleCreateSettings {
+		/** @brief 차량 생성 설정에 사용하는 이름 문자열입니다. */
 		Core::FString mName{"Vehicle"};
+		/** @brief 바디 메시 소스입니다. */
 		std::filesystem::path mBodyMeshSource{};
+		/** @brief 바퀴 왼쪽 메시 소스입니다. */
 		std::filesystem::path mWheelLeftMeshSource{};
+		/** @brief 바퀴 오른쪽 메시 소스입니다. */
 		std::filesystem::path mWheelRightMeshSource{};
+		/** @brief Same 바퀴 메시 사용할지 지정합니다. */
 		bool mUseSameWheelMesh{false};
+		/** @brief 자동 맞추기 시작 메시 목록 여부를 나타냅니다. */
 		bool mAutoFitFromMeshes{true};
+		/** @brief 차량 생성 설정에 적용되는 차체 상자 반크기 벡터입니다. */
 		FVector mChassisBoxExtent{2.0f, 1.0f, 0.7f};
+		/** @brief 차체 상자 중심 Z입니다. */
 		float mChassisBoxCenterZ{1.5f};
+		/** @brief 차체 질량 Kg입니다. */
 		float mChassisMassKg{1800.0f};
+		/** @brief 바퀴 반경입니다. */
 		float mWheelRadius{0.5f};
+		/** @brief 바퀴 너비입니다. */
 		float mWheelWidth{0.35f};
+		/** @brief 바퀴 질량 Kg입니다. */
 		float mWheelMassKg{45.0f};
+		/** @brief Front 바퀴 X입니다. */
 		float mFrontWheelX{1.3f};
+		/** @brief Rear 바퀴 X입니다. */
 		float mRearWheelX{-1.3f};
+		/** @brief 바퀴 트랙 절반 Y입니다. */
 		float mWheelTrackHalfY{1.2f};
+		/** @brief 바퀴 중심 Z입니다. */
 		float mWheelCenterZ{0.5f};
+		/** @brief 최대 압축입니다. */
 		float mMaxCompression{0.35f};
+		/** @brief 최대 Droop입니다. */
 		float mMaxDroop{0.35f};
+		/** @brief 스프링 강도입니다. */
 		float mSpringStrength{45000.0f};
+		/** @brief Damper 빈도입니다. */
 		float mDamperRate{5500.0f};
+		/** @brief 부착 구동 스크립트 및 카메라 여부를 나타냅니다. */
 		bool mAttachDriveScriptAndCamera{true};
 	};
 
@@ -114,6 +136,7 @@ namespace Editor {
              */
             Core::TArray<Uint8> mBytes{};
 
+            /** @brief 장면 Memento에서 사용하는 베이크된 내비게이션 메시 목록입니다. */
             Core::TArray<std::pair<Core::FGuid, std::shared_ptr<const dtNavMesh>>> mBakedNavMeshes{};
 
             /**
@@ -494,6 +517,10 @@ namespace Editor {
          */
         Engine::AActor* SpawnActorPreset(const Core::FString& Preset, const FTransform& Placement);
 
+        /**
+         * @brief 내비게이션을 빌드합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool BuildNavigation();
 
         /**
@@ -503,6 +530,17 @@ namespace Editor {
          * @return 루트 지형과 모든 영역을 생성했으면 true입니다.
          */
         bool CreateLandscape(const Editor::FLandscapeCreateSettings& Settings, Core::FString& Error);
+        /**
+         * @brief 에디터 컨텍스트에서 계산하거나 보관한 스컬프 지형을 반환합니다.
+         * @param Landscape 처리에 사용할 지형입니다.
+         * @param HitTile 처리에 사용할 히트 타일입니다.
+         * @param Centers 처리에 사용할 중심 목록입니다.
+         * @param Brush 처리에 사용할 브러시입니다.
+         * @param Tool 처리에 사용할 도구입니다.
+         * @param Seconds 처리에 사용할 초입니다.
+         * @param Lower 내리기 여부를 지정합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SculptLandscape(Engine::ALandscape& Landscape, const Engine::ULandscapeComponent& HitTile, std::span<const FVector2> Centers, const Engine::FLandscapeBrush& Brush, const Engine::FLandscapeSculptTool& Tool, float Seconds, bool Lower);
         /**
          * @brief 현재 설정으로 기존 지형의 스트리밍 영역을 다시 빌드하고 장면 변경을 기록합니다.
@@ -512,12 +550,27 @@ namespace Editor {
         bool BuildLandscape(CoreUObject::TObjectRef<Engine::ALandscape> Landscape);
 
 		// 선택한 차체와 바퀴 메시로 사륜 차량 폰을 실행 취소 가능한 편집으로 생성
+		/**
+		 * @brief 차량을 생성합니다.
+		 * @param Settings 처리에 사용할 설정입니다.
+		 * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+		 * @return 차량의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+		 */
 		Engine::APawn* CreateVehicle(const Editor::FVehicleCreateSettings& Settings, Core::FString& Error);
 
 		// 콘텐츠 브라우저나 다른 패널에서 차량 생성 모달 열기를 요청
+		/**
+		 * @brief 새 차량 모달을 요청합니다.
+		 * @param PreferredDirectory 처리에 사용할 Preferred 디렉터리입니다.
+		 */
 		void RequestNewVehicleModal(const std::filesystem::path& PreferredDirectory = {});
 
 		// 대기 중인 차량 생성 모달 열기 요청을 소비
+		/**
+		 * @brief 새 차량 모달 요청을 읽고 제거합니다.
+		 * @param OutPreferredDirectory Preferred 디렉터리를 돌려받을 출력 인수입니다.
+		 * @return 요청한 작업을 처리했으면 true입니다.
+		 */
 		bool ConsumeNewVehicleModalRequest(std::filesystem::path& OutPreferredDirectory);
 
         /**
@@ -553,10 +606,32 @@ namespace Editor {
          */
         Engine::UActorComponent* AddComponent(const CoreUObject::UClass* Class);
 
+        /**
+         * @brief 부착 컴포넌트 조건을 충족하는지 확인합니다.
+         * @param Component 처리에 사용할 컴포넌트입니다.
+         * @param Parent 처리에 사용할 부모입니다.
+         * @return 부착 컴포넌트 조건을 만족하면 true입니다.
+         */
         bool CanAttachComponent(const Engine::USceneComponent* Component, const Engine::USceneComponent* Parent) const;
+        /**
+         * @brief 컴포넌트를 연결합니다.
+         * @param Component 처리에 사용할 컴포넌트입니다.
+         * @param Parent 처리에 사용할 부모입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool AttachComponent(Engine::USceneComponent* Component, Engine::USceneComponent* Parent);
 
+        /**
+         * @brief Promote 루트 컴포넌트 조건을 충족하는지 확인합니다.
+         * @param Component 처리에 사용할 컴포넌트입니다.
+         * @return Promote 루트 컴포넌트 조건을 만족하면 true입니다.
+         */
         bool CanPromoteRootComponent(const Engine::USceneComponent* Component) const;
+        /**
+         * @brief 에디터 컨텍스트에서 계산하거나 보관한 Promote 루트 컴포넌트를 반환합니다.
+         * @param Component 처리에 사용할 컴포넌트입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool PromoteRootComponent(Engine::USceneComponent* Component);
 
         /**
@@ -576,7 +651,15 @@ namespace Editor {
          * @return 삭제 요청을 수락하면 true입니다.
          */
         bool DestroySelectedActor();
+        /**
+         * @brief 선택 컴포넌트를 정리합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool DestroySelectedComponent();
+        /**
+         * @brief 선택을 정리합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool DestroySelection();
 
         /**
@@ -658,7 +741,15 @@ namespace Editor {
          * @return 컨텍스트가 유지하는 경로의 참조입니다.
          */
         const std::filesystem::path& GetScenePath() const;
+		/**
+		 * @brief 장면 리비전을 반환합니다.
+		 * @return 장면 리비전입니다.
+		 */
 		Uint64 GetSceneRevision() const;
+		/**
+		 * @brief 월드 파티션 캐시를 반환합니다.
+		 * @return 월드 파티션 캐시에 대한 참조입니다.
+		 */
 		FWorldPartitionEditorCache& GetWorldPartitionCache();
 
         /**
@@ -668,6 +759,10 @@ namespace Editor {
         bool IsSceneDirty() const;
 
 		// 에디터 카메라 이동을 제외하고 실제 씬 액터나 설정에 미저장 변경이 있는지 확인
+		/**
+		 * @brief 미저장 장면 편집 목록이 있는지 확인합니다.
+		 * @return 미저장 장면 편집 목록이 있으면 true입니다.
+		 */
 		bool HasUnsavedSceneEdits() const;
 
         /**
@@ -765,6 +860,7 @@ namespace Editor {
          * @param[in] Message 추가할 메시지입니다.
          */
         void AddLog(const Core::FString& Message);
+        /** @brief 전역 로그 목록을 동기화합니다. */
         void SyncGlobalLogs();
 
         /**
@@ -969,6 +1065,10 @@ namespace Editor {
 
     private:
 
+        /**
+         * @brief 로그를 뒤에 추가합니다.
+         * @param Message 처리에 사용할 메시지입니다.
+         */
         void AppendLog(Core::FString Message);
 
         /**
@@ -1154,6 +1254,7 @@ namespace Editor {
          * @brief 현재 장면 파일 경로입니다.
          */
         std::filesystem::path mScenePath{};
+		/** @brief 에디터 컨텍스트에서 수명을 관리하는 월드 파티션 캐시 객체입니다. */
 		std::unique_ptr<FWorldPartitionEditorCache> mWorldPartitionCache{};
 
         /**
@@ -1215,6 +1316,7 @@ namespace Editor {
          * @brief 로그 추가와 초기화를 구분하는 변경 세대입니다.
          */
         Uint64 mLogRevision{};
+        /** @brief 전역 로그 순번입니다. */
         Uint64 mGlobalLogSequence{};
 
         /**
@@ -1242,7 +1344,9 @@ namespace Editor {
          */
         bool mShadowAtlasOpen{};
 
+		/** @brief 새 차량 모달 Requested 여부를 나타냅니다. */
 		bool mNewVehicleModalRequested{};
+		/** @brief 새 차량 Preferred 디렉터리입니다. */
 		std::filesystem::path mNewVehiclePreferredDirectory{};
 
         /**

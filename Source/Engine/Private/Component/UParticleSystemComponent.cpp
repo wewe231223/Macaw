@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 파티클 시스템의 실행 상태와 이미터 인스턴스를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Component/UParticleSystemComponent.h"
 #include "Engine/Component/UCameraComponent.h"
 #include "Engine/Particles/FBaseParticle.h"
@@ -21,10 +27,12 @@
 #include <algorithm>
 #include <cfloat>
 
+/** @brief 파티클 시스템 컴포넌트에서 사용하는 로컬 로그 카테고리입니다. */
 DEFINE_LOG_CATEGORY_STATIC(LogParticles, Log, All);
 
 namespace Engine {
 
+    /** @brief 파티클 시스템 컴포넌트 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
         /**

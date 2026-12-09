@@ -26,6 +26,8 @@ namespace NativeIDE {
         /**
          * @brief 편집기에 자동 완성 콜백을 등록합니다.
          * @param[in,out] Editor 자동 완성과 진단을 표시할 편집기이며 이 객체보다 오래 유지되어야 합니다.
+         * @param Language 처리에 사용할 언어입니다.
+         * @param Validator 처리에 사용할 Validator입니다.
          */
         FSourceIntellisense(TextEditor& Editor, NativeIDE::EIDELanguage Language, NativeIDE::FIDEContent::FValidator Validator);
 
@@ -60,6 +62,10 @@ namespace NativeIDE {
          * @brief 최신 내용을 서버에 동기화하고 문서 저장을 알립니다.
          */
         void Save();
+        /**
+         * @brief 빌드를 시작합니다.
+         * @return 시작 빌드입니다.
+         */
         std::future<NativeIDE::FIDEContent::FBuildResult> StartBuild();
 
         /**
@@ -69,9 +75,23 @@ namespace NativeIDE {
         void Update();
 
     private:
+        /**
+         * @brief 서버를 시작합니다.
+         * @param Workspace 처리에 사용할 작업 공간입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool StartServer(const std::filesystem::path& Workspace);
+        /**
+         * @brief 셰이더 설정을 반환합니다.
+         * @return 셰이더 설정입니다.
+         */
         std::string GetShaderSettings() const;
+        /** @brief Validation를 갱신합니다. */
         void UpdateValidation();
+        /**
+         * @brief 소스 인텔리센스에서 계산하거나 보관한 컴파일 Lua를 반환합니다.
+         * @return 컴파일 Lua입니다.
+         */
         NativeIDE::FIDEContent::FBuildResult CompileLua();
 
         /**
@@ -138,9 +158,13 @@ namespace NativeIDE {
          * @brief LSP 메시지를 주고받는 언어 서버 연결입니다.
          */
         FLanguageServer mServer{};
+        /** @brief 소스 인텔리센스에 사용하는 언어입니다. */
         NativeIDE::EIDELanguage mLanguage{};
+        /** @brief Validator입니다. */
         NativeIDE::FIDEContent::FValidator mValidator{};
+        /** @brief Validation입니다. */
         std::future<NativeIDE::FIDEContent::FBuildResult> mValidation{};
+        /** @brief 소스 인텔리센스에 사용하는 경로입니다. */
         std::filesystem::path mPath{};
 
         /**
@@ -172,6 +196,7 @@ namespace NativeIDE {
          * @brief 마지막 자동 완성 요청을 보낸 커서 위치이며 응답이 아직 유효한지 판단합니다.
          */
         TextEditor::DocPos mCompletionPosition{};
+        /** @brief 소스 인텔리센스에 사용하는 Completion Prefix 문자열입니다. */
         std::string mCompletionPrefix{};
 
         /**

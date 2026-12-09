@@ -251,8 +251,21 @@ namespace Core {
          */
         void Serialize(std::string_view Name, FRay& Value);
 
+        /**
+         * @brief 물리량을 아카이브에 기록하거나 복원합니다.
+         * @param Name 아카이브에 저장되는 필드 이름입니다.
+         * @param[in,out] BaseValue 읽거나 쓸 물리량의 기본 단위 값입니다.
+         * @param Unit 읽거나 쓰는 값에 적용할 단위입니다.
+         */
         void SerializeQuantity(std::string_view Name, float& BaseValue, const Core::FQuantityUnit& Unit);
 
+        /**
+         * @brief 지정한 단위로 물리량을 저장하거나 읽어서 내부 기본 단위로 복원합니다.
+         * @tparam Dimension 길이, 시간 등의 물리량 차원입니다.
+         * @param Name 아카이브에 저장되는 필드 이름입니다.
+         * @param[in,out] Value 저장할 물리량이며 로드하면 읽은 값으로 갱신합니다.
+         * @param Unit 읽거나 쓰는 값에 적용할 단위입니다.
+         */
         template <Core::FDimension Dimension>
         void Serialize(std::string_view Name, Core::TQuantity<Dimension, float>& Value, const Core::FQuantityUnit& Unit = Core::GetBaseQuantityUnit(Dimension));
 

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 게임 모드가 플레이어 폰을 배치할 시작 변환을 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/APlayerStart.h"
 #include "Core/Literals/UnitLiterals.h"
 #include "CoreUObject/Reflection/Cast.h"

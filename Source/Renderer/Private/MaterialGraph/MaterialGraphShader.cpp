@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 머티리얼 그래프 연산을 HLSL로 변환하고 셰이더 리소스를 연결합니다.
+ * @ingroup Renderer
+ */
+
 #include "MaterialGraphShader.h"
 
 #include <bit>
@@ -6,17 +12,34 @@
 
 using namespace Asset;
 
+/** @brief 머티리얼 그래프 셰이더 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
+    /** @brief 머티리얼 그래프 셰이더에서 사용하는 첫 번째 연산 선 상수입니다. */
     constexpr Uint32 FirstOperationLine{1000};
 
+    /**
+     * @brief 머티리얼 그래프 셰이더의 타입 이름 동작을 처리합니다.
+     * @param Width 처리에 사용할 너비입니다.
+     * @return 타입 이름입니다.
+     */
     Core::FString TypeName(Uint32 Width) {
         return Width == 1 ? "float" : std::format("float{}", Width);
     }
 
+    /**
+     * @brief 머티리얼 그래프 셰이더의 값 이름 동작을 처리합니다.
+     * @param Index 처리에 사용할 인덱스입니다.
+     * @return 값 이름입니다.
+     */
     Core::FString ValueName(Uint32 Index) {
         return std::format("Value{}", Index);
     }
 
+    /**
+     * @brief 머티리얼 그래프 셰이더의 리터럴 동작을 처리합니다.
+     * @param Operation 처리에 사용할 연산입니다.
+     * @return 리터럴입니다.
+     */
     Core::FString Literal(const FMaterialGraphOperation& Operation) {
         const auto Values{Operation.mLiteral.ToArray()};
         Core::FString Result{};
@@ -32,6 +55,11 @@ namespace {
         return Operation.mWidth == 1 ? Result : TypeName(Operation.mWidth) + "(" + Result + ")";
     }
 
+    /**
+     * @brief 머티리얼 그래프 셰이더의 텍스처 샘플 동작을 처리합니다.
+     * @param Operation 처리에 사용할 연산입니다.
+     * @return 텍스처 샘플입니다.
+     */
     Core::FString TextureSample(const FMaterialGraphOperation& Operation) {
         const Core::FString Texture{std::format("GraphTexture{}", Operation.mArgument)};
         const Core::FString Sampler{Operation.mSamplerSource == EMaterialSamplerSource::Wrap ? "MaterialSampler" : Operation.mSamplerSource == EMaterialSamplerSource::Clamp ? "GraphClampSampler" : std::format("GraphSampler{}", Operation.mArgument)};
@@ -61,6 +89,12 @@ namespace {
         return Operation.mSamplerType == EMaterialSamplerType::Grayscale ? Sample + ".rrra" : Sample;
     }
 
+    /**
+     * @brief 머티리얼 그래프 셰이더를 생성합니다.
+     * @param Program 처리에 사용할 프로그램입니다.
+     * @param Operation 처리에 사용할 연산입니다.
+     * @return 생성입니다.
+     */
     Core::FString Emit(const FMaterialGraphProgram& Program, const FMaterialGraphOperation& Operation) {
         switch (Operation.mType) {
         case EMaterialExpression::Constant:
@@ -101,6 +135,12 @@ namespace {
         return {};
     }
 
+    /**
+     * @brief 머티리얼 그래프 셰이더의 색상 동작을 처리합니다.
+     * @param Program 처리에 사용할 프로그램입니다.
+     * @param Index 처리에 사용할 인덱스입니다.
+     * @return 색상입니다.
+     */
     Core::FString Color(const FMaterialGraphProgram& Program, Uint32 Index) {
         const Core::FString Value{ValueName(Index)};
 

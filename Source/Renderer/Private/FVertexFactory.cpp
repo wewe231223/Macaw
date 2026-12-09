@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 정점 스트림과 셰이더 입력 레이아웃을 연결합니다.
+ * @ingroup Renderer
+ */
+
 #include "FVertexFactory.h"
 #include "FScenePrimitive.h"
 #include "Asset/USkeletalMesh.h"

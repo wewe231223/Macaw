@@ -78,8 +78,11 @@ namespace Asset {
          * @brief 길이가 보존되는 바이너리 이미지 바이트입니다.
          */
         Core::FString mImageData{};
+        /** @brief 텍스처 에셋 데이터에 사용하는 에디터 레이어 데이터 문자열입니다. */
         Core::FString mEditorLayerData{};
+        /** @brief 주소 U입니다. */
         Uint32 mAddressU{};
+        /** @brief 주소 V입니다. */
         Uint32 mAddressV{};
     };
 

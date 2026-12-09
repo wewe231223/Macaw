@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 월드에 등록된 지형과 각 지형에 대응하는 정보를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/ULandscapeSubsystem.h"
 #include "Engine/Landscape/ALandscape.h"
 #include "Engine/Landscape/ALandscapeStreamingProxy.h"

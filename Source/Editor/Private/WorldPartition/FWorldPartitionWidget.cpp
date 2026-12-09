@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 월드 파티션 설정과 스트리밍 셀을 레벨 에디터에서 조작합니다.
+ * @ingroup Editor
+ */
+
 #include "WorldPartition/FWorldPartitionWidget.h"
 #include "Core/FilePath.h"
 #include "Editor/FEditorContext.h"
@@ -20,8 +26,14 @@
 
 namespace Editor {
 
+	/** @brief 월드 파티션 위젯 구현에서만 사용하는 보조 선언을 묶습니다. */
 	namespace {
 
+		/**
+		 * @brief 상태 레이블을 빌드합니다.
+		 * @param Status 작업에서 참고할 상태입니다.
+		 * @return 상태 레이블의 주소입니다.
+		 */
 		const char* BuildStatusLabel(Engine::EWorldPartitionBuildStatus Status) {
 			switch (Status) {
 				case Engine::EWorldPartitionBuildStatus::Disabled:
@@ -41,6 +53,11 @@ namespace Editor {
 			return "Unknown";
 		}
 
+		/**
+		 * @brief 상태 색상을 빌드합니다.
+		 * @param Status 작업에서 참고할 상태입니다.
+		 * @return 상태 색상입니다.
+		 */
 		ImVec4 BuildStatusColor(Engine::EWorldPartitionBuildStatus Status) {
 			switch (Status) {
 				case Engine::EWorldPartitionBuildStatus::Ready:
@@ -54,6 +71,11 @@ namespace Editor {
 			}
 		}
 
+		/**
+		 * @brief 월드 파티션 위젯의 셀 상태 레이블 동작을 처리합니다.
+		 * @param State 작업에서 참고할 상태입니다.
+		 * @return 셀 상태 레이블의 주소입니다.
+		 */
 		const char* CellStateLabel(Engine::EWorldPartitionCellState State) {
 			switch (State) {
 				case Engine::EWorldPartitionCellState::Unloaded:
@@ -77,6 +99,11 @@ namespace Editor {
 			return "Unknown";
 		}
 
+		/**
+		 * @brief 월드 파티션 위젯의 셀 상태 색상 동작을 처리합니다.
+		 * @param State 작업에서 참고할 상태입니다.
+		 * @return 셀 상태 색상입니다.
+		 */
 		ImU32 CellStateColor(Engine::EWorldPartitionCellState State) {
 			switch (State) {
 				case Engine::EWorldPartitionCellState::Unloaded:
@@ -98,6 +125,11 @@ namespace Editor {
 			return IM_COL32(78, 84, 96, 175);
 		}
 
+		/**
+		 * @brief 월드 파티션 위젯의 셀 상태 텍스트 색상 동작을 처리합니다.
+		 * @param State 작업에서 참고할 상태입니다.
+		 * @return 셀 상태 텍스트 색상입니다.
+		 */
 		ImVec4 CellStateTextColor(Engine::EWorldPartitionCellState State) {
 			switch (State) {
 				case Engine::EWorldPartitionCellState::Activated:
@@ -113,10 +145,24 @@ namespace Editor {
 			}
 		}
 
+		/**
+		 * @brief 월드 XY를 투영합니다.
+		 * @param Center 처리에 사용할 중심입니다.
+		 * @param Anchor 처리에 사용할 앵커입니다.
+		 * @param PixelsPerMeter 처리에 사용할 픽셀 목록 당 미터입니다.
+		 * @param X X축 값입니다.
+		 * @param Y Y축 값입니다.
+		 * @return 프로젝트 월드 XY입니다.
+		 */
 		ImVec2 ProjectWorldXY(const ImVec2& Center, const FVector& Anchor, float PixelsPerMeter, float X, float Y) {
 			return ImVec2{Center.x + (X - Anchor.x) * PixelsPerMeter, Center.y - (Y - Anchor.y) * PixelsPerMeter};
 		}
 
+		/**
+		 * @brief 색상 Legend Dot를 그립니다.
+		 * @param Label 처리에 사용할 레이블입니다.
+		 * @param Color 처리에 사용할 색상입니다.
+		 */
 		void DrawColorLegendDot(const char* Label, ImU32 Color) {
 			const ImVec2 Cursor{ImGui::GetCursorScreenPos()};
 			const float BoxSize{10.0f};
@@ -126,6 +172,16 @@ namespace Editor {
 			ImGui::TextUnformatted(Label);
 		}
 
+		/**
+		 * @brief Clipped 셀 레이블을 그립니다.
+		 * @param DrawList 처리에 사용할 그리기목록입니다.
+		 * @param TopLeft 처리에 사용할 위 왼쪽입니다.
+		 * @param BottomRight 처리에 사용할 아래 오른쪽입니다.
+		 * @param Index 처리에 사용할 인덱스입니다.
+		 * @param ActorCount 처리에 사용할 액터 개수입니다.
+		 * @param IsLoading 여부 로딩 여부를 지정합니다.
+		 * @param Progress 처리에 사용할 진행률입니다.
+		 */
 		void DrawClippedCellLabel(ImDrawList* DrawList, const ImVec2& TopLeft, const ImVec2& BottomRight, const Engine::FCellIndex& Index, Uint32 ActorCount, bool IsLoading, float Progress) {
 			const float CellWidth{BottomRight.x - TopLeft.x};
 			const float CellHeight{BottomRight.y - TopLeft.y};

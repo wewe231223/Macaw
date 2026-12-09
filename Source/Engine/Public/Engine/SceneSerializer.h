@@ -50,7 +50,23 @@ namespace Engine {
          */
         static std::unique_ptr<Engine::FWorldContext> Load(const std::filesystem::path& Path, Core::FString& Error, Asset::FAssetManager* Assets = nullptr, Engine::EWorldType Type = Engine::EWorldType::Editor);
 
+        /**
+         * @brief 장면 직렬화기에서 계산하거나 보관한 분할 페이로드를 반환합니다.
+         * @param Payload 처리에 사용할 페이로드입니다.
+         * @param Json 처리한 JSON을 기록할 인수입니다.
+         * @param Navigation 처리한 내비게이션을 기록할 인수입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool SplitPayload(std::span<const Uint8> Payload, std::span<const Uint8>& Json, std::span<const Uint8>& Navigation, Core::FString& Error);
+        /**
+         * @brief 페이로드를 빌드합니다.
+         * @param Json 처리에 사용할 JSON입니다.
+         * @param Navigation 처리에 사용할 내비게이션입니다.
+         * @param Payload 처리한 페이로드를 기록할 인수입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool BuildPayload(std::span<const Uint8> Json, std::span<const Uint8> Navigation, Core::TArray<Uint8>& Payload, Core::FString& Error);
 
         /**

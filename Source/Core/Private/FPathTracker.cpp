@@ -1,7 +1,17 @@
+/**
+ * @file
+ * @brief 파일 시스템 경로의 변경과 관련 경로의 추적 상태를 관리합니다.
+ * @ingroup Core
+ */
+
 #include "Core/FPathTracker.h"
 
 #include <chrono>
 
+/**
+ * @namespace std::chrono_literals
+ * @brief 경로 추적 주기에 사용하는 표준 라이브러리의 시간 리터럴입니다.
+ */
 using namespace std::chrono_literals;
 
 using namespace Core;

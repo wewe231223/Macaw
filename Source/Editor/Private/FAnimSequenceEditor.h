@@ -49,6 +49,7 @@ namespace Editor {
          * @param Assets 외부에서 소유하는 에셋 관리자입니다.
          * @param Catalog 외부에서 소유하는 에셋 목록입니다.
          * @param Thumbnails UI에 사용할 썸네일 캐시입니다.
+         * @param Messages 처리에 사용할 메시지 목록입니다.
          */
         FAnimSequenceEditor(RenderCore::IRendererModule* Renderer, Asset::FAssetManager* Assets, Editor::FEditorAssetCatalog* Catalog, Editor::FAssetThumbnailCache* Thumbnails, Editor::FMessageBox& Messages);
 
@@ -96,6 +97,7 @@ namespace Editor {
 
         /**
          * @brief 저장하지 않은 애니메이션 설정을 확인할 항목을 반환합니다.
+         * @return 닫기 확인창 값입니다. 결과가 없으면 빈 값입니다.
          */
         std::optional<Editor::FMessageBox::FSavePrompt> GetClosePrompt();
 
@@ -168,6 +170,7 @@ namespace Editor {
 
         /**
          * @brief 저장하지 않은 설정을 확인할 항목을 구성합니다.
+         * @return 저장 확인창입니다.
          */
         Editor::FMessageBox::FSavePrompt MakeSavePrompt();
 
@@ -205,6 +208,7 @@ namespace Editor {
          */
         Editor::FAssetThumbnailCache* mThumbnails{};
 
+        /** @brief 메시지 목록입니다. */
         Editor::FMessageBox& mMessages;
 
         /**

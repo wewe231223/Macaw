@@ -17,12 +17,14 @@ namespace Serialization {
      */
     class FMemoryArchive final : public Core::FArchive {
     public:
+        /** @brief 메모리 아카이브에서 사용하는 문자열 Reader의 타입 별칭입니다. */
         using FStringReader = std::function<void(std::string_view, const Core::FString&, std::size_t)>;
 
-        /**
-         * @brief 기반 아카이브의 복합 값 직렬화 오버로드를 함께 노출합니다.
-         * @param[in] Name 직렬화할 필드의 이름입니다.
-         * @param[in,out] Value 저장 시 읽고 로드 시 복원할 값입니다.
+        /*
+         * 기반 아카이브의 복합 값 직렬화 오버로드를 함께 노출합니다.
+         * Name 직렬화할 필드의 이름입니다.
+         * Value 저장 시 읽고 로드 시 복원할 값입니다.
+         * Unit 물리량을 읽거나 쓸 단위입니다.
          */
         using Core::FArchive::Serialize;
 
@@ -38,6 +40,10 @@ namespace Serialization {
          * @param[in] Bytes 바이너리 데이터를 읽거나 기록할 바이트 배열입니다.
          */
         explicit FMemoryArchive(const Core::TArray<Uint8>& Bytes);
+        /**
+         * @brief 전달받은 바이트 정보로 메모리 아카이브를 초기화합니다.
+         * @param Bytes 처리에 사용할 바이트입니다.
+         */
         explicit FMemoryArchive(std::span<const Uint8> Bytes);
 
     public:
@@ -46,8 +52,21 @@ namespace Serialization {
          * @return 로드 아카이브에서 아직 읽지 않은 바이트 수를 나타내는 정수 값입니다.
          */
         std::size_t GetRemainingBytes() const;
+        /**
+         * @brief 바이트를 읽습니다.
+         * @param Size 처리에 사용할 크기입니다.
+         * @return 바이트입니다.
+         */
         std::span<const Uint8> ReadBytes(std::size_t Size);
+        /**
+         * @brief 바이트를 기록합니다.
+         * @param Bytes 처리에 사용할 바이트입니다.
+         */
         void WriteBytes(std::span<const Uint8> Bytes);
+        /**
+         * @brief 문자열 Reader를 설정합니다.
+         * @param Reader 처리에 사용할 Reader입니다.
+         */
         void SetStringReader(Serialization::FMemoryArchive::FStringReader Reader);
 
         /**
@@ -146,6 +165,7 @@ namespace Serialization {
          * @brief 로드 바이트 배열에서 다음에 읽을 위치입니다.
          */
         std::size_t mReadOffset{};
+        /** @brief 메모리 아카이브에 사용하는 문자열 읽기 함수 문자열입니다. */
         Serialization::FMemoryArchive::FStringReader mStringReader{};
     };
 

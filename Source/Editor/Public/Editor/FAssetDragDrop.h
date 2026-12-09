@@ -48,6 +48,7 @@ namespace Editor {
          */
         inline constexpr char MaterialPayload[]{"MACAW_MATERIAL_ASSET"};
 
+        /** @brief 에디터 에셋 드래그 드롭에서 사용하는 셰이더 페이로드 상수입니다. */
         inline constexpr char ShaderPayload[]{"MACAW_SHADER_ASSET"};
 
         /**
@@ -55,6 +56,7 @@ namespace Editor {
          */
         inline constexpr char TexturePayload[]{"MACAW_TEXTURE_ASSET"};
 
+        /** @brief 에디터 에셋 드래그 드롭에서 사용하는 Lua 스크립트 페이로드 상수입니다. */
         inline constexpr char LuaScriptPayload[]{"MACAW_LUA_SCRIPT"};
     }
 

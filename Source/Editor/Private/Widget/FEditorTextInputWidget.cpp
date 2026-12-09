@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 텍스트 편집 버퍼와 편집 완료 시점의 값 전달을 관리합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorTextInputWidget.h"
 
 #include <imgui_internal.h>

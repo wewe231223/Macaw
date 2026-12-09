@@ -13,6 +13,7 @@
 /**
  * @brief UObject 파생 타입의 클래스 메타데이터 조회 함수를 정의합니다.
  * @param Type 리플렉션할 소유 타입입니다.
+ * @param ... 추가로 전달할 인수입니다.
  */
 #define ImplementReflection(Type, ...) CoreUObject::UClass* Type::StaticClass() { \
     static CoreUObject::UClass* Class{CoreUObject::DefineNativeClass<Type>(#Type, &Super::StaticClass, CoreUObject::EClassFlags::None __VA_OPT__(| __VA_ARGS__))}; \
@@ -25,6 +26,7 @@ CoreUObject::UClass* Type::GetClass() const { \
 /**
  * @brief 부모가 없는 UObject 타입의 클래스 메타데이터 조회 함수를 정의합니다.
  * @param Type 리플렉션할 소유 타입입니다.
+ * @param ... 추가로 전달할 인수입니다.
  */
 #define ImplementRootReflection(Type, ...) CoreUObject::UClass* Type::StaticClass() { \
     static CoreUObject::UClass* Class{CoreUObject::DefineNativeClass<Type>(#Type, nullptr, CoreUObject::EClassFlags::None __VA_OPT__(| __VA_ARGS__))}; \
@@ -52,6 +54,7 @@ CoreUObject::UClass* Type::GetClass() const { \
 /**
  * @brief 열거형 등록 빌더와 ADL 메타데이터 조회 함수를 정의합니다.
  * @param Type 리플렉션할 열거형 타입입니다.
+ * @param ... 추가로 전달할 인수입니다.
  */
 #define ImplementEnumReflection(Type, ...) void Build##Type##Reflection(CoreUObject::UEnum* Information) { \
     CoreUObject::FReflectionRegistry::AddEnumValues(Information, {__VA_ARGS__}); \

@@ -40,6 +40,12 @@ public:
      * @param[in] Roll X축 주위 회전각(도)입니다.
      */
     FRotator(float Pitch, float Yaw, float Roll);
+    /**
+     * @brief 전달받은 피치 정보로 회전자를 초기화합니다.
+     * @param Pitch 처리에 사용할 피치입니다.
+     * @param Yaw 처리에 사용할 요입니다.
+     * @param Roll 처리에 사용할 롤입니다.
+     */
     FRotator(Core::FAngle Pitch, Core::FAngle Yaw, Core::FAngle Roll);
 
     /**

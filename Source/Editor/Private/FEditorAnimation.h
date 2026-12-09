@@ -72,6 +72,7 @@ namespace Editor {
         static bool Touch(ImGuiID Owner, const char* Channel);
 
     private:
+        /** @brief 기본 Appear 지속 시간입니다. */
         static const float mDefaultAppearDuration;
     };
 }

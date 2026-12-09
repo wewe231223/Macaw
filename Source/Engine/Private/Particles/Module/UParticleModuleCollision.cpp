@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 충돌 질의 결과로 파티클의 반응과 충돌 이벤트를 계산합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleCollision.h"
 #include "Core/Literals/UnitLiterals.h"
 #include "Engine/Particles/FBaseParticle.h"

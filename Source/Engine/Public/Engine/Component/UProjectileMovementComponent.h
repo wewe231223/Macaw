@@ -114,6 +114,7 @@ namespace Engine {
 
         /**
          * @brief 이동 대상의 전방을 현재 속도 방향에 맞추는지 조회합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
          */
         bool GetRotationFollowsVelocity() const;
 
@@ -124,25 +125,80 @@ namespace Engine {
          */
         bool SetRotationFollowsVelocity(bool FollowsVelocity);
 
-        /** @brief 차단 형상의 스윕을 서브스텝마다 수행할지 설정합니다. */
+        /** @brief 차단 형상의 스윕을 서브스텝마다 수행할지 설정합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool GetSweepCollision() const;
+        /**
+         * @brief 스윕 충돌을 설정합니다.
+         * @param SweepCollision 스윕 충돌 여부를 지정합니다.
+         */
         void SetSweepCollision(bool SweepCollision);
 
-        /** @brief 스윕 중 차단 충돌을 반동으로 처리할지 설정합니다. */
+        /** @brief 스윕 중 차단 충돌을 반동으로 처리할지 설정합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool GetShouldBounce() const;
+        /**
+         * @brief 필요 Bounce를 설정합니다.
+         * @param ShouldBounce 필요 Bounce 여부를 지정합니다.
+         */
         void SetShouldBounce(bool ShouldBounce);
 
-        /** @brief 충돌면에 수직인 속도 성분에 적용하는 0~1 반발 계수입니다. */
+        /** @brief 충돌면에 수직인 속도 성분에 적용하는 0~1 반발 계수입니다.
+         * @return Bounciness입니다.
+         */
         float GetBounciness() const;
+        /**
+         * @brief Bounciness를 설정합니다.
+         * @param Bounciness 처리에 사용할 Bounciness입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetBounciness(float Bounciness);
 
     private:
+        /**
+         * @brief 투사체 이동 컴포넌트의 한도 속도 동작을 처리합니다.
+         * @param Velocity 처리에 사용할 속도입니다.
+         * @return 한도 속도입니다.
+         */
         FVector LimitVelocity(const FVector& Velocity) const;
+        /**
+         * @brief 속도를 계산합니다.
+         * @param Velocity 처리에 사용할 속도입니다.
+         * @param StepTime 처리에 사용할 단계 시간입니다.
+         * @return 속도입니다.
+         */
         FVector ComputeVelocity(const FVector& Velocity, Core::FTime StepTime) const;
+        /**
+         * @brief 이동 변화량을 계산합니다.
+         * @param Velocity 처리에 사용할 속도입니다.
+         * @param NextVelocity 처리에 사용할 다음 속도입니다.
+         * @param StepTime 처리에 사용할 단계 시간입니다.
+         * @return 이동 변화량입니다.
+         */
         static FVector ComputeMoveDelta(const FVector& Velocity, const FVector& NextVelocity, Core::FTime StepTime);
+        /**
+         * @brief 이동 회전을 계산합니다.
+         * @param Rotation 처리에 사용할 회전입니다.
+         * @param Velocity 처리에 사용할 속도입니다.
+         * @return 이동 회전입니다.
+         */
         FQuat ComputeMoveRotation(const FQuat& Rotation, const FVector& Velocity) const;
+        /**
+         * @brief Swept 단계를 시뮬레이션합니다.
+         * @param StepTime 처리에 사용할 단계 시간입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SimulateSweptStep(Core::FTime StepTime);
+        /**
+         * @brief Impact를 처리합니다.
+         * @param Hit 처리에 사용할 히트입니다.
+         * @param ImpactVelocity 처리에 사용할 Impact 속도입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool HandleImpact(const Engine::FHitResult& Hit, const FVector& ImpactVelocity);
+        /** @brief Simulating를 중지합니다. */
         void StopSimulating();
 
     private:
@@ -176,12 +232,15 @@ namespace Engine {
         UPROPERTY(Edit, Serialize, Category = "Movement", Getter = GetRotationFollowsVelocity, Setter = SetRotationFollowsVelocity)
         bool mRotationFollowsVelocity{true};
 
+        /** @brief 스윕 충돌 여부를 나타냅니다. */
         UPROPERTY(Edit, Serialize, Getter = GetSweepCollision, Setter = SetSweepCollision)
         bool mSweepCollision{};
 
+        /** @brief Bounce 적용해야 하는지 나타냅니다. */
         UPROPERTY(Edit, Serialize, Getter = GetShouldBounce, Setter = SetShouldBounce)
         bool mShouldBounce{};
 
+        /** @brief Bounciness입니다. */
         UPROPERTY(Edit, Serialize, Getter = GetBounciness, Setter = SetBounciness)
         float mBounciness{0.6f};
 

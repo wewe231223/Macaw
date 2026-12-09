@@ -15,12 +15,20 @@
 
 namespace CoreUObject {
 
+    /** @brief 속성 편집기에 전달하는 수치와 물리량 종류를 담습니다. */
     struct FQuantityPropertyValue {
     public:
+        /**
+         * @brief 물리량 속성 값의 값을 피연산자와 비교합니다.
+         * @param Other 연산에 사용할 피연산자입니다.
+         * @return 두 값의 비교 결과입니다.
+         */
         bool operator==(const CoreUObject::FQuantityPropertyValue& Other) const = default;
 
     public:
+        /** @brief Dimension입니다. */
         Core::FDimension mDimension{};
+        /** @brief 기준 값입니다. */
         float mBaseValue{};
     };
 

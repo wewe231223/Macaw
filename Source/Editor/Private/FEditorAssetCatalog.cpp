@@ -13,7 +13,13 @@
 
 namespace Editor {
 
+    /** @brief 에디터 에셋 카탈로그 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
+        /**
+         * @brief 텍스처 에셋 경로를 반환합니다.
+         * @param Source 처리에 사용할 소스입니다.
+         * @return 텍스처 에셋 경로입니다.
+         */
         std::filesystem::path GetTextureAssetPath(const std::filesystem::path& Source) {
             const auto Parent{Core::FilePath::ToLower(Source.parent_path())};
 

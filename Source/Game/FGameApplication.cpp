@@ -23,6 +23,7 @@ using namespace Core::Literals;
 
 namespace Game {
 
+    /** @brief 게임에서 사용하는 로컬 로그 카테고리입니다. */
     DEFINE_LOG_CATEGORY_STATIC(LogGame, Log, All);
 
     /**

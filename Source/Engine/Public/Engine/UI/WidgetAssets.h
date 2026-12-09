@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief UI 에셋을 불러오고 저장하며 경로별로 캐싱합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Types.h"

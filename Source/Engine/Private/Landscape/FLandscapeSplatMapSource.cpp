@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 지형의 영역별 레이어 블렌딩 맵과 갱신 상태를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "FLandscapeSplatMapSource.h"
 
 #include "Asset/FAssetManager.h"

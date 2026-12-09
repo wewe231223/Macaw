@@ -81,8 +81,10 @@ namespace Renderer {
         const Renderer::FScenePrimitive* mPrimitive{};
 
         // 현재 뷰의 테이블이 소유하는 지형 LOD 데이터입니다.
+        /** @brief 지형 LOD에 접근하는 포인터입니다. */
         const FLandscapeTileLod* mLandscapeLod{};
 
+        /** @brief 파티클 인스턴스에 접근하는 포인터입니다. */
         const Engine::FParticleMeshInstance* mParticleInstance{};
 
         /**

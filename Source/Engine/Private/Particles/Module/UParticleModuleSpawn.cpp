@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 시간당 파티클 생성률과 버스트 생성 설정을 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleSpawn.h"
 #include "Core/Math/FRandomStream.h"
 

@@ -15,21 +15,41 @@
 
 namespace Asset {
 
+    /** @brief 머티리얼 에셋 데이터 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
+        /** @brief 머티리얼 에셋 데이터에서 사용하는 셰이더 설정 버전 상수입니다. */
         constexpr Uint32 ShaderSettingsVersion{4};
+        /** @brief 머티리얼 에셋 데이터에서 사용하는 초기 그래프 버전 상수입니다. */
         constexpr Uint32 InitialGraphVersion{5};
+        /** @brief 머티리얼 에셋 데이터에서 사용하는 텍스처 샘플링 그래프 버전 상수입니다. */
         constexpr Uint32 TextureSamplingGraphVersion{6};
+        /** @brief 머티리얼 에셋 데이터에서 사용하는 텍스처 객체 그래프 버전 상수입니다. */
         constexpr Uint32 TextureObjectGraphVersion{7};
+        /** @brief 머티리얼 에셋 데이터에서 사용하는 Tagged 머티리얼 버전 상수입니다. */
         constexpr Uint32 TaggedMaterialVersion{8};
+        /** @brief 머티리얼 에셋 데이터에서 사용하는 그래프 파라미터 식별자 버전 상수입니다. */
         constexpr Uint32 GraphParameterIdVersion{9};
+        /** @brief 머티리얼 에셋 데이터에서 사용하는 텍스처 파라미터 그래프 버전 상수입니다. */
         constexpr Uint32 TextureParameterGraphVersion{10};
+        /** @brief 머티리얼 에셋 데이터에서 사용하는 법선 출력 그래프 버전 상수입니다. */
         constexpr Uint32 NormalOutputGraphVersion{11};
 
+        /**
+         * @brief 입력을 아카이브에 기록하거나 복원합니다.
+         * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+         * @param Input 현재 처리할 입력입니다.
+         */
         void SerializeInput(Serialization::FMemoryArchive& Archive, Asset::FMaterialExpressionInput& Input) {
             Archive.Serialize("Expression", Input.mExpression);
             Archive.Serialize("Output", Input.mOutput);
         }
 
+        /**
+         * @brief 그래프를 아카이브에 기록하거나 복원합니다.
+         * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+         * @param Graph 처리에 사용할 그래프입니다.
+         * @param Version 처리에 사용할 버전입니다.
+         */
         void SerializeGraph(Serialization::FMemoryArchive& Archive, Asset::FMaterialGraph& Graph, Uint32 Version) {
             Archive.Serialize("OutputX", Graph.mOutputX);
             Archive.Serialize("OutputY", Graph.mOutputY);
@@ -107,6 +127,12 @@ namespace Asset {
             }
         }
 
+        /**
+         * @brief 읽기 Standalone 그래프 조건을 충족하는지 확인합니다.
+         * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+         * @param Version 처리에 사용할 버전입니다.
+         * @return 읽기 Standalone 그래프 조건을 만족하면 true입니다.
+         */
         bool CanReadStandaloneGraph(const Serialization::FMemoryArchive& Archive, Uint32 Version) {
             auto Probe{Archive};
             Probe.SetStringReader({});

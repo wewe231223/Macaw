@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 같은 지형에 속한 프록시와 컴포넌트를 좌표로 조회합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/FLandscapeInfo.h"
 #include "Engine/Landscape/ALandscapeStreamingProxy.h"
 #include "Engine/Landscape/ULandscapeComponent.h"

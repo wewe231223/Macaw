@@ -155,6 +155,7 @@ namespace Engine {
         static float EvaluateWeight(const FActiveShake& Shake);
 
     private:
+        /** @brief Not Stopping입니다. */
         static const Core::FTime mNotStopping;
 
         /**

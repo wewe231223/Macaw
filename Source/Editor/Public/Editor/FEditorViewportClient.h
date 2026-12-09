@@ -72,12 +72,21 @@ namespace Editor {
          */
         void SetEditorContext(Editor::FEditorContext* Context);
 
+        /**
+         * @brief 지형 위젯을 설정합니다.
+         * @param Widget 처리에 사용할 위젯입니다.
+         */
         void SetLandscapeWidget(Editor::FLandscapeWidget* Widget);
+        /**
+         * @brief 지형 입력을 해제합니다.
+         * @param Viewport 작업 결과를 표시할 뷰포트입니다.
+         */
         void ReleaseLandscapeInput(const Engine::FSceneViewport* Viewport);
 
         /**
          * @brief 선택한 액터가 화면에 들어오도록 카메라 위치와 중심을 조정합니다.
          * @param[in] Size 뷰포트의 픽셀 크기입니다.
+         * @param Actor 처리에 사용할 액터입니다.
          */
         void FocusActor(const Engine::AActor* Actor, const FVector2& Size);
 
@@ -266,9 +275,24 @@ namespace Editor {
          * @note 스냅 간격은 양수여야 하며 크기 배율은 0.5부터 2.0까지로 제한합니다.
          */
         bool SetGizmoSetting(Editor::EGizmoSetting Setting, float Value);
+        /**
+         * @brief 기즈모 설정 값을 반환합니다.
+         * @param Setting 처리에 사용할 Setting입니다.
+         * @return 기즈모 설정 값입니다.
+         */
         float GetGizmoSettingValue(Editor::EGizmoSetting Setting) const;
 
+        /**
+         * @brief 이동 스냅 단계를 설정합니다.
+         * @param Step 처리에 사용할 단계입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetTranslationSnapStep(Core::FLength Step);
+        /**
+         * @brief 회전 스냅 단계를 설정합니다.
+         * @param Step 처리에 사용할 단계입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetRotationSnapStep(Core::FAngle Step);
 
         /**
@@ -288,6 +312,11 @@ namespace Editor {
          * @param[in] Mode 적용할 장면 표시 모드입니다.
          */
         void SetViewMode(Engine::EViewMode Mode);
+        /**
+         * @brief 뷰 모드를 지원하는지 확인합니다.
+         * @param Mode 처리에 사용할 모드입니다.
+         * @return 뷰 모드를 지원하면 true입니다.
+         */
         bool SupportsViewMode(Engine::EViewMode Mode) const;
 
         /**
@@ -408,9 +437,15 @@ namespace Editor {
          */
         bool NavigateCamera(const Engine::FViewportInput& Input, const FVector2& Size, float DeltaTime);
 
-        /** @brief 원근 뷰에서 미리 보는 시퀀서 카메라 컷을 조회합니다. */
+        /** @brief 원근 뷰에서 미리 보는 시퀀서 카메라 컷을 조회합니다.
+         * @return 미리 보기 카메라의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         const Engine::UCameraComponent* GetPreviewCamera() const;
 
+        /**
+         * @brief 카메라 포커스를 갱신합니다.
+         * @param DeltaTime 이전 갱신 이후 경과한 시간입니다. 단위는 초입니다.
+         */
         void UpdateCameraFocus(float DeltaTime);
 
         /**
@@ -419,6 +454,12 @@ namespace Editor {
          */
         void SyncFieldOfViewWithActiveCamera();
 
+        /**
+         * @brief 생성 액터 아이콘 작업을 시도합니다.
+         * @param Actor 처리에 사용할 액터입니다.
+         * @param Proxy 처리한 프록시를 기록할 인수입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool TryCreateActorIcon(const Engine::AActor& Actor, Engine::FPrimitiveSceneProxy& Proxy) const;
 
         /**
@@ -429,6 +470,14 @@ namespace Editor {
          */
         FBox CalcComponentBounds(const Engine::UPrimitiveComponent* Component, const Engine::FSceneView& View) const;
 
+        /**
+         * @brief 객체 히트 프록시를 찾습니다.
+         * @param Level 처리에 사용할 레벨입니다.
+         * @param View 처리에 사용할 뷰입니다.
+         * @param Ray 처리에 사용할 광선입니다.
+         * @param Closest 처리한 Closest를 기록할 인수입니다.
+         * @return 객체 히트 프록시입니다.
+         */
         Engine::FHitProxy FindObjectHitProxy(const Engine::ULevel& Level, const Engine::FSceneView& View, const FRay& Ray, float& Closest) const;
 
         /**
@@ -444,6 +493,7 @@ namespace Editor {
          * @brief 연결된 공통 편집 컨텍스트입니다.
          */
         Editor::FEditorContext* mContext{};
+        /** @brief 지형 위젯에 접근하는 포인터입니다. */
         Editor::FLandscapeWidget* mLandscapeWidget{};
 
         /**
@@ -461,13 +511,21 @@ namespace Editor {
          */
         FVector mOrbitPivot{};
 
+        /** @brief 에디터 뷰포트 클라이언트에 적용되는 포커스 시작 위치 벡터입니다. */
         FVector mFocusStartLocation{};
+        /** @brief 에디터 뷰포트 클라이언트에 적용되는 포커스 대상 위치 벡터입니다. */
         FVector mFocusTargetLocation{};
+        /** @brief 포커스 시작 피벗입니다. */
         FVector mFocusStartPivot{};
+        /** @brief 포커스 대상 피벗입니다. */
         FVector mFocusTargetPivot{};
+        /** @brief 포커스 시작 너비입니다. */
         float mFocusStartWidth{};
+        /** @brief 포커스 대상 너비입니다. */
         float mFocusTargetWidth{};
+        /** @brief 포커스 Elapsed입니다. */
         float mFocusElapsed{};
+        /** @brief 포커스 활성 여부를 나타냅니다. */
         bool mFocusActive{};
 
         /**
@@ -575,6 +633,7 @@ namespace Editor {
          */
         Engine::FPrimitiveDrawInterface mDrawInterface{};
 
+        /** @brief 에디터 뷰포트 클라이언트에서 사용하는 액터 아이콘 텍스처 목록입니다. */
         mutable Core::TStaticArray<CoreUObject::TObjectRef<Asset::UTexture2D>, static_cast<Index_t>(EActorIcon::Count)> mActorIconTextures{};
     };
 

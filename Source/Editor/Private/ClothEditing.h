@@ -38,8 +38,22 @@ namespace Editor {
          */
         struct FClothConfigField {
         public:
+            /**
+             * @brief 스칼라 값이 있는지 확인합니다.
+             * @return 스칼라 값이 있으면 true입니다.
+             */
             bool HasScalarValue() const;
+            /**
+             * @brief 스칼라 값을 반환합니다.
+             * @param Config 처리에 사용할 설정입니다.
+             * @return 스칼라 값입니다.
+             */
             float GetScalarValue(PhysicsRuntime::UClothConfigNv& Config) const;
+            /**
+             * @brief 스칼라 값을 설정합니다.
+             * @param Config 처리에 사용할 설정입니다.
+             * @param BaseValue 처리에 사용할 기준 값입니다.
+             */
             void SetScalarValue(PhysicsRuntime::UClothConfigNv& Config, float BaseValue) const;
 
         public:
@@ -103,7 +117,9 @@ namespace Editor {
              */
             FVector* (*mGetVector)(PhysicsRuntime::UClothConfigNv&){};
 
+            /** @brief 길이에 접근하는 포인터입니다. */
             Core::FLength PhysicsRuntime::UClothConfigNv::* mLength{};
+            /** @brief Frequency에 접근하는 포인터입니다. */
             Core::FFrequency PhysicsRuntime::UClothConfigNv::* mFrequency{};
         };
 

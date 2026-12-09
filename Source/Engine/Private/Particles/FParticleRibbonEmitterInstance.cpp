@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 파티클 위치 기록을 연결하여 리본 렌더링 데이터를 작성합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/FParticleRibbonEmitterInstance.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleRenderData.h"
@@ -22,6 +28,7 @@ using namespace Core::Literals;
 
 namespace Engine {
 
+    /** @brief 파티클 리본 이미터 인스턴스 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
         /**
@@ -31,6 +38,10 @@ namespace Engine {
 
         /**
          * @brief 점 사이를 Catmull-Rom 곡선 점으로 채웁니다.
+         * @param Points 처리에 사용할 점 목록입니다.
+         * @param StepSize 처리에 사용할 단계 크기입니다.
+         * @param MaxSteps 처리에 사용할 최대 단계 목록입니다.
+         * @param Out 처리에 사용할 출력입니다.
          */
         void Tessellate(const Core::TArray<Engine::FParticleTrailPoint>& Points, Core::FLength StepSize, Uint32 MaxSteps, Core::TArray<Engine::FParticleTrailPoint>& Out) {
             const Index_t Count{Points.size()};

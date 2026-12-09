@@ -26,6 +26,7 @@ namespace Engine {
          * @note 너무 얇으면 빠른 물체가 통과하므로 기본 메시 경계(0.001)보다 두껍게 잡습니다.
          */
         constexpr float PlaneHalfThickness{(0.01_m).GetBase()};
+        /** @brief 프리미티브 바디 설정에서 사용하는 절반 크기 상수입니다. */
         constexpr float HalfSize{(0.5_m).GetBase()};
 
         /**

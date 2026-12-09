@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 지형의 원본 높이 샘플과 높이맵 갱신 상태를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "FLandscapeHeightmapSource.h"
 
 #include "Asset/FAssetManager.h"

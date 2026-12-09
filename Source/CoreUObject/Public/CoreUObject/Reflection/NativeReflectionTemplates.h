@@ -13,9 +13,11 @@
 
 namespace CoreUObject {
 
+    /** @brief 여부 물리량 속성 여부를 나타냅니다. */
     template <typename T>
     inline constexpr bool IsQuantityProperty{};
 
+    /** @brief T 물리량 차원 실수 여부를 나타냅니다. */
     template <Core::FDimension Dimension>
     inline constexpr bool IsQuantityProperty<Core::TQuantity<Dimension, float>>{true};
 

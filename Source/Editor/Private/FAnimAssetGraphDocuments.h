@@ -23,6 +23,7 @@ namespace Editor {
      */
     class FAnimPoseGraphDocument final : public TGL::FGraphSnapshot, public TGL::FGraphSchema {
     public:
+        /** @brief 애니메이션 포즈 그래프 문서를 기본 초기 상태로 구성합니다. */
         FAnimPoseGraphDocument();
 
     public:
@@ -51,6 +52,13 @@ namespace Editor {
 
     private:
         const char* GetEditUnavailableReason() const override;
+        /**
+         * @brief 노드 Actions를 수집합니다.
+         * @param View 처리에 사용할 뷰입니다.
+         * @param From 처리에 사용할 시작입니다.
+         * @param FromPin 처리에 사용할 시작 핀입니다.
+         * @return 수집 노드 Actions입니다.
+         */
         std::vector<TGL::FNodeAction> CollectNodeActions(const TGL::FGraphView& View, const std::optional<TGL::FEndpoint>& From, const TGL::FPinView* FromPin) const override;
         TGL::FConnectionResult CheckConnectionRules(const TGL::FGraphView& View, const TGL::FConnect& Connection) const override;
 
@@ -102,6 +110,7 @@ namespace Editor {
      */
     class FAnimStateMachineGraphDocument final : public TGL::FGraphSnapshot, public TGL::FGraphSchema {
     public:
+        /** @brief 애니메이션 상태 머신 그래프 문서를 기본 초기 상태로 구성합니다. */
         FAnimStateMachineGraphDocument();
 
     public:
@@ -127,6 +136,13 @@ namespace Editor {
 
     private:
         const char* GetEditUnavailableReason() const override;
+        /**
+         * @brief 노드 Actions를 수집합니다.
+         * @param View 처리에 사용할 뷰입니다.
+         * @param From 처리에 사용할 시작입니다.
+         * @param FromPin 처리에 사용할 시작 핀입니다.
+         * @return 수집 노드 Actions입니다.
+         */
         std::vector<TGL::FNodeAction> CollectNodeActions(const TGL::FGraphView& View, const std::optional<TGL::FEndpoint>& From, const TGL::FPinView* FromPin) const override;
         TGL::FConnectionResult CheckConnectionRules(const TGL::FGraphView& View, const TGL::FConnect& Connection) const override;
         TGL::EInputLinkPolicy GetInputLinkPolicy(const TGL::FEndpoint& Input) const override;

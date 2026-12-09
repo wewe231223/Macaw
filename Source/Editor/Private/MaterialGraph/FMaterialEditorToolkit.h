@@ -54,6 +54,7 @@ namespace Editor {
     public:
         /**
          * @brief 저장하지 않은 머티리얼을 확인할 항목을 반환합니다.
+         * @return 닫기 확인창 값입니다. 결과가 없으면 빈 값입니다.
          */
         std::optional<Editor::FMessageBox::FSavePrompt> GetClosePrompt() override;
 
@@ -63,11 +64,26 @@ namespace Editor {
          * @return 저장에 성공하면 true입니다.
          */
         bool SaveMaterial();
+        /**
+         * @brief 그래프를 적용합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ApplyGraph();
+        /**
+         * @brief 머티리얼 에디터 툴킷에서 계산하거나 보관한 컴파일 그래프 미리 보기를 반환합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool CompileGraphPreview();
+        /** @brief 그래프를 초기 상태로 되돌립니다. */
         void ResetGraph();
+        /**
+         * @brief 머티리얼 에디터 툴킷의 트랙 그래프 편집 동작을 처리합니다.
+         * @param Edit 처리에 사용할 편집입니다.
+         */
         void TrackGraphEdit(const TGL::FEditResult& Edit);
+        /** @brief 그래프를 그립니다. */
         void DrawGraph();
+        /** @brief 그래프 상세 정보를 그립니다. */
         void DrawGraphDetails();
 
         /**
@@ -76,7 +92,12 @@ namespace Editor {
          */
         bool RequestTabClose();
 
+        /**
+         * @brief 머티리얼 에디터 툴킷에서 계산하거나 보관한 다시 로드 머티리얼을 반환합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ReloadMaterial();
+        /** @brief 다시 로드를 요청합니다. */
         void RequestReload();
 
         /**
@@ -114,14 +135,21 @@ namespace Editor {
          */
         void DrawDetails();
 
+        /** @brief 지형 레이어 Drafts를 읽어 들입니다. */
         void LoadLandscapeLayerDrafts();
+        /** @brief 지형 레이어 상세 정보를 그립니다. */
         void DrawLandscapeLayerDetails();
 
     private:
+        /** @brief 지형 레이어 설정을 적용하기 전 보관하는 편집 값입니다. */
         struct FLandscapeLayerDraft {
+            /** @brief 지형 레이어 Draft에 사용하는 이름 문자열입니다. */
             Core::FString mName{};
+            /** @brief 지형 레이어 Draft에 사용하는 Albedo 텍스처 경로 문자열입니다. */
             Core::FString mAlbedoTexturePath{};
+            /** @brief 지형 레이어 Draft에 사용하는 법선 텍스처 경로 문자열입니다. */
             Core::FString mNormalTexturePath{};
+            /** @brief 타일 목록 당 미터입니다. */
             float mTilesPerMeter{1.0f};
         };
 
@@ -150,8 +178,11 @@ namespace Editor {
          */
         bool mMaterialDirty{};
 
+        /** @brief 머티리얼 에디터 툴킷에서 사용하는 지형 레이어 Drafts 목록입니다. */
         Core::TStaticArray<FLandscapeLayerDraft, Asset::UMaterial::LandscapeLayerCount> mLandscapeLayerDrafts{};
+        /** @brief 지형 레이어 목록 사용할지 지정합니다. */
         bool mUseLandscapeLayers{};
+        /** @brief 지형 레이어 목록 변경 사항 여부를 나타냅니다. */
         bool mLandscapeLayersDirty{};
 
         /**
@@ -169,22 +200,34 @@ namespace Editor {
          */
         Editor::FAssetPicker mAssetPicker{};
 
+        /** @brief 머티리얼 에디터 툴킷에서 수명을 관리하는 그래프 미리 보기 객체입니다. */
         std::unique_ptr<Asset::UMaterial> mGraphPreview{};
+        /** @brief 머티리얼 에디터 툴킷에 사용하는 뷰어입니다. */
         Viewer::FAssetViewer mViewer;
 
         /**
          * @brief 오른쪽 버튼을 누른 동안 시선 회전과 WASD/QE 이동을 처리하는 비행 카메라 컨트롤러입니다.
          */
         Viewer::FFlyCameraController mFlyCamera{};
+        /** @brief 미리 보기 프리미티브입니다. */
         Engine::EPrimitiveType mPreviewPrimitive{Engine::EPrimitiveType::Sphere};
+        /** @brief 머티리얼 에디터 툴킷에 사용하는 뷰포트 오류 문자열입니다. */
         Core::FString mViewportError{};
+        /** @brief 프레임 필요한지 나타냅니다. */
         bool mNeedsFrame{true};
+        /** @brief 머티리얼 에디터 툴킷에서 수명을 관리하는 그래프 문서 객체입니다. */
         std::unique_ptr<Editor::FMaterialGraphDocument> mGraphDocument{};
+        /** @brief 머티리얼 에디터 툴킷에서 수명을 관리하는 그래프 에디터 객체입니다. */
         std::unique_ptr<TGL::FGraphEditor> mGraphEditor{};
+        /** @brief 머티리얼 에디터 툴킷에 사용하는 그래프 텍스처 참조 문자열입니다. */
         Core::FString mGraphTextureReference{};
+        /** @brief 머티리얼 에디터 툴킷에 사용하는 그래프 텍스처 경로 문자열입니다. */
         Core::FString mGraphTexturePath{};
+        /** @brief 그래프 대기 중인 적용 여부를 나타냅니다. */
         bool mGraphPendingApply{};
+        /** @brief 그래프 Needs 미리 보기 여부를 나타냅니다. */
         bool mGraphNeedsPreview{};
+        /** @brief 그래프 미리 보기 현재 여부를 나타냅니다. */
         bool mGraphPreviewCurrent{};
     };
 

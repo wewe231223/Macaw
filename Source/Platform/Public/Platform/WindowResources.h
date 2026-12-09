@@ -85,5 +85,7 @@
  * @brief 콘텐츠 아이콘 라이선스 고지 문서의 Windows 리소스 ID입니다.
  */
 #define MacawContentIconNoticeResource 312
+/** @brief 창 리소스 목록의 Macaw 콘텐츠 Lua 아이콘 리소스 설정을 전처리 단계에서 지정합니다. */
 #define MacawContentLuaIconResource 313
+/** @brief 창 리소스 목록의 Macaw 콘텐츠 파티클 시스템 아이콘 리소스 설정을 전처리 단계에서 지정합니다. */
 #define MacawContentParticleSystemIconResource 314

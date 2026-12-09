@@ -18,12 +18,19 @@ namespace Engine {
     class FRenderTarget;
     class FPrimitiveDrawInterface;
 
+    /** @brief 지형 뷰포트의 브러시 영향 범위를 표시할 때 사용하는 상태입니다. */
     struct FLandscapeBrushPreview {
+        /** @brief 지형 식별자입니다. */
         Core::FGuid mLandscapeId{Core::FGuid::Null()};
+        /** @brief 중심 입력 사각형 목록입니다. */
         FVector2 mCenterInQuads{};
+        /** @brief 지형 브러시 미리 보기에 사용하는 색상입니다. */
         FVector mColor{};
+        /** @brief 반경 입력 사각형 목록입니다. */
         float mRadiusInQuads{};
+        /** @brief 내부 반경 입력 사각형 목록입니다. */
         float mInnerRadiusInQuads{};
+        /** @brief 사각형 목록 당 타일입니다. */
         Uint32 mQuadsPerTile{};
     };
 
@@ -79,12 +86,16 @@ namespace Engine {
          */
         bool mPreviewSky{};
 
+        /** @brief 체크무늬 배경 여부를 나타냅니다. */
         bool mCheckerboardBackground{};
 
 		// 월드 파티션 셀 시각화용 격자 원점과 셀 크기
+		/** @brief 장면 뷰 Family에 적용되는 월드 파티션 격자 원점 벡터입니다. */
 		FVector mWorldPartitionGridOrigin{};
+		/** @brief 월드 파티션 셀 크기입니다. */
 		float mWorldPartitionCellSize{128.0f};
 
+        /** @brief 지형 브러시입니다. */
         Engine::FLandscapeBrushPreview mLandscapeBrush{};
     };
 

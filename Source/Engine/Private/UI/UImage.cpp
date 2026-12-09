@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 이미지 브러시와 색조를 사용해 텍스처를 표시합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UImage.h"
 #include "Asset/UTexture2D.h"
 #include "CoreUObject/Reflection/Cast.h"

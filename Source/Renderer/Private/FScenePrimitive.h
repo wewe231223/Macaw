@@ -72,6 +72,7 @@ namespace Renderer {
          */
         Renderer::FObjectConstants mObjectConstants{};
 
+        /** @brief 지형 높이맵 상수 목록입니다. */
         RenderCore::TConstantBuffer<Renderer::FLandscapeHeightmapConstants> mLandscapeHeightmapConstants{};
         Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> mLandscapeHoleMask{}; ///< 원본 쿼드당 홀 삼각형 비트를 하나의 텍셀에 저장합니다.
 

@@ -59,6 +59,7 @@ namespace Core {
     template <typename T>
     using TArray = std::vector<T>;
 
+    /** @brief 코어에서 사용하는 정적 배열의 타입 별칭입니다. */
     template <typename T, std::size_t Size>
     using TStaticArray = std::array<T, Size>;
 

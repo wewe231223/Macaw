@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 대기 산란과 태양광에 사용하는 장면 속성을 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Component/USkyAtmosphereComponent.h"
 
 #include "Engine/FSceneInterface.h"

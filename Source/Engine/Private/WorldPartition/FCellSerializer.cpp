@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 월드 파티션 셀의 액터와 관련 데이터를 저장하고 복원합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/WorldPartition/FCellSerializer.h"
 #include "Core/FAtomicFileWriter.h"
 #include "Core/FilePath.h"
@@ -21,8 +27,14 @@
 
 namespace Engine {
 
+	/** @brief 셀 직렬화기 구현에서만 사용하는 보조 선언을 묶습니다. */
 	namespace {
 		// 영속 액터 목록에서 구워진 네비메시 바이너리를 기록
+		/**
+		 * @brief 영구 내비게이션을 저장합니다.
+		 * @param Actors 처리에 사용할 액터 목록입니다.
+		 * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+		 */
 		void SavePersistentNavigation(const Core::TArray<Engine::AActor*>& Actors, Serialization::FMemoryArchive& Archive) {
 			for (Engine::AActor* Actor : Actors) {
 				Engine::ARecastNavMesh* NavMesh{CoreUObject::Cast<Engine::ARecastNavMesh>(Actor)};
@@ -35,6 +47,11 @@ namespace Engine {
 		}
 
 		// 영속 레벨에 로드된 네비메시 액터로 바이너리를 복원
+		/**
+		 * @brief 영구 내비게이션을 읽어 들입니다.
+		 * @param Level 처리에 사용할 레벨입니다.
+		 * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+		 */
 		void LoadPersistentNavigation(const Engine::ULevel& Level, Serialization::FMemoryArchive& Archive) {
 			Core::TMap<Core::FGuid, Engine::ARecastNavMesh*, Core::FGuidHash> NavMeshes{};
 

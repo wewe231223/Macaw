@@ -24,34 +24,40 @@ namespace PhysicsRuntime {
 
         /**
          * @brief 정지 마찰 계수를 반환합니다.
+         * @return 정적 마찰입니다.
          */
         float GetStaticFriction() const;
 
         /**
          * @brief 유한한 0 이상의 정지 마찰 계수를 적용합니다.
          * @return 값을 적용했으면 true입니다.
+         * @param Friction 처리에 사용할 마찰입니다.
          */
         bool SetStaticFriction(float Friction);
 
         /**
          * @brief 운동 마찰 계수를 반환합니다.
+         * @return 동적 마찰입니다.
          */
         float GetDynamicFriction() const;
 
         /**
          * @brief 유한한 0 이상의 운동 마찰 계수를 적용합니다.
          * @return 값을 적용했으면 true입니다.
+         * @param Friction 처리에 사용할 마찰입니다.
          */
         bool SetDynamicFriction(float Friction);
 
         /**
          * @brief 반발 계수를 반환합니다.
+         * @return 반발입니다.
          */
         float GetRestitution() const;
 
         /**
          * @brief 유한한 0 이상 1 이하의 반발 계수를 적용합니다.
          * @return 값을 적용했으면 true입니다.
+         * @param Restitution 처리에 사용할 반발입니다.
          */
         bool SetRestitution(float Restitution);
 

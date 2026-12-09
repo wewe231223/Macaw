@@ -22,6 +22,7 @@ namespace Asset {
         GENERATED_BODY()
 
     public:
+        /** @brief 레벨 순번을 기본 초기 상태로 구성합니다. */
         ULevelSequence();
 
     public:

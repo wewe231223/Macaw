@@ -17,11 +17,23 @@
 
 using namespace RenderCore;
 
+/** @brief 셰이더 컴파일러 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
+    /**
+     * @brief Identifier 캐릭터 상태인지 확인합니다.
+     * @param Character 처리에 사용할 캐릭터입니다.
+     * @return Identifier 캐릭터 조건을 만족하면 true입니다.
+     */
     bool IsIdentifierCharacter(char Character) {
         return std::isalnum(static_cast<unsigned char>(Character)) != 0 || Character == '_';
     }
 
+    /**
+     * @brief 셰이더 컴파일러에서 계산하거나 보관한 Skip 공간 목록을 반환합니다.
+     * @param Source 처리에 사용할 소스입니다.
+     * @param Position 처리에 사용할 위치입니다.
+     * @return Skip 공간 목록입니다.
+     */
     Index_t SkipSpaces(std::string_view Source, Index_t Position) {
         while (Position < Source.size() && std::isspace(static_cast<unsigned char>(Source[Position])) != 0) {
             ++Position;
@@ -31,6 +43,12 @@ namespace {
     }
 
     // 전처리로 매크로와 include를 펼친 뒤 실제 진입 함수에만 커버리지 검사를 넣습니다.
+    /**
+     * @brief 픽셀 Coverage를 삽입합니다.
+     * @param Source 처리에 사용할 소스입니다.
+     * @param EntryPoint 처리에 사용할 엔트리 포인트입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool InsertPixelCoverage(Core::FString& Source, std::string_view EntryPoint) {
         const std::string_view Code{Source};
 
@@ -108,6 +126,11 @@ namespace {
         return false;
     }
 
+    /**
+     * @brief 진단을 읽습니다.
+     * @param Errors 처리에 사용할 오류 목록입니다.
+     * @param Diagnostics 처리에 사용할 진단입니다.
+     */
     void ReadDiagnostics(ID3DBlob* Errors, Core::FString& Diagnostics) {
         if (Errors == nullptr) {
             return;
@@ -119,6 +142,15 @@ namespace {
         }
     }
 
+    /**
+     * @brief 셰이더 컴파일러에서 계산하거나 보관한 컴파일 소스를 반환합니다.
+     * @param Description 처리에 사용할 설명입니다.
+     * @param EditedPath 처리에 사용할 편집됨 경로입니다.
+     * @param EditedSource 처리에 사용할 편집됨 소스입니다.
+     * @param Compilation 처리한 Compilation를 기록할 인수입니다.
+     * @param Diagnostics 처리한 진단을 기록할 인수입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool CompileSource(const FShaderDescription& Description, const std::filesystem::path& EditedPath, std::string_view EditedSource, FShaderCompilation* Compilation, Core::FString& Diagnostics) {
         FShaderDescription Normalized{Description};
         if (!Normalized.Normalize(Diagnostics)) {

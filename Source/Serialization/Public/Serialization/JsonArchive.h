@@ -20,10 +20,11 @@ namespace Serialization {
      */
     class FJsonArchive final : public Core::FArchive {
     public:
-        /**
-         * @brief 기반 아카이브의 복합 값 직렬화 오버로드를 노출합니다.
-         * @param Name 직렬화할 필드 이름입니다.
-         * @param Value 저장 시 읽고 로드 시 덮어쓸 값입니다.
+        /*
+         * 기반 아카이브의 복합 값 직렬화 오버로드를 노출합니다.
+         * Name 직렬화할 필드 이름입니다.
+         * Value 저장 시 읽고 로드 시 덮어쓸 값입니다.
+         * Unit 물리량을 읽거나 쓸 단위입니다.
          */
         using Core::FArchive::Serialize;
 

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 액터 컴포넌트 수명과 Lua 스크립트의 실행 및 갱신을 연결합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Component/ULuaScriptComponent.h"
 
 #include "Asset/FAssetManager.h"

@@ -71,28 +71,100 @@ namespace Engine {
          */
         bool SetCascadeTransitionFraction(float Fraction);
 
+        /**
+         * @brief 캐스케이드 분포 Exponent를 반환합니다.
+         * @return 캐스케이드 분포 Exponent입니다.
+         */
         float GetCascadeDistributionExponent() const;
+        /**
+         * @brief 캐스케이드 분포 Exponent를 설정합니다.
+         * @param Value 캐스케이드 분포 Exponent에 적용할 새 값입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetCascadeDistributionExponent(float Value);
 
+        /**
+         * @brief 그림자 거리 페이드아웃 분율을 반환합니다.
+         * @return 그림자 거리 페이드아웃 분율입니다.
+         */
         float GetShadowDistanceFadeoutFraction() const;
+        /**
+         * @brief 그림자 거리 페이드아웃 분율을 설정합니다.
+         * @param Value 그림자 거리 페이드아웃 분율에 적용할 새 값입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetShadowDistanceFadeoutFraction(float Value);
 
+        /**
+         * @brief 그림자 바이어스를 반환합니다.
+         * @return 그림자 바이어스입니다.
+         */
         float GetShadowBias() const;
+        /**
+         * @brief 그림자 바이어스를 설정합니다.
+         * @param Value 그림자 바이어스에 적용할 새 값입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetShadowBias(float Value);
 
+        /**
+         * @brief 그림자 경사 바이어스를 반환합니다.
+         * @return 그림자 경사 바이어스입니다.
+         */
         float GetShadowSlopeBias() const;
+        /**
+         * @brief 그림자 경사 바이어스를 설정합니다.
+         * @param Value 그림자 경사 바이어스에 적용할 새 값입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetShadowSlopeBias(float Value);
 
+        /**
+         * @brief 그림자 캐스케이드 바이어스 분포를 반환합니다.
+         * @return 그림자 캐스케이드 바이어스 분포입니다.
+         */
         float GetShadowCascadeBiasDistribution() const;
+        /**
+         * @brief 그림자 캐스케이드 바이어스 분포를 설정합니다.
+         * @param Value 그림자 캐스케이드 바이어스 분포에 적용할 새 값입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetShadowCascadeBiasDistribution(float Value);
 
+        /**
+         * @brief 원거리 그림자 캐스케이드 개수를 반환합니다.
+         * @return 원거리 그림자 캐스케이드 개수입니다.
+         */
         Uint32 GetFarShadowCascadeCount() const;
+        /**
+         * @brief 원거리 그림자 캐스케이드 개수를 설정합니다.
+         * @param Value 원거리 그림자 캐스케이드 개수에 적용할 새 값입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetFarShadowCascadeCount(Uint32 Value);
 
+        /**
+         * @brief 원거리 그림자 거리를 반환합니다.
+         * @return 원거리 그림자 거리입니다.
+         */
         Core::FLength GetFarShadowDistance() const;
+        /**
+         * @brief 원거리 그림자 거리를 설정합니다.
+         * @param Value 원거리 그림자 거리에 적용할 새 값입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetFarShadowDistance(Core::FLength Value);
 
+        /**
+         * @brief 소스 각도를 반환합니다.
+         * @return 소스 각도입니다.
+         */
         Core::FAngle GetSourceAngle() const;
+        /**
+         * @brief 소스 각도를 설정합니다.
+         * @param Angle 처리에 사용할 각도입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetSourceAngle(Core::FAngle Angle);
 
         /**
@@ -108,7 +180,16 @@ namespace Engine {
          */
         bool SetShadowSourceAngle(Core::FAngle Angle);
 
+        /**
+         * @brief 대기 태양 조명 상태인지 확인합니다.
+         * @return 대기 태양 조명 조건을 만족하면 true입니다.
+         */
         bool IsAtmosphereSunLight() const;
+        /**
+         * @brief 대기 태양 조명을 설정합니다.
+         * @param Enabled 이 기능의 활성화 여부입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetAtmosphereSunLight(bool Enabled);
 
         /**
@@ -137,24 +218,31 @@ namespace Engine {
         UPROPERTY(Edit, Serialize, Category = "Cascaded Shadow Maps", Getter = GetCascadeTransitionFraction, Setter = SetCascadeTransitionFraction)
         float mCascadeTransitionFraction{0.1f};
 
+        /** @brief 캐스케이드 분포 Exponent입니다. */
         UPROPERTY(Edit, Serialize, Category = "Cascaded Shadow Maps", Getter = GetCascadeDistributionExponent, Setter = SetCascadeDistributionExponent)
         float mCascadeDistributionExponent{3.0f};
 
+        /** @brief 그림자 거리 페이드아웃 분율입니다. */
         UPROPERTY(Edit, Serialize, Category = "Cascaded Shadow Maps", Getter = GetShadowDistanceFadeoutFraction, Setter = SetShadowDistanceFadeoutFraction)
         float mShadowDistanceFadeoutFraction{0.1f};
 
+        /** @brief 그림자 바이어스입니다. */
         UPROPERTY(Edit, Serialize, Category = "Cascaded Shadow Maps", Getter = GetShadowBias, Setter = SetShadowBias)
         float mShadowBias{0.5f};
 
+        /** @brief 그림자 경사 바이어스입니다. */
         UPROPERTY(Edit, Serialize, Category = "Cascaded Shadow Maps", Getter = GetShadowSlopeBias, Setter = SetShadowSlopeBias)
         float mShadowSlopeBias{0.5f};
 
+        /** @brief 그림자 캐스케이드 바이어스 분포입니다. */
         UPROPERTY(Edit, Serialize, Category = "Cascaded Shadow Maps", Getter = GetShadowCascadeBiasDistribution, Setter = SetShadowCascadeBiasDistribution)
         float mShadowCascadeBiasDistribution{1.0f};
 
+        /** @brief 원거리 그림자 캐스케이드 개수입니다. */
         UPROPERTY(Edit, Serialize, Category = "Cascaded Shadow Maps", Getter = GetFarShadowCascadeCount, Setter = SetFarShadowCascadeCount)
         Uint32 mFarShadowCascadeCount{};
 
+        /** @brief 원거리 그림자 거리입니다. */
         UPROPERTY(Edit, Serialize, Category = "Cascaded Shadow Maps", Getter = GetFarShadowDistance, Setter = SetFarShadowDistance)
         Core::FLength mFarShadowDistance{};
 
@@ -164,6 +252,7 @@ namespace Engine {
         UPROPERTY(Edit, Serialize, Category = "Light", Getter = GetSourceAngle, Setter = SetSourceAngle, Meta = (SerializeUnit = "deg"))
         Core::FAngle mSourceAngle{};
 
+        /** @brief 대기 태양 조명 여부를 나타냅니다. */
         UPROPERTY(Edit, Serialize, Category = "Atmosphere", Getter = IsAtmosphereSunLight, Setter = SetAtmosphereSunLight)
         bool mAtmosphereSunLight{};
     };

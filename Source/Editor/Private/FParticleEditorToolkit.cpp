@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 파티클 시스템의 이미터 목록, 속성 및 미리 보기를 편집합니다.
+ * @ingroup Editor
+ */
+
 #include "FParticleEditorToolkit.h"
 
 #include "Asset/FAssetManager.h"
@@ -39,8 +45,14 @@
 
 using namespace Editor;
 
+/** @brief 파티클 에디터 툴킷 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
 
+    /**
+     * @brief 파티클 에디터 툴킷에서 계산하거나 보관한 모듈 레이블을 반환합니다.
+     * @param Class 처리에 사용할 클래스입니다.
+     * @return 모듈 레이블입니다.
+     */
     Core::FString ModuleLabel(const CoreUObject::UClass* Class) {
         if (Class == nullptr) {
             return "Sprite";
@@ -68,6 +80,12 @@ namespace {
         return Label;
     }
 
+    /**
+     * @brief 파티클 에디터 툴킷에서 계산하거나 보관한 호환 모듈을 반환합니다.
+     * @param Class 처리에 사용할 클래스입니다.
+     * @param TypeData 처리에 사용할 타입 데이터입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool CompatibleModule(const CoreUObject::UClass& Class, const Engine::UParticleModuleTypeDataBase* TypeData) {
         if (Class.IsChildOf(Engine::UParticleModuleBeamNoise::StaticClass())) {
             return TypeData != nullptr && TypeData->IsA<Engine::UParticleModuleTypeDataBeam>();
@@ -80,6 +98,11 @@ namespace {
         return true;
     }
 
+    /**
+     * @brief 파티클 에디터 툴킷의 Matching 모듈 목록 동작을 처리합니다.
+     * @param Emitter 처리에 사용할 이미터입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool MatchingModules(const Engine::UParticleEmitter& Emitter) {
         const auto& First{Emitter.GetLODLevel(0)->GetModules()};
 
@@ -94,20 +117,60 @@ namespace {
 
 namespace Editor {
 
+    /** @brief 파티클 편집기의 이미터 실행과 렌더링 결과를 표시합니다. */
     class FParticleEditorPreview final : public Viewer::IViewerContent {
     public:
+        /**
+         * @brief 전달받은 렌더러 정보로 파티클 에디터 미리 보기를 초기화합니다.
+         * @param Renderer 처리에 사용할 렌더러입니다.
+         * @param Assets 처리에 사용할 에셋 목록입니다.
+         */
         FParticleEditorPreview(RenderCore::IRendererModule* Renderer, Asset::FAssetManager& Assets);
 
+        /** @brief 파티클 에디터 미리 보기의 수명을 종료합니다. */
         ~FParticleEditorPreview() override;
 
     public:
+        /**
+         * @brief 파티클 에디터 미리 보기를 초기화합니다.
+         * @param Physics 처리에 사용할 물리입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool Initialize(PhysicsRuntime::FPhysicsRuntime* Physics, Core::FString& Error);
+        /**
+         * @brief 템플릿을 설정합니다.
+         * @param Template 처리에 사용할 템플릿입니다.
+         * @param LOD 처리에 사용할 LOD입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetTemplate(Engine::UParticleSystem* Template, Int32 LOD);
+        /** @brief 파티클 목록을 초기 상태로 되돌립니다. */
         void ResetParticles();
+        /**
+         * @brief Orbit를 설정합니다.
+         * @param Orbit Orbit 여부를 지정합니다.
+         */
         void SetOrbit(bool Orbit);
+        /**
+         * @brief 파티클 에디터 미리 보기의 개수 파티클 목록 동작을 처리합니다.
+         * @return 개수 파티클 목록입니다.
+         */
         Int32 CountParticles() const;
+        /**
+         * @brief 바닥이 있는지 확인합니다.
+         * @return 바닥이 있으면 true입니다.
+         */
         bool HasFloor() const;
+        /**
+         * @brief 바닥 표시 상태인지 확인합니다.
+         * @return 바닥 표시 조건을 만족하면 true입니다.
+         */
         bool IsFloorVisible() const;
+        /**
+         * @brief 바닥 표시를 설정합니다.
+         * @param Visible 표시 여부를 지정합니다.
+         */
         void SetFloorVisible(bool Visible);
 
         bool IsReady() const override;
@@ -117,11 +180,17 @@ namespace Editor {
         void Synchronize() override;
 
     private:
+        /** @brief 파티클 에디터 미리 보기에 사용하는 장면입니다. */
         Viewer::FPreviewScene mScene;
+        /** @brief 액터에 접근하는 포인터입니다. */
         Engine::AParticleSystemActor* mActor{};
+        /** @brief 지면에 접근하는 포인터입니다. */
         Engine::AStaticMeshActor* mGround{};
+        /** @brief 파티클 에디터 미리 보기에 사용하는 경계입니다. */
         FBox mBounds{{-0.5f, -0.5f, 0.0f}, {0.5f, 0.5f, 1.0f}};
+        /** @brief Orbit 시간입니다. */
         float mOrbitTime{};
+        /** @brief Orbit 여부를 나타냅니다. */
         bool mOrbit{};
     };
 

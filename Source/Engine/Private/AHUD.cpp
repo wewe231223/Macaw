@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 플레이어의 화면에 표시할 HUD를 구성하는 액터의 공통 동작을 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/AHUD.h"
 #include "Core/FilePath.h"
 #include "CoreUObject/Reflection/Cast.h"

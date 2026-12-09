@@ -48,8 +48,14 @@ namespace Asset {
      */
     namespace {
 
+        /** @brief 에셋 관리자에서 사용하는 디렉터리 리디렉터 이름 상수입니다. */
         constexpr wchar_t DirectoryRedirectorName[]{L".redirector.masset"};
 
+        /**
+         * @brief 에셋 리디렉터 상태인지 확인합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @return 에셋 리디렉터 조건을 만족하면 true입니다.
+         */
         bool IsAssetRedirector(const std::filesystem::path& Path) {
             Asset::EAssetType Type{};
             Core::FString Error{};
@@ -57,6 +63,13 @@ namespace Asset {
             return Asset::FAssetFile::GetType(Path, Type, Error) && Type == Asset::EAssetType::Redirector;
         }
 
+        /**
+         * @brief 에셋 식별정보를 복원합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @param Object 처리에 사용할 객체입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool RestoreAssetIdentity(const std::filesystem::path& Path, CoreUObject::UObject& Object, Core::FString& Error) {
             Asset::EAssetType Type{};
             Core::FGuid Guid{Core::FGuid::Null()};
@@ -475,6 +488,7 @@ namespace Asset {
          * @param RootLock 시퀀스의 루트 본 고정 기준입니다.
          * @param ForceRootLock 추출 여부와 별개인 루트 고정 설정입니다.
          * @param RootBone 루트 모션 추출 대상 본 이름입니다.
+         * @param Notifies 처리에 사용할 노티파이 목록입니다.
          */
         void SerializeAnimSequence(Serialization::FMemoryArchive& Archive, Asset::FAnimDataModel& Model, bool& EnableRootMotion, Asset::ERootMotionRootLock& RootLock, bool& ForceRootLock, Core::FString& RootBone, Core::TArray<Asset::FAnimNotifyEvent>& Notifies) {
             Uint32 Version{ 3 };
@@ -613,6 +627,7 @@ namespace Asset {
          * @param SkinWeights 정점별 본 인덱스·가중치 배열입니다.
          * @param PhysicsAssetPath 메시가 참조하는 물리 에셋 경로입니다.
          * @param LegacyBones 구형 파일의 본 데이터를 받을 선택 출력 배열입니다.
+         * @param OutVersion 버전을 돌려받을 출력 인수입니다.
          */
         void SerializeSkeletalMesh(Serialization::FMemoryArchive& Archive, Asset::FMeshData& Mesh, Core::TArray<Asset::FMeshImportSkinWeight>& SkinWeights, Core::FString& PhysicsAssetPath, Core::TArray<Asset::FMeshImportBone>* LegacyBones = nullptr, Uint32* OutVersion = nullptr) {
             // 4: 물리 에셋 경로 뒤에 천 에셋과 섹션 연결 데이터가 이어집니다. 그 부분은 메시 객체가 직접 읽고 씁니다.

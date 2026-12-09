@@ -26,17 +26,20 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 카메라 컴포넌트를 기본 초기 상태로 구성합니다. */
         UCameraComponent();
 
     public:
         /**
          * @brief 시야각을 직접 지정하는지 반환합니다. false이면 렌즈 초점거리와 센서 높이로 시야각을 계산합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
          */
         bool GetUseFieldOfView() const;
 
         /**
          * @brief 시야각 지정 방식을 바꿉니다. 전환 직전의 화면 구도가 유지되도록 반대쪽 값을 갱신합니다.
          * @return 항상 true입니다.
+         * @param UseFieldOfView 필드 의 뷰를 사용할지 지정합니다.
          */
         bool SetUseFieldOfView(bool UseFieldOfView);
 
@@ -55,40 +58,47 @@ namespace Engine {
 
         /**
          * @brief 렌즈 초점거리를 반환합니다. 시야각 모드에서는 시야각과 센서 높이로 계산합니다.
+         * @return 초점 길이입니다.
          */
         Core::FLength GetFocalLength() const;
 
         /**
          * @brief 렌즈 초점거리를 설정합니다. 시야각 모드에서는 이 초점거리에 해당하는 시야각으로 바꿉니다.
          * @return 0보다 큰 유한한 값을 적용했으면 true입니다.
+         * @param FocalLength 처리에 사용할 초점 길이입니다.
          */
         bool SetFocalLength(Core::FLength FocalLength);
 
         /**
          * @brief 카메라 센서(필름백)의 세로 크기를 반환합니다.
+         * @return Sensor 높이입니다.
          */
         Core::FLength GetSensorHeight() const;
 
         /**
          * @brief 센서의 세로 크기를 설정합니다. 시야각 모드에서는 시야각, 렌즈 모드에서는 초점거리를 유지합니다.
          * @return 0보다 큰 유한한 값을 적용했으면 true입니다.
+         * @param SensorHeight 처리에 사용할 Sensor 높이입니다.
          */
         bool SetSensorHeight(Core::FLength SensorHeight);
 
         /**
          * @brief 카메라의 피사계 심도 설정을 반환합니다.
+         * @return 깊이 의 필드 설정에 대한 읽기 전용 참조입니다.
          */
         const Engine::FDepthOfFieldSettings& GetDepthOfFieldSettings() const;
 
         /**
          * @brief 모든 피사계 심도 설정을 검증한 뒤 한 번에 적용합니다.
          * @return 유효한 설정을 적용했으면 true입니다.
+         * @param Settings 처리에 사용할 설정입니다.
          */
         bool SetDepthOfFieldSettings(const Engine::FDepthOfFieldSettings& Settings);
 
         /**
          * @brief 피사계 심도의 초점 거리(m)를 변경합니다.
          * @return 0 이상의 유한한 거리를 적용했으면 true입니다.
+         * @param Distance 처리에 사용할 거리입니다.
          */
         bool SetDepthOfFieldFocalDistance(Core::FLength Distance);
 
@@ -133,6 +143,7 @@ namespace Engine {
         UPROPERTY(Edit, Serialize, Category = "Camera", Getter = GetFocalLength, Setter = SetFocalLength, Meta = (SerializeUnit = "mm"))
         Core::FLength mFocalLength{};
 
+        /** @brief 깊이 의 필드 설정입니다. */
         UPROPERTY(Edit, Serialize, Category = "Camera", Name = "DepthOfField", Getter = GetDepthOfFieldSettings, Setter = SetDepthOfFieldSettings)
         Engine::FDepthOfFieldSettings mDepthOfFieldSettings{};
     };

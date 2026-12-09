@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 플레이어가 볼륨과 겹치면 설정에 따라 다음 레벨로 전환합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/ALevelTransitionVolume.h"
 #include "CoreUObject/Reflection/Cast.h"
 #include "CoreUObject/Reflection/NewObject.h"

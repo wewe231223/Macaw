@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 파티클 이벤트 수신 모듈이 공유하는 필터와 실행 인터페이스를 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleEventReceiverBase.h"
 
 namespace Engine {

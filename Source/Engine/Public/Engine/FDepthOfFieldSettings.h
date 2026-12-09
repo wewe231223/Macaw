@@ -31,6 +31,7 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 활성화되어 있는지 나타냅니다. */
         UPROPERTY(Edit, Serialize)
         bool mEnabled{false};
 
@@ -46,12 +47,15 @@ namespace Engine {
         UPROPERTY(Edit, Serialize)
         float mMaxBlurRadius{16.0f};
 
+        /** @brief Aperture 형상입니다. */
         UPROPERTY(Edit, Serialize)
         Engine::EDepthOfFieldApertureShape mApertureShape{Engine::EDepthOfFieldApertureShape::Circle};
 
+        /** @brief 근거리 흐림 여부를 나타냅니다. */
         UPROPERTY(Edit, Serialize)
         bool mNearBlur{true};
 
+        /** @brief 원거리 흐림 여부를 나타냅니다. */
         UPROPERTY(Edit, Serialize)
         bool mFarBlur{true};
     };
@@ -67,6 +71,8 @@ namespace Engine {
         /**
          * @brief 수직 시야각과 센서 높이로 렌즈 초점거리를 구합니다.
          * @return 초점거리입니다. 입력이 유효하지 않으면 0입니다.
+         * @param FieldOfView 처리에 사용할 필드 의 뷰입니다.
+         * @param SensorHeight 처리에 사용할 Sensor 높이입니다.
          */
         inline Core::FLength FocalLengthFromFieldOfView(Core::FAngle FieldOfView, Core::FLength SensorHeight) {
             const float HalfTangent{std::tan(FieldOfView.GetBase() * 0.5f)};
@@ -77,6 +83,8 @@ namespace Engine {
         /**
          * @brief 렌즈 초점거리와 센서 높이로 수직 시야각을 구합니다.
          * @return 수직 시야각입니다. 입력이 유효하지 않으면 0입니다.
+         * @param FocalLength 처리에 사용할 초점 길이입니다.
+         * @param SensorHeight 처리에 사용할 Sensor 높이입니다.
          */
         inline Core::FAngle FieldOfViewFromFocalLength(Core::FLength FocalLength, Core::FLength SensorHeight) {
             return FocalLength.GetBase() > 0.0f ? Core::FAngle::FromBase(2.0f * std::atan(SensorHeight.GetBase() * 0.5f / FocalLength.GetBase())) : Core::FAngle{};

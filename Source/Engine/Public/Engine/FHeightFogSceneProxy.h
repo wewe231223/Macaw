@@ -89,8 +89,11 @@ namespace Engine {
         CoreUObject::TObjectRef<Asset::UTexture2D> mIcon{};
 
     private:
+        /** @brief 기본 Density입니다. */
         static const Core::FInverseLength mDefaultDensity;
+        /** @brief 기본 높이 Falloff입니다. */
         static const Core::FInverseLength mDefaultHeightFalloff;
+        /** @brief 기본 끝 거리입니다. */
         static const Core::FLength mDefaultEndDistance;
     };
 

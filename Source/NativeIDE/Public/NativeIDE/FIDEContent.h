@@ -35,25 +35,38 @@ namespace NativeIDE {
      */
     class FIDEContent {
     public:
+        /** @brief 언어 서버 진단의 메시지와 소스 범위를 나타냅니다. */
         struct FDiagnostic {
+            /** @brief 진단에 사용하는 선입니다. */
             std::size_t mLine{};
+            /** @brief 진단에 사용하는 메시지 문자열입니다. */
             std::string mMessage{};
+            /** @brief 경고 여부를 나타냅니다. */
             bool mWarning{};
         };
 
+        /** @brief 내장 소스 편집기에서 빌드 완료 시 전달하는 성공 여부와 출력입니다. */
         struct FBuildResult {
+            /** @brief 성공 여부를 나타냅니다. */
             bool mSucceeded{};
+            /** @brief 빌드 결과에 사용하는 출력 문자열입니다. */
             std::string mOutput{};
+            /** @brief 빌드 결과에서 사용하는 진단 목록입니다. */
             std::vector<FDiagnostic> mDiagnostics{};
         };
 
+        /** @brief IDE 콘텐츠에서 사용하는 Validator의 타입 별칭입니다. */
         using FValidator = std::function<std::future<FBuildResult>(const std::filesystem::path&, std::string_view)>;
+        /** @brief IDE 콘텐츠에서 사용하는 빌드 저장된 처리기의 타입 별칭입니다. */
         using FBuildSavedHandler = std::function<std::string()>;
 
     public:
         /**
          * @brief 텍스트 편집기, 언어별 인텔리센스와 한글을 병합한 편집기 글꼴을 준비합니다.
          * @pre 활성 ImGui 컨텍스트가 있어야 하며 글꼴 아틀라스에 글꼴을 추가할 수 있어야 합니다.
+         * @param Language 처리에 사용할 언어입니다.
+         * @param Validator 처리에 사용할 Validator입니다.
+         * @param BuildSavedHandler 처리에 사용할 빌드 저장된 처리기입니다.
          */
         explicit FIDEContent(NativeIDE::EIDELanguage Language = NativeIDE::EIDELanguage::Lua, NativeIDE::FIDEContent::FValidator Validator = {}, NativeIDE::FIDEContent::FBuildSavedHandler BuildSavedHandler = {});
 
@@ -69,6 +82,7 @@ namespace NativeIDE {
          * @param[in] Workspace 언어 서버의 작업 공간 루트로 사용할 스크립트 폴더입니다.
          * @return 파일을 읽었으면 true이며 실패하면 기존 상태를 유지하고 false입니다.
          * @post 성공하면 변경 내용 없음 상태가 되며 이진 데이터처럼 보존할 수 없는 내용은 읽기 전용으로 표시합니다.
+         * @param ReadOnly 읽기 전용 여부를 지정합니다.
          */
         bool Open(const std::filesystem::path& Path, const std::filesystem::path& Workspace, bool ReadOnly = false);
 
@@ -78,6 +92,7 @@ namespace NativeIDE {
          * @note 열어 둔 이후 디스크의 파일이 바뀌었으면 덮어쓰지 않고 실패하며 오류 문장을 탭에 표시합니다.
          */
         bool Save();
+        /** @brief IDE 콘텐츠를 빌드합니다. */
         void Build();
 
         /**
@@ -96,6 +111,10 @@ namespace NativeIDE {
          * @return 편집기 내용이 마지막 저장 내용과 다르면 true입니다.
          */
         bool IsDirty() const;
+        /**
+         * @brief Unbuilt Changes가 있는지 확인합니다.
+         * @return Unbuilt Changes가 있으면 true입니다.
+         */
         bool HasUnbuiltChanges() const;
 
         /**
@@ -105,7 +124,12 @@ namespace NativeIDE {
         void Draw();
 
     private:
+        /** @brief 빌드를 갱신합니다. */
         void UpdateBuild();
+        /**
+         * @brief 빌드 출력을 그립니다.
+         * @param Height 처리에 사용할 높이입니다.
+         */
         void DrawBuildOutput(float Height);
 
         /**
@@ -159,15 +183,25 @@ namespace NativeIDE {
          * @brief 마지막 저장 실패 이유이며 비어 있으면 표시하지 않습니다.
          */
         std::string mSaveError{};
+        /** @brief IDE 콘텐츠에 사용하는 Built 텍스트 문자열입니다. */
         std::string mBuiltText{};
+        /** @brief IDE 콘텐츠에 사용하는 빌드 출력 문자열입니다. */
         std::string mBuildOutput{};
+        /** @brief 빌드 저장된 처리기입니다. */
         NativeIDE::FIDEContent::FBuildSavedHandler mBuildSavedHandler{};
+        /** @brief 빌드 패널 비율입니다. */
         float mBuildPanelRatio{0.30f};
+        /** @brief IDE 콘텐츠에 사용하는 빌드입니다. */
         std::future<NativeIDE::FIDEContent::FBuildResult> mBuild{};
+        /** @brief IDE 콘텐츠에 사용하는 리비전입니다. */
         std::uint64_t mRevision{};
+        /** @brief 빌드 리비전입니다. */
         std::uint64_t mBuildRevision{};
+        /** @brief 현재 빌드 여부를 나타냅니다. */
         bool mCurrentBuild{};
+        /** @brief Unbuilt 여부를 나타냅니다. */
         bool mUnbuilt{};
+        /** @brief 읽기 전용 소스 여부를 나타냅니다. */
         bool mReadOnlySource{};
 
         /**

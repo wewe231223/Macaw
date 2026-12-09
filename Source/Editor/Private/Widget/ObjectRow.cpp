@@ -50,11 +50,19 @@ namespace Editor {
      * @brief 이 파일에서 사용하는 내부 보조 기능과 상태를 묶습니다.
      */
     namespace {
+        /** @brief 아웃라이너 행의 아이콘을 표시하는 정보를 담습니다. */
         struct FRowIcon {
+            /** @brief 경로에 접근하는 포인터입니다. */
             const char* mPath{};
+            /** @brief 텍스처 객체를 가리키는 비소유 참조입니다. */
             CoreUObject::TObjectRef<Asset::UTexture2D> mTexture{};
         };
 
+        /**
+         * @brief 임포트된 아이콘을 찾습니다.
+         * @param Object 처리에 사용할 객체입니다.
+         * @return 임포트된 아이콘의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         FRowIcon* FindImportedIcon(const CoreUObject::UObject& Object) {
             static FRowIcon Emitter{"/Engine/Editor/Icon/Emitter_16x.png"};
             static FRowIcon Pawn{"/Engine/Editor/Icon/Pawn_16x.png"};
@@ -75,6 +83,14 @@ namespace Editor {
             return nullptr;
         }
 
+        /**
+         * @brief 임포트된 아이콘을 그립니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         * @param Object 처리에 사용할 객체입니다.
+         * @param Origin 처리에 사용할 원점입니다.
+         * @param Size 처리에 사용할 크기입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool DrawImportedIcon(const Editor::FEditorContext& Context, const CoreUObject::UObject& Object, const ImVec2& Origin, float Size) {
             FRowIcon* Icon{FindImportedIcon(Object)};
             const auto* Project{Context.GetProject()};

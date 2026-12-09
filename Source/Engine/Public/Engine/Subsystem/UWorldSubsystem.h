@@ -26,9 +26,11 @@ namespace Engine {
         Engine::UWorld* GetWorld() const;
 
 		// 월드의 BeginPlay 직후 서브시스템별 런타임 복원 훅
+		/** @brief 월드 시작 플레이 이벤트가 전달되었을 때 처리합니다. */
 		virtual void OnWorldBeginPlay() {}
 
 		// 실행 중인 월드의 안전한 프레임 경계에서 호출되는 서브시스템 갱신 훅
+		/** @brief 프레임 동안 경과한 시간을 반영하여 상태를 갱신합니다. */
 		virtual void Tick(float) {}
     };
 

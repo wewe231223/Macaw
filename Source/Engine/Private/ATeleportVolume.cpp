@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 볼륨과 겹친 액터를 목적지로 이동하고 필요한 스트리밍 상태를 준비합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/ATeleportVolume.h"
 #include "Core/Log/Log.h"
 #include "CoreUObject/Reflection/Cast.h"
@@ -22,9 +28,16 @@
 
 namespace Engine {
 
+	/** @brief 텔레포트 볼륨 구현에서만 사용하는 보조 선언을 묶습니다. */
 	namespace {
+		/** @brief 텔레포트 볼륨에서 사용하는 로컬 로그 카테고리입니다. */
 		DEFINE_LOG_CATEGORY_STATIC(LogTeleportVolume, Log, All);
 
+		/**
+		 * @brief 텔레포트 볼륨의 Trim Whitespace 동작을 처리합니다.
+		 * @param Text 처리에 사용할 텍스트입니다.
+		 * @return Trim Whitespace입니다.
+		 */
 		Core::FString TrimWhitespace(const Core::FString& Text) {
 			const std::size_t First{Text.find_first_not_of(" \t\r\n")};
 			if (First == Core::FString::npos) {
@@ -35,6 +48,12 @@ namespace Engine {
 		}
 
 		// 목적지 아래에 실제 물리 바닥 충돌체가 준비됐는지 하향 스윕으로 확인
+		/**
+		 * @brief 도착 지면 충돌이 있는지 확인합니다.
+		 * @param World 작업을 수행할 월드입니다.
+		 * @param Destination 처리에 사용할 목적지입니다.
+		 * @return 도착 지면 충돌이 있으면 true입니다.
+		 */
 		bool HasArrivalGroundCollision(const Engine::UWorld& World, const FVector& Destination) {
 			const PhysicsRuntime::FPhysicsScene* PhysicsScene{World.GetPhysicsScene()};
 			if (PhysicsScene == nullptr) {

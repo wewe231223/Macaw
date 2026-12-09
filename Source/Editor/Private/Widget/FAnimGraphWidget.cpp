@@ -82,6 +82,10 @@ namespace Editor {
          */
         class FLiveAnimGraphEdits final : public TGL::FGraphSchema {
         public:
+            /**
+             * @brief 전달받은 문서 정보로 Live 애니메이션 그래프 편집 목록을 초기화합니다.
+             * @param Document 처리에 사용할 문서입니다.
+             */
             explicit FLiveAnimGraphEdits(const TGL::IGraphDocument& Document);
 
         public:

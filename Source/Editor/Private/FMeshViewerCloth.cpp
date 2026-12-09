@@ -39,6 +39,7 @@
 
 namespace Editor {
 
+    /** @brief 메시 뷰어 천 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
         /**
          * @brief 결과 문장을 보여 주는 시간(초)입니다.

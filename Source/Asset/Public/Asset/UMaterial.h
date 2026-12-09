@@ -31,8 +31,11 @@ namespace Asset {
 
     /** @brief 이름으로 연결하는 지형 레이어의 표면 텍스처와 반복 배율입니다. */
     struct FLandscapeMaterialLayer {
+        /** @brief 레이어 이름입니다. */
         Core::FName mLayerName{};
+        /** @brief 지형 머티리얼 레이어에 사용하는 Albedo 텍스처 경로 문자열입니다. */
         Core::FString mAlbedoTexturePath{};
+        /** @brief 지형 머티리얼 레이어에 사용하는 법선 텍스처 경로 문자열입니다. */
         Core::FString mNormalTexturePath{};
         float mTilesPerMeter{1.0f}; ///< 월드 공간 1미터당 텍스처 반복 횟수입니다.
     };
@@ -56,18 +59,65 @@ namespace Asset {
         ~UMaterial() override;
 
     public:
+        /** @brief 머티리얼에서 사용하는 지형 레이어 개수 상수입니다. */
         static constexpr Index_t LandscapeLayerCount{4};
+        /** @brief 머티리얼에서 사용하는 지형 레이어 텍스처 목록의 타입 별칭입니다. */
         using FLandscapeLayerTextures = Core::TStaticArray<CoreUObject::TObjectRef<Asset::UTexture2D>, LandscapeLayerCount * 2>;
 
+        /**
+         * @brief 지형 레이어 목록을 반환합니다.
+         * @return 지형 레이어 목록에 대한 읽기 전용 참조입니다.
+         */
         const Core::TArray<Asset::FLandscapeMaterialLayer>& GetLandscapeLayers() const;
+        /**
+         * @brief 지형 레이어 목록을 설정합니다.
+         * @param Layers 처리에 사용할 레이어 목록입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetLandscapeLayers(Core::TArray<Asset::FLandscapeMaterialLayer> Layers);
+        /**
+         * @brief 지형 레이어 텍스처 목록을 반환합니다.
+         * @return 지형 레이어 텍스처 목록에 대한 읽기 전용 참조입니다.
+         */
         const FLandscapeLayerTextures& GetLandscapeLayerTextures() const;
 
+        /**
+         * @brief 머티리얼 그래프를 반환합니다.
+         * @return 머티리얼 그래프에 대한 읽기 전용 참조입니다.
+         */
         const std::optional<Asset::FMaterialGraph>& GetMaterialGraph() const;
+        /**
+         * @brief 머티리얼 그래프 프로그램을 반환합니다.
+         * @return 머티리얼 그래프 프로그램에 대한 읽기 전용 참조입니다.
+         */
         const Asset::FMaterialGraphProgram& GetMaterialGraphProgram() const;
+        /**
+         * @brief 실제 그래프 파라미터 목록을 반환합니다.
+         * @return 실제 그래프 파라미터 목록입니다.
+         */
         Core::TStaticArray<FVector4, Asset::FMaterialGraph::MaxParameters> GetEffectiveGraphParameters() const;
+        /**
+         * @brief 실제 그래프 텍스처를 반환합니다.
+         * @param Slot 처리에 사용할 슬롯입니다.
+         * @return 실제 그래프 텍스처의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         Asset::UTexture2D* GetEffectiveGraphTexture(Index_t Slot) const;
+        /**
+         * @brief 머티리얼 그래프를 설정합니다.
+         * @param Graph 처리에 사용할 그래프입니다.
+         * @param Assets 처리에 사용할 에셋 목록입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @param ErrorExpression 빌드 오류와 연결할 표현식의 식별자를 돌려받습니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetMaterialGraph(const std::optional<Asset::FMaterialGraph>& Graph, Asset::FAssetManager& Assets, Core::FString& Error, Uint32& ErrorExpression);
+        /**
+         * @brief 머티리얼 그래프를 바인딩합니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         * @param DefaultTexture 처리에 사용할 기본 텍스처입니다.
+         * @param DefaultSampler 처리에 사용할 기본 샘플러입니다.
+         * @param ClampSampler 처리에 사용할 제한 샘플러입니다.
+         */
         void BindMaterialGraph(ID3D11DeviceContext* Context, ID3D11ShaderResourceView* DefaultTexture, ID3D11SamplerState* DefaultSampler, ID3D11SamplerState* ClampSampler) const;
 
         /**
@@ -83,6 +133,12 @@ namespace Asset {
          */
         bool SetShader(const CoreUObject::TObjectRef<RenderCore::UShader>& Shader);
 
+        /**
+         * @brief 셰이더를 해석합니다.
+         * @param Assets 처리에 사용할 에셋 목록입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ResolveShader(Asset::FAssetManager& Assets, Core::FString& Error);
 
         /**
@@ -359,12 +415,31 @@ namespace Asset {
         Asset::UTexture2D* GetReflectionTexture() const;
 
     private:
+        /**
+         * @brief 그래프 소스를 반환합니다.
+         * @return 그래프 소스의 주소입니다.
+         */
         virtual const Asset::UMaterial* GetGraphSource() const;
+        /**
+         * @brief 그래프 재정의목록 리비전을 반환합니다.
+         * @return 그래프 재정의목록 리비전입니다.
+         */
         virtual Core::FRevision GetGraphOverridesRevision() const;
+        /**
+         * @brief 그래프 파라미터 재정의목록을 적용합니다.
+         * @param Program 처리에 사용할 프로그램입니다.
+         * @param Values 처리에 사용할 값 목록입니다.
+         */
         virtual void ApplyGraphParameterOverrides(const Asset::FMaterialGraphProgram& Program, std::span<FVector4> Values) const;
+        /**
+         * @brief 그래프 텍스처 재정의를 반환합니다.
+         * @param ParameterId 처리에 사용할 파라미터 식별자입니다.
+         * @return 그래프 텍스처 재정의의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         virtual Asset::UTexture2D* GetGraphTextureOverride(const Core::FGuid& ParameterId) const;
 
     private:
+        /** @brief 머티리얼에서 사용하는 지형 레이어 목록입니다. */
         Core::TArray<Asset::FLandscapeMaterialLayer> mLandscapeLayers{};
         FLandscapeLayerTextures mLandscapeLayerTextures{}; ///< 머티리얼 순서의 알베도 네 장과 노멀 네 장입니다.
 
@@ -509,12 +584,19 @@ namespace Asset {
          * @brief GPU 상수 버퍼 갱신 필요 여부입니다.
          */
         bool mConstantsDirty{true};
+        /** @brief 머티리얼 그래프입니다. */
         std::optional<Asset::FMaterialGraph> mMaterialGraph{};
+        /** @brief 머티리얼 그래프 프로그램입니다. */
         Asset::FMaterialGraphProgram mMaterialGraphProgram{};
+        /** @brief 머티리얼에서 사용하는 그래프 텍스처 목록입니다. */
         Core::TStaticArray<CoreUObject::TObjectRef<Asset::UTexture2D>, Asset::FMaterialGraph::MaxTextures> mGraphTextures{};
+        /** @brief 머티리얼에서 사용하는 그래프 파라미터 목록입니다. */
         RenderCore::TConstantBuffer<Core::TStaticArray<float, Asset::FMaterialGraph::MaxParameters * 4>> mGraphParameters{};
+        /** @brief 그래프 리비전입니다. */
         Core::FRevision mGraphRevision{};
+        /** @brief Uploaded 그래프 리비전입니다. */
         Core::FRevision mUploadedGraphRevision{};
+        /** @brief Uploaded 재정의목록 리비전입니다. */
         Core::FRevision mUploadedOverridesRevision{};
     };
 

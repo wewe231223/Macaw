@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 레벨 로딩을 단계적으로 수행하고 진행 상태와 오류를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/FSceneLoadJob.h"
 #include "Asset/FAssetFile.h"
 #include "Asset/FAssetManager.h"

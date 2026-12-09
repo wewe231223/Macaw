@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 머티리얼 노드 편집기의 작업 상태와 그래프 연결을 관리합니다.
+ * @ingroup Editor
+ */
+
 #include "FMaterialGraphDocument.h"
 
 #include <algorithm>
@@ -9,20 +15,33 @@ using namespace Asset;
 using namespace Editor;
 using namespace TGL;
 
+/** @brief 머티리얼 그래프 문서 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
+    /** @brief 노드 편집기가 생성할 표현식의 표시 이름과 핀 구성을 담습니다. */
     struct FExpressionDefinition {
+        /** @brief 이름에 접근하는 포인터입니다. */
         const char* mName{};
+        /** @brief 카테고리에 접근하는 포인터입니다. */
         const char* mCategory{};
+        /** @brief 입력 목록입니다. */
         Uint32 mInputs{};
+        /** @brief 출력 목록입니다. */
         Uint32 mOutputs{1};
     };
 
+    /** @brief 머티리얼 그래프 문서에서 사용하는 머티리얼 출력 상수입니다. */
     constexpr FNodeId MaterialOutput{0x80000000u};
+    /** @brief 머티리얼 그래프 문서에서 사용하는 첫 번째 입력 상수입니다. */
     constexpr Uint32 FirstInput{7};
+    /** @brief 머티리얼 그래프 문서에서 사용하는 머티리얼 출력 입력 목록 상수입니다. */
     constexpr Core::TStaticArray<FMaterialExpressionInput FMaterialGraph::*, 3> MaterialOutputInputs{&FMaterialGraph::mBaseColor, &FMaterialGraph::mEmissive, &FMaterialGraph::mNormal};
+    /** @brief 머티리얼 그래프 문서에서 사용하는 텍스처 핀 타입 상수입니다. */
     constexpr char TexturePinType[]{"Texture2D"};
+    /** @brief 머티리얼 그래프 문서에서 사용하는 텍스처 핀 색상 상수입니다. */
     constexpr Uint32 TexturePinColor{0xffd7bb78u};
+    /** @brief 머티리얼 그래프 문서에서 사용하는 텍스처 샘플 입력 순서 상수입니다. */
     constexpr Core::TStaticArray<Uint32, FMaterialExpression::MaxInputs> TextureSampleInputOrder{0, FMaterialExpression::TextureInputIndex, 1, 2, 3};
+    /** @brief 머티리얼 그래프 문서에서 사용하는 표현식 목록 상수입니다. */
     constexpr Core::TStaticArray<FExpressionDefinition, 10> Expressions{{
         {"Constant", "Values", 0, 1},
         {"Scalar Parameter", "Parameters", 0, 1},
@@ -35,19 +54,37 @@ namespace {
         {"Texture Object", "Textures", 0, 1},
         {"Texture Object Parameter", "Parameters", 0, 1}
     }};
+    /** @brief 머티리얼 그래프 문서에서 사용하는 마스크 목록 상수입니다. */
     constexpr Core::TStaticArray<const char*, 16> Masks{"", "R", "G", "RG", "B", "RB", "GB", "RGB", "A", "RA", "GA", "RGA", "BA", "RBA", "GBA", "RGBA"};
+    /** @brief 머티리얼 그래프 문서에서 사용하는 컴포넌트 목록 상수입니다. */
     constexpr Core::TStaticArray<const char*, 4> Components{"Float", "Float2", "Float3", "Float4"};
+    /** @brief 머티리얼 그래프 문서에서 사용하는 채널 목록 상수입니다. */
     constexpr Core::TStaticArray<const char*, 4> Channels{"X", "Y", "Z", "W"};
+    /** @brief 머티리얼 그래프 문서에서 사용하는 밉 선택 방식 목록 상수입니다. */
     constexpr Core::TStaticArray<const char*, 4> MipModes{"Automatic", "Mip Level", "Mip Bias", "Derivative"};
+    /** @brief 머티리얼 그래프 문서에서 사용하는 샘플러 설정 출처 목록 상수입니다. */
     constexpr Core::TStaticArray<const char*, 3> SamplerSources{"From Texture Asset", "Shared: Wrap", "Shared: Clamp"};
+    /** @brief 머티리얼 그래프 문서에서 사용하는 샘플 데이터 해석 방식 목록 상수입니다. */
     constexpr Core::TStaticArray<const char*, 6> SamplerTypes{"Auto", "Color", "Linear Color", "Grayscale", "Masks", "Normal"};
 
+    /**
+     * @brief 표현식을 찾습니다.
+     * @param Graph 처리에 사용할 그래프입니다.
+     * @param Id 처리에 사용할 식별자입니다.
+     * @return 표현식의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+     */
     FMaterialExpression* FindExpression(FMaterialGraph& Graph, FNodeId Id) {
         const auto Found{std::ranges::find(Graph.mExpressions, Id.Get(), &FMaterialExpression::mId)};
 
         return Found == Graph.mExpressions.end() ? nullptr : &*Found;
     }
 
+    /**
+     * @brief 입력을 찾습니다.
+     * @param Graph 처리에 사용할 그래프입니다.
+     * @param Pin 처리에 사용할 핀입니다.
+     * @return 입력의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+     */
     FMaterialExpressionInput* FindInput(FMaterialGraph& Graph, const FPinRef& Pin) {
         if (Pin.mPin.Get() < FirstInput || Pin.mPin.Get() >= FirstInput + FMaterialExpression::MaxInputs) {
             return nullptr;
@@ -64,6 +101,12 @@ namespace {
         return Expression != nullptr && (Expression->GetInputMask() & (1u << Index)) != 0 ? &Expression->mInputs[Index] : nullptr;
     }
 
+    /**
+     * @brief 머티리얼 그래프 문서를 검증합니다.
+     * @param Graph 처리에 사용할 그래프입니다.
+     * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool Validate(const FMaterialGraph& Graph, Core::FString& Error) {
         FMaterialGraphProgram Program{};
         Uint32 Expression{};
@@ -71,6 +114,14 @@ namespace {
         return Graph.Build(Program, Error, Expression);
     }
 
+    /**
+     * @brief 연결 작업을 시도합니다.
+     * @param Graph 처리에 사용할 그래프입니다.
+     * @param From 처리에 사용할 시작입니다.
+     * @param To 처리에 사용할 대상입니다.
+     * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool TryConnect(FMaterialGraph& Graph, const FPinRef& From, const FPinRef& To, Core::FString& Error) {
         FMaterialExpressionInput* Target{FindInput(Graph, To)};
 
@@ -92,6 +143,13 @@ namespace {
         return true;
     }
 
+    /**
+     * @brief 링크를 뒤에 추가합니다.
+     * @param Links 처리에 사용할 링크 목록입니다.
+     * @param Connection 처리에 사용할 연결입니다.
+     * @param Target 처리에 사용할 대상입니다.
+     * @param Index 처리에 사용할 인덱스입니다.
+     */
     void AppendLink(std::vector<FLinkView>& Links, const FMaterialExpressionInput& Connection, FNodeId Target, Uint32 Index) {
         if (Connection.mExpression != 0) {
             const FLinkId Id{Target.Get() * FMaterialExpression::MaxInputs + Index + 1};
@@ -99,6 +157,12 @@ namespace {
         }
     }
 
+    /**
+     * @brief 속성을 구성합니다.
+     * @param Name 작업 대상의 이름입니다.
+     * @param Value 처리에 사용할 값입니다.
+     * @return 속성입니다.
+     */
     FPropertyView MakeProperty(const char* Name, FPropertyValue Value) {
         FPropertyView Property{Name, Name, std::move(Value)};
         Property.mShowInNode = false;
@@ -106,6 +170,12 @@ namespace {
         return Property;
     }
 
+    /**
+     * @brief 고급 속성을 구성합니다.
+     * @param Name 작업 대상의 이름입니다.
+     * @param Value 처리에 사용할 값입니다.
+     * @return 고급 속성입니다.
+     */
     FPropertyView MakeAdvancedProperty(const char* Name, FPropertyValue Value) {
         FPropertyView Property{Name, Name, std::move(Value)};
         Property.mInlineEditable = true;
@@ -114,6 +184,13 @@ namespace {
         return Property;
     }
 
+    /**
+     * @brief 고급 Choice를 구성합니다.
+     * @param Name 작업 대상의 이름입니다.
+     * @param Options 처리에 사용할 Options입니다.
+     * @param Selected 처리에 사용할 선택입니다.
+     * @return 고급 Choice입니다.
+     */
     FPropertyView MakeAdvancedChoice(const char* Name, std::span<const char* const> Options, Uint32 Selected) {
         FPropertyView Property{MakeAdvancedProperty(Name, std::string{Options[Selected]})};
         Property.mOptions.assign(Options.begin(), Options.end());
@@ -121,6 +198,12 @@ namespace {
         return Property;
     }
 
+    /**
+     * @brief 노드를 구성합니다.
+     * @param Expression 처리에 사용할 표현식입니다.
+     * @param TextureSource 처리에 사용할 텍스처 소스입니다.
+     * @return 노드입니다.
+     */
     FNodeView MakeNode(const FMaterialExpression& Expression, const FMaterialExpression* TextureSource) {
         const FExpressionDefinition& Definition{Expressions[static_cast<Uint32>(Expression.mType)]};
         FNodeView Node{{Expression.mId}, {Expression.mX, Expression.mY}, Definition.mName, Expression.mName};

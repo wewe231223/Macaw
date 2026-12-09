@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 시드로 재현할 수 있는 정수, 실수 및 벡터 난수열을 생성합니다.
+ * @ingroup Core
+ */
+
 #include "Core/Math/FRandomStream.h"
 
 #include <algorithm>

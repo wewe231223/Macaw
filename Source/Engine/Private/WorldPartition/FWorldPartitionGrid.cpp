@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 월드 위치를 스트리밍 셀 좌표와 영역으로 변환합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/WorldPartition/FWorldPartitionGrid.h"
 
 #include <algorithm>

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 엔진 타입과 동작을 Lua 런타임에 등록하는 연결 코드를 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "FLuaRuntime.h"
 
 #include "Core/Literals/UnitLiterals.h"
@@ -47,23 +53,47 @@
 
 // 배경 음악은 Windows에 기본으로 있는 MCI로 재생합니다(mp3, wav 지원). windows.h 매크로가 다른 코드와 부딪히지 않도록 함수 하나만 선언합니다.
 struct HWND__;
+/**
+ * @brief Lua 바인딩 목록의 mci 전송 문자열 W 동작을 처리합니다.
+ * @param Command 처리에 사용할 명령입니다.
+ * @param ReturnString 처리에 사용할 Return 문자열입니다.
+ * @param ReturnLength 처리에 사용할 Return 길이입니다.
+ * @param Callback 콜백 단계에서 호출할 함수입니다.
+ * @return mci 전송 문자열 W입니다.
+ */
 extern "C" __declspec(dllimport) unsigned long __stdcall mciSendStringW(const wchar_t* Command, wchar_t* ReturnString, unsigned int ReturnLength, HWND__* Callback);
 #pragma comment(lib, "winmm.lib")
 
 using namespace Engine;
 using namespace Core::Literals;
 
+/** @brief Lua 바인딩 목록 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
 
+    /**
+     * @brief Lua 바인딩 목록의 전송 Music 명령 동작을 처리합니다.
+     * @param Command 처리에 사용할 명령입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool SendMusicCommand(const std::wstring& Command) {
         return mciSendStringW(Command.c_str(), nullptr, 0, nullptr) == 0;
     }
 
+    /**
+     * @brief Music 볼륨을 설정합니다.
+     * @param Volume 처리에 사용할 볼륨입니다.
+     */
     void SetMusicVolume(float Volume) {
         // MCI 음량은 0~1000입니다.
         SendMusicCommand(L"setaudio macaw_bgm volume to " + std::to_wstring(static_cast<int>(std::clamp(Volume, 0.0f, 1.0f) * 1000.0f)));
     }
 
+    /**
+     * @brief 컴포넌트를 찾습니다.
+     * @param Actor 처리에 사용할 액터입니다.
+     * @param Class 처리에 사용할 클래스입니다.
+     * @return 컴포넌트의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+     */
     Engine::UActorComponent* FindComponent(const Engine::AActor& Actor, const CoreUObject::UClass* Class) {
         for (const auto& Component : Actor.GetComponents()) {
             if (Component->IsA(Class)) {
@@ -73,6 +103,11 @@ namespace {
         return nullptr;
     }
 
+    /**
+     * @brief 이동을 해석합니다.
+     * @param Actor 처리에 사용할 액터입니다.
+     * @return 이동에 대한 참조입니다.
+     */
     Engine::UProjectileMovementComponent& ResolveMovement(const Engine::AActor& Actor) {
         if (auto* Movement{static_cast<Engine::UProjectileMovementComponent*>(FindComponent(Actor, Engine::UProjectileMovementComponent::StaticClass()))}) {
             return *Movement;
@@ -80,6 +115,11 @@ namespace {
         throw sol::error{"Actor needs a Projectile Movement component for Velocity"};
     }
 
+    /**
+     * @brief 단일 물리 형상을 반환합니다.
+     * @param Component 처리에 사용할 컴포넌트입니다.
+     * @return 단일 물리 형상의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+     */
     physx::PxShape* GetSinglePhysicsShape(const Engine::UPrimitiveComponent* Component) {
         const auto* Body{Component != nullptr ? Component->GetBodyInstance().GetPxRigidActor() : nullptr};
         physx::PxShape* Shape{};

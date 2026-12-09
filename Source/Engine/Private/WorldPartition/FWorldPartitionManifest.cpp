@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 셀 파일의 목록과 스트리밍에 필요한 레벨 메타데이터를 저장합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/WorldPartition/FWorldPartitionManifest.h"
 #include "Engine/WorldPartition/FWorldPartitionGrid.h"
 #include "Asset/FAssetFile.h"
@@ -10,8 +16,16 @@
 
 namespace Engine {
 
+	/** @brief 월드 파티션 매니페스트 구현에서만 사용하는 보조 선언을 묶습니다. */
 	namespace {
 
+		/**
+		 * @brief 월드 파티션 매니페스트에서 계산하거나 보관한 해시 바이트를 반환합니다.
+		 * @param Seed 처리에 사용할 시드입니다.
+		 * @param Data 처리에 사용할 데이터입니다.
+		 * @param Size 처리에 사용할 크기입니다.
+		 * @return 해시 바이트입니다.
+		 */
 		Uint64 HashBytes(Uint64 Seed, const void* Data, std::size_t Size) {
 			const Uint8* Bytes{static_cast<const Uint8*>(Data)};
 			Uint64 Hash{Seed};
@@ -24,6 +38,12 @@ namespace Engine {
 			return Hash;
 		}
 
+		/**
+		 * @brief 벡터 3을 아카이브에 기록하거나 복원합니다.
+		 * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+		 * @param Name 작업 대상의 이름입니다.
+		 * @param Value 처리에 사용할 값입니다.
+		 */
 		void SerializeVector3(Core::FArchive& Archive, const Core::FString& Name, FVector& Value) {
 			if (Archive.BeginObject(Name)) {
 				Archive.Serialize("X", Value.x);
@@ -33,6 +53,12 @@ namespace Engine {
 			}
 		}
 
+		/**
+		 * @brief 상자를 아카이브에 기록하거나 복원합니다.
+		 * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+		 * @param Name 작업 대상의 이름입니다.
+		 * @param Box 처리에 사용할 상자입니다.
+		 */
 		void SerializeBox(Core::FArchive& Archive, const Core::FString& Name, FBox& Box) {
 			if (Archive.BeginObject(Name)) {
 				SerializeVector3(Archive, "Min", Box.mMinimum);

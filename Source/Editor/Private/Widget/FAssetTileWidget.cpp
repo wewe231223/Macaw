@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 콘텐츠 브라우저에서 에셋의 썸네일과 이름을 표시합니다.
+ * @ingroup Editor
+ */
+
 #include "FAssetTileWidget.h"
 
 #include "EditorStyle.h"

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief UI 위젯 트리, 속성 및 디자인 화면을 편집합니다.
+ * @ingroup Editor
+ */
+
 #include "FWidgetEditorToolkit.h"
 #include "Asset/FAssetManager.h"
 #include "Asset/UTexture2D.h"
@@ -32,8 +38,14 @@
 
 using namespace Editor;
 
+/** @brief 위젯 에디터 툴킷 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
 
+	/**
+	 * @brief 위젯 속성 목록을 시작합니다.
+	 * @param Id 처리에 사용할 식별자입니다.
+	 * @return 요청한 작업을 처리했으면 true입니다.
+	 */
 	bool BeginWidgetProperties(const char* Id) {
 		if (!ImGui::BeginTable(Id, 2, ImGuiTableFlags_SizingStretchProp)) {
 			return false;
@@ -45,6 +57,10 @@ namespace {
 		return true;
 	}
 
+	/**
+	 * @brief 위젯 속성을 시작합니다.
+	 * @param Label 처리에 사용할 레이블입니다.
+	 */
 	void BeginWidgetProperty(const char* Label) {
 		ImGui::TableNextRow();
 		ImGui::TableSetColumnIndex(0);
@@ -54,6 +70,11 @@ namespace {
 		ImGui::SetNextItemWidth(-1.0f);
 	}
 
+	/**
+	 * @brief 위젯 에디터 툴킷의 노드 타입 레이블 동작을 처리합니다.
+	 * @param Type 처리에 사용할 타입입니다.
+	 * @return 노드 타입 레이블의 주소입니다.
+	 */
 	const char* NodeTypeLabel(Engine::EWidgetNodeType Type) {
 		switch (Type) {
 			case Engine::EWidgetNodeType::Image:
@@ -69,6 +90,11 @@ namespace {
 		}
 	}
 
+	/**
+	 * @brief 위젯 에디터 툴킷의 바인딩 역할 레이블 동작을 처리합니다.
+	 * @param Role 처리에 사용할 Role입니다.
+	 * @return 바인딩 역할 레이블의 주소입니다.
+	 */
 	const char* BindingRoleLabel(Engine::EWidgetBindingRole Role) {
 		switch (Role) {
 			case Engine::EWidgetBindingRole::LoadingTitle:
@@ -85,6 +111,11 @@ namespace {
 		}
 	}
 
+	/**
+	 * @brief 위젯 에디터 툴킷의 대상 Im 색상 동작을 처리합니다.
+	 * @param Color 처리에 사용할 색상입니다.
+	 * @return 대상 Im 색상입니다.
+	 */
 	ImU32 ToImColor(const FVector4& Color) {
 		return ImGui::ColorConvertFloat4ToU32(ImVec4{
 			std::clamp(Color.x, 0.0f, 1.0f),
@@ -94,6 +125,12 @@ namespace {
 		});
 	}
 
+	/**
+	 * @brief 노드 사각형을 계산합니다.
+	 * @param Node 처리에 사용할 노드입니다.
+	 * @param ParentRect 처리에 사용할 부모 사각형입니다.
+	 * @return 노드 사각형입니다.
+	 */
 	Engine::FWidgetRect ComputeNodeRect(const Engine::FWidgetNodeData& Node, const Engine::FWidgetRect& ParentRect) {
 		Engine::FWidgetRect Result{};
 		const bool StretchX{std::fabs(Node.mAnchorMax.x - Node.mAnchorMin.x) > 0.0001f};

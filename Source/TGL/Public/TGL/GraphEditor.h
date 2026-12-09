@@ -64,12 +64,16 @@ namespace TGL {
      */
     class FGraphEditor {
     public:
+        /** @brief 노드 편집기에 표시할 표현식의 미리 보기 상태를 담습니다. */
         struct FNodePreview {
+            /** @brief 노드 미리 보기에 사용하는 텍스처입니다. */
             ImTextureID mTexture{ImTextureID_Invalid};
+            /** @brief Placeholder에 접근하는 포인터입니다. */
             const char* mPlaceholder{""};
         };
 
         using FPropertyEditor = std::function<bool(const TGL::FPropertyView&, TGL::FPropertyValue&)>; ///< 속성과 값의 복사본으로 전용 입력 위젯을 그리고 값이 바뀌면 true를 반환하는 콜백입니다.
+        /** @brief 그래프 에디터에서 사용하는 노드 미리 보기 Resolver의 타입 별칭입니다. */
         using FNodePreviewResolver = std::function<std::optional<TGL::FGraphEditor::FNodePreview>(const TGL::FNodeView&)>;
 
     private:
@@ -78,6 +82,7 @@ namespace TGL {
     public:
         /**
          * @brief 독립적인 노드 에디터 컨텍스트를 생성합니다.
+         * @param PinHoverStyle 처리에 사용할 핀 호버 스타일입니다.
          */
         explicit FGraphEditor(TGL::Canvas::EPinHoverStyle PinHoverStyle = TGL::Canvas::EPinHoverStyle::Outline);
         /**
@@ -106,6 +111,7 @@ namespace TGL {
          * @param Overlay 활성 노드와 링크 표시입니다.
          * @param EditTopology false이면 인라인 속성 입력을 남겨 두고 구조와 문서 위치 편집을 비활성화합니다.
          * @return 이번 프레임에 발생한 선택, 활성화, 편집 이벤트입니다.
+         * @param ResolvePreview 처리에 사용할 해석 미리 보기입니다.
          */
         TGL::FGraphEvents Draw(const char* Id, const TGL::IGraphDocument& Document, const TGL::IGraphSchema& Schema, TGL::IGraphEditTarget* Target = nullptr, ImVec2 Size = {}, const TGL::FGraphOverlay& Overlay = {}, bool EditTopology = true, const TGL::FGraphEditor::FNodePreviewResolver& ResolvePreview = {});
         /**
@@ -159,6 +165,7 @@ namespace TGL {
          * @param Node 그릴 노드의 표시 정보입니다.
          * @param Overlay 활성 상태를 강조하는 정보입니다.
          * @param[out] InlineEdit 인라인 속성 입력으로 만든 요청입니다. nullptr이면 표시만 합니다.
+         * @param Preview 처리에 사용할 미리 보기입니다.
          */
         void DrawNode(const std::set<FPinKey>& Connected, const TGL::FNodeView& Node, const TGL::FGraphOverlay& Overlay, std::optional<TGL::FEdit>* InlineEdit, const std::optional<TGL::FGraphEditor::FNodePreview>& Preview);
         /**
@@ -177,6 +184,7 @@ namespace TGL {
 
     private:
         TGL::Canvas::EditorContext* mContext{}; ///< 편집기가 소유하는 캔버스 컨텍스트입니다.
+        /** @brief 핀 호버 스타일입니다. */
         TGL::Canvas::EPinHoverStyle mPinHoverStyle{};
         const TGL::IGraphDocument* mDocument{}; ///< 마지막으로 표시한 문서의 비소유 식별 주소입니다.
         std::map<FPinKey, TGL::FPinId> mPins{}; ///< 문서 끝점과 방향을 캔버스 핀으로 변환합니다.
@@ -185,6 +193,7 @@ namespace TGL {
         std::vector<TGL::FSelectionItem> mSelection{}; ///< 호스트가 조회하는 현재 선택입니다.
         std::optional<std::vector<TGL::FSelectionItem>> mPendingSelection{}; ///< 노드와 링크를 제출한 뒤 캔버스에 적용할 선택입니다.
         std::vector<TGL::FDiagnostic> mDiagnostics{}; ///< 가장 최근에 표시한 문서 뷰의 진단입니다.
+        /** @brief 고급 열기 여부를 나타냅니다. */
         std::map<std::uintptr_t, bool> mAdvancedOpen{};
         TGL::FNodePalette mPalette{}; ///< 스키마가 제공한 노드 생성 동작을 표시하는 팔레트입니다.
         std::optional<FPinKey> mPaletteSource{}; ///< 팔레트를 열 때 연결을 끌기 시작한 끝점입니다.

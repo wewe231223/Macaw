@@ -32,8 +32,11 @@ namespace TGL {
          */
         constexpr float HeaderInset{ 2.0f };
 
+        /** @brief 노드 생성기에서 사용하는 제목 스케일 상수입니다. */
         constexpr float TitleScale{ 1.12f };
+        /** @brief 노드 생성기에서 사용하는 기본 값 여백 상수입니다. */
         constexpr float DefaultValuePadding{ 5.0f };
+        /** @brief 노드 생성기에서 사용하는 최소 기본 값 너비 상수입니다. */
         constexpr float MinDefaultValueWidth{ 24.0f };
 
         /**
@@ -70,14 +73,28 @@ namespace TGL {
             return ImGui::CalcTextSize(Label).x + (Label[0] != 0 ? IconSpacing : 0.0f) + IconSize;
         }
 
+        /**
+         * @brief 노드 생성기의 핀 행 높이 동작을 처리합니다.
+         * @return 핀 행 높이입니다.
+         */
         float PinRowHeight() {
             return std::max(IconSize, ImGui::GetTextLineHeight() + 4.0f);
         }
 
+        /**
+         * @brief 노드 생성기의 기본 값 너비 동작을 처리합니다.
+         * @param Value 처리에 사용할 값입니다.
+         * @return 기본 값 너비입니다.
+         */
         float DefaultValueWidth(const char* Value) {
             return std::max(MinDefaultValueWidth, ImGui::CalcTextSize(Value).x + DefaultValuePadding * 2.0f);
         }
 
+        /**
+         * @brief 핀 텍스트를 그립니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Connected Connected 여부를 지정합니다.
+         */
         void DrawPinText(const char* Label, bool Connected) {
             const ImVec2 Position{ ImGui::GetCursorScreenPos() };
             const ImVec2 Size{ ImGui::CalcTextSize(Label) };
@@ -87,6 +104,10 @@ namespace TGL {
             ImGui::GetWindowDrawList()->AddText({ Position.x, Position.y + (RowHeight - Size.y) * 0.5f }, ImGui::GetColorU32(Connected ? ValueColor : SecondaryColor), Label);
         }
 
+        /**
+         * @brief 기본 값을 그립니다.
+         * @param Value 처리에 사용할 값입니다.
+         */
         void DrawDefaultValue(const char* Value) {
             const ImVec2 Position{ ImGui::GetCursorScreenPos() };
             const ImVec2 TextSize{ ImGui::CalcTextSize(Value) };

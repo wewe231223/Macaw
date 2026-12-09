@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 캡슐과 캐릭터 이동, 메시, 스프링 암 및 카메라를 갖춘 폰을 구성합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/ACharacter.h"
 #include "Core/Input.h"
 #include "Core/Literals/UnitLiterals.h"

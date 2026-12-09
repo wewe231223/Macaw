@@ -39,14 +39,19 @@ namespace Editor {
         void DrawContent(float DeltaTime) override;
 
 		// 프로젝트 콘텐츠 폴더에서 차량용 FBX 및 스태틱 메시 후보를 수집
+		/** @brief 차량 메시 Candidates를 갱신합니다. */
 		void RefreshVehicleMeshCandidates();
 
 		// 차량 생성 모달 팝업을 그리고 입력값으로 차량 폰을 생성
+		/** @brief 새 차량 모달을 그립니다. */
 		void DrawNewVehicleModal();
 
     private:
+		/** @brief 차량 구성에 사용할 수 있는 메시 후보를 나타냅니다. */
 		struct FVehicleMeshCandidate {
+			/** @brief 차량 메시 Candidate에 사용하는 레이블 문자열입니다. */
 			Core::FString mLabel{};
+			/** @brief 전체 경로입니다. */
 			std::filesystem::path mFullPath{};
 		};
 
@@ -54,13 +59,21 @@ namespace Editor {
          * @brief 액터의 이름과 타입을 거르는 검색어 버퍼입니다.
          */
         Core::TStaticArray<char, 128> mSearch{};
+		/** @brief 열기 새 차량 모달 여부를 나타냅니다. */
 		bool mOpenNewVehicleModal{};
+		/** @brief 아웃라이너 위젯에서 사용하는 차량 이름 목록입니다. */
 		Core::TStaticArray<char, 128> mVehicleName{"MonsterTruck"};
+		/** @brief 차량 설정입니다. */
 		Editor::FVehicleCreateSettings mVehicleSettings{};
+		/** @brief 아웃라이너 위젯에서 사용하는 차량 메시 Candidates 목록입니다. */
 		Core::TArray<FVehicleMeshCandidate> mVehicleMeshCandidates{};
+		/** @brief 선택 바디 메시입니다. */
 		Int32 mSelectedBodyMesh{-1};
+		/** @brief 선택 바퀴 왼쪽 메시입니다. */
 		Int32 mSelectedWheelLeftMesh{-1};
+		/** @brief 선택 바퀴 오른쪽 메시입니다. */
 		Int32 mSelectedWheelRightMesh{-1};
+		/** @brief 아웃라이너 위젯에 사용하는 차량 모달 오류 문자열입니다. */
 		Core::FString mVehicleModalError{};
     };
 

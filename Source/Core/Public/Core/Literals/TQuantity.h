@@ -53,6 +53,10 @@ namespace Core {
             return Result;
         }
 
+        /**
+         * @brief 유한 상태인지 확인합니다.
+         * @return 유한 조건을 만족하면 true입니다.
+         */
         bool IsFinite() const;
 
         /**

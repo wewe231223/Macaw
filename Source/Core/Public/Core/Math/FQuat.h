@@ -61,6 +61,11 @@ public:
      * @param[in] Radians 라디안 단위 각도입니다.
      */
     FQuat(const FVector& Axis, float Radians);
+    /**
+     * @brief 전달받은 축 정보로 쿼터니언을 초기화합니다.
+     * @param Axis 처리에 사용할 축입니다.
+     * @param Angle 처리에 사용할 각도입니다.
+     */
     FQuat(const FVector& Axis, Core::FAngle Angle);
 
 private:

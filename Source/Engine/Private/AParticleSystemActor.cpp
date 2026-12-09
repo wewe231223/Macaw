@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 배치 가능한 액터에서 파티클 시스템 컴포넌트를 소유합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/AParticleSystemActor.h"
 #include "Engine/Component/UParticleSystemComponent.h"
 #include "CoreUObject/Reflection/NewObject.h"

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 플레이어 입력 라우팅과 폰 소유, 시점 및 HUD를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/APlayerController.h"
 #include "Core/Input.h"
 #include "Core/Math/FVector2.h"

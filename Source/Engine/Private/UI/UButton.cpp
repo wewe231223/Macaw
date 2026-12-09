@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 버튼 렌더링 상태와 포인터 입력에 따른 클릭을 처리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UButton.h"
 
 #include <utility>

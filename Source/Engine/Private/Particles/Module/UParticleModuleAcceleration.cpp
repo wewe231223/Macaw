@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 파티클에 가속도를 적용해 속도를 변경합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleAcceleration.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

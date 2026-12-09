@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 메시 파티클의 렌더링 인스턴스 데이터를 작성합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/FParticleMeshEmitterInstance.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleRenderData.h"
@@ -20,9 +26,15 @@
 
 namespace Engine {
 
+    /** @brief 파티클 메시 이미터 인스턴스 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
         // 오일러 각(도)은 X = Roll, Y = Pitch, Z = Yaw이고 FRotator는 (Pitch, Yaw, Roll) 순서입니다.
+        /**
+         * @brief 파티클 메시 이미터 인스턴스의 Euler 대상 쿼터니언 동작을 처리합니다.
+         * @param Euler 처리에 사용할 Euler입니다.
+         * @return Euler 대상 쿼터니언입니다.
+         */
         FQuat EulerToQuat(const FVector& Euler) {
             return FRotator{Euler.y, Euler.z, Euler.x}.Quaternion();
         }

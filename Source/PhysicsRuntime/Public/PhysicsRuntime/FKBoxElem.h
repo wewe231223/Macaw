@@ -54,6 +54,7 @@ namespace PhysicsRuntime {
         FVector mHalfExtent{mDefaultHalfExtent, mDefaultHalfExtent, mDefaultHalfExtent};
 
     private:
+        /** @brief 기본 절반 반크기입니다. */
         static const float mDefaultHalfExtent;
     };
 

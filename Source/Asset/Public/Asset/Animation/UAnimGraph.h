@@ -453,6 +453,7 @@ namespace Asset {
         void Serialize(Core::FArchive& Archive) override;
 
     private:
+        /** @brief 애니메이션 상태 머신 데이터에서 애니메이션 그래프의 내부 상태에 접근할 수 있도록 허용합니다. */
         friend class FAnimStateMachineData;
 
         /**
@@ -468,11 +469,17 @@ namespace Asset {
          */
         void SerializeVariableGetters(Core::FArchive& Archive);
 
+        /**
+         * @brief 그래프를 아카이브에 기록하거나 복원합니다.
+         * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+         * @param Depth 처리에 사용할 깊이입니다.
+         */
         void SerializeGraph(Core::FArchive& Archive, Uint32 Depth);
 
         /**
          * @brief 상태 머신별 상태·전이와 중첩 포즈 그래프를 직렬화합니다.
          * @param Archive 저장·로드 방향과 오류 상태를 제공하는 아카이브입니다.
+         * @param Depth 처리에 사용할 깊이입니다.
          */
         void SerializeStateMachines(Core::FArchive& Archive, Uint32 Depth);
 

@@ -26,16 +26,24 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 파티클 모듈 타입 데이터 기준을 기본 초기 상태로 구성합니다. */
         UParticleModuleTypeDataBase();
 
+        /** @brief 파티클 모듈 타입 데이터 기준의 수명을 종료합니다. */
         ~UParticleModuleTypeDataBase() override;
 
     public:
+        /**
+         * @brief 이미터가 모듈을 분류할 때 사용하는 유형을 반환합니다.
+         * @return 모듈 타입입니다.
+         */
         Engine::EParticleModuleType GetModuleType() const override;
 
         /**
          * @brief 이 종류의 에미터 인스턴스를 만들고 Init까지 끝냅니다.
          * @return 기본 스프라이트 인스턴스를 쓰려면 nullptr입니다.
+         * @param Emitter 처리에 사용할 이미터입니다.
+         * @param Component 처리에 사용할 컴포넌트입니다.
          */
         virtual std::unique_ptr<Engine::FParticleEmitterInstance> CreateInstance(const Engine::UParticleEmitter& Emitter, Engine::UParticleSystemComponent& Component) const;
     };

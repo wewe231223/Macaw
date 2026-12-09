@@ -380,10 +380,25 @@ namespace Engine {
          */
         const FSequenceBoneMapping& GetSequenceBoneMapping(const Asset::UAnimSequence& Sequence);
 
+        /** @brief 애니메이션 노드 순번 플레이어에서 애니메이션 인스턴스의 내부 상태에 접근할 수 있도록 허용합니다. */
         friend struct FAnimNode_SequencePlayer;
+        /** @brief 스켈레탈 메시 컴포넌트에서 애니메이션 인스턴스의 내부 상태에 접근할 수 있도록 허용합니다. */
         friend class USkeletalMeshComponent;
 
+        /**
+         * @brief 애니메이션 인스턴스의 대기열 순번 노티파이 목록 동작을 처리합니다.
+         * @param Sequence 처리에 사용할 순번입니다.
+         * @param PreviousTime 처리에 사용할 이전 시간입니다.
+         * @param CurrentTime 처리에 사용할 현재 시간입니다.
+         * @param DeltaTime 이전 갱신 이후 경과한 시간입니다. 단위는 초입니다.
+         * @param Looping 반복 재생 여부를 지정합니다.
+         * @param PlaybackStarted Playback Started 여부를 지정합니다.
+         */
         void QueueSequenceNotifies(const Asset::UAnimSequence& Sequence, double PreviousTime, double CurrentTime, double DeltaTime, bool Looping, bool PlaybackStarted);
+        /**
+         * @brief 애니메이션 인스턴스의 획득 애니메이션 노티파이 목록 동작을 처리합니다.
+         * @return 획득 애니메이션 노티파이 목록입니다.
+         */
         Core::TArray<Core::FString> TakeAnimNotifies();
 
     private:
@@ -454,6 +469,7 @@ namespace Engine {
          * @brief 동일 갱신에서 중복 평가하지 않도록 기록하는 포즈 노드 집합입니다.
          */
         Core::TMap<Engine::FAnimNode_Base*, bool> mUpdatedNodes{};
+        /** @brief 애니메이션 인스턴스에서 사용하는 애니메이션 노티파이 목록입니다. */
         Core::TArray<Core::FString> mAnimNotifies{};
     };
 

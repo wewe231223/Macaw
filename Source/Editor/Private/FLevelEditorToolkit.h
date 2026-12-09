@@ -186,6 +186,7 @@ namespace Editor {
          */
         Editor::FEditorTabManager& mTabs;
 
+        /** @brief 모드 목록입니다. */
         Editor::FLevelEditorModeManager mModes;
 
         /**
@@ -204,9 +205,11 @@ namespace Editor {
         Editor::FDetailsWidget mDetailsWidget;
 
 		// 현재 월드의 게임 모드와 물리 및 전환 설정을 표시하는 월드 세팅 위젯
+		/** @brief 월드 설정 위젯입니다. */
 		Editor::FWorldSettingsWidget mWorldSettingsWidget;
 
 		// 월드 파티션 격자 미리 보기, 수동 빌드, 런타임 디버그 패널 위젯
+		/** @brief 월드 파티션 위젯입니다. */
 		Editor::FWorldPartitionWidget mWorldPartitionWidget;
 
         /**
@@ -249,14 +252,18 @@ namespace Editor {
          */
         std::unique_ptr<Editor::FEditorCommands> mCommands{};
 
+        /** @brief 메시지 목록입니다. */
         Editor::FMessageBox mMessages{};
+        /** @brief 닫기 Requested 여부를 나타냅니다. */
         bool mCloseRequested{};
 
         /**
          * @brief 열린 에셋 편집기를 관리하는 공유 서비스입니다.
          */
         Editor::UAssetEditorSubsystem* mAssetEditorSubsystem{};
+        /** @brief 레벨 에디터에 접근하는 포인터입니다. */
         Editor::ULevelEditorSubsystem* mLevelEditor{};
+        /** @brief 에셋 에디터 목록에 접근하는 포인터입니다. */
         Editor::FAssetEditorManager* mAssetEditors{};
 
         /**

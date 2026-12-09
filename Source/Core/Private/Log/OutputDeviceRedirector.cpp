@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 로그를 여러 출력 장치로 분배하고 지연된 로그의 전달을 관리합니다.
+ * @ingroup Core
+ */
+
 #include "Core/Log/OutputDeviceRedirector.h"
 #include "Core/Types.h"
 

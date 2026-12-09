@@ -38,14 +38,21 @@ namespace Editor {
      */
     class Editor::FConsoleWidget::FOutput {
     private:
+        /** @brief 화면에 표시할 선의 위치 정보를 담습니다. */
         struct FLine {
+            /** @brief 선에 사용하는 시작입니다. */
             std::size_t mBegin{};
+            /** @brief 선에 사용하는 끝입니다. */
             std::size_t mEnd{};
+            /** @brief 명령 상태인지 나타냅니다. */
             bool mIsCommand{};
         };
 
+        /** @brief 검색 입력과 일치하는 항목의 정보를 보관합니다. */
         struct FMatch {
+            /** @brief Match에 사용하는 시작입니다. */
             std::size_t mBegin{};
+            /** @brief Match에 사용하는 끝입니다. */
             std::size_t mEnd{};
         };
 
@@ -62,23 +69,57 @@ namespace Editor {
         /**
          * @brief 편집 컨텍스트의 로그 변경분을 콘솔 출력에 반영합니다.
          * @param[in] Context 로그 원본인 편집 컨텍스트입니다.
+         * @param Width 처리에 사용할 너비입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
          */
         bool SyncLogs(const Editor::FEditorContext& Context, float Width);
+        /**
+         * @brief 메시지를 뒤에 추가합니다.
+         * @param Message 처리에 사용할 메시지입니다.
+         */
         void AppendMessage(std::string_view Message);
+        /**
+         * @brief 선택을 갱신합니다.
+         * @param Origin 처리에 사용할 원점입니다.
+         * @param LineHeight 처리에 사용할 줄 높이입니다.
+         * @param Dragging Dragging 여부를 지정합니다.
+         */
         void UpdateSelection(const ImVec2& Origin, float LineHeight, bool Dragging);
+        /**
+         * @brief 텍스트 오프셋을 반환합니다.
+         * @param Position 처리에 사용할 위치입니다.
+         * @param Origin 처리에 사용할 원점입니다.
+         * @param LineHeight 처리에 사용할 줄 높이입니다.
+         * @return 텍스트 오프셋입니다.
+         */
         std::size_t GetTextOffset(const ImVec2& Position, const ImVec2& Origin, float LineHeight) const;
+        /**
+         * @brief 선 목록을 그립니다.
+         * @param Origin 처리에 사용할 원점입니다.
+         * @param LineHeight 처리에 사용할 줄 높이입니다.
+         */
         void DrawLines(const ImVec2& Origin, float LineHeight) const;
 
     private:
+        /** @brief 출력에서 사용하는 필터 입력 목록입니다. */
         Core::TStaticArray<char, 128> mFilterInput{};
+        /** @brief 출력에 사용하는 필터 문자열입니다. */
         Core::FString mFilter{};
+        /** @brief 출력에 사용하는 텍스트 문자열입니다. */
         Core::FString mText{};
+        /** @brief 출력에서 사용하는 선 목록입니다. */
         Core::TArray<FLine> mLines{};
+        /** @brief 출력에서 사용하는 Matches 목록입니다. */
         Core::TArray<FMatch> mMatches{};
+        /** @brief 선택 앵커입니다. */
         std::size_t mSelectionAnchor{};
+        /** @brief 선택 끝입니다. */
         std::size_t mSelectionEnd{};
+        /** @brief 글꼴에 접근하는 포인터입니다. */
         ImFont* mFont{};
+        /** @brief 글꼴 크기입니다. */
         float mFontSize{};
+        /** @brief Wrap 너비입니다. */
         float mWrapWidth{};
 
         /**

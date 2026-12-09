@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 지형 편집 위치와 반경으로 브러시가 영향을 주는 영역을 계산합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/FLandscapeBrush.h"
 
 #include "Engine/Landscape/ULandscapeComponent.h"

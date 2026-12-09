@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 월드의 내비게이션 데이터, 빌드 요청 및 경로 질의를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Navigation/UNavigationSystem.h"
 
 #include "CoreUObject/Reflection/Cast.h"

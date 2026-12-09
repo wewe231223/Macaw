@@ -36,6 +36,8 @@ namespace Editor {
          * @param[in] PlaySession PIE 실행과 입력 상태를 제공하는 세션입니다.
          * @param[in] ViewportLayout 뷰포트 분할과 입력을 관리하는 서비스입니다.
          * @param[in] Platform 창·입력·파일 대화상자를 제공하는 플랫폼 애플리케이션입니다.
+         * @param LevelEditor 처리에 사용할 레벨 에디터입니다.
+         * @param Messages 처리에 사용할 메시지 목록입니다.
          */
         FEditorCommands(Editor::FEditorContext* Context, Editor::ULevelEditorSubsystem& LevelEditor, Editor::FPlayInEditorSession* PlaySession, Editor::FEditorViewportLayout& ViewportLayout, Platform::FWindowsApplication* Platform, Editor::FMessageBox& Messages);
 
@@ -91,7 +93,12 @@ namespace Editor {
          * @brief 변경 처리 확인 뒤 파일을 선택해 레벨을 엽니다.
          */
         void OpenLevel();
+        /**
+         * @brief 레벨을 엽니다.
+         * @param Path 작업 대상 경로입니다.
+         */
         void OpenLevel(const std::filesystem::path& Path);
+        /** @brief 에디터 명령 목록의 새 레벨 동작을 처리합니다. */
         void NewLevel();
 
         /**
@@ -123,6 +130,10 @@ namespace Editor {
          */
         void ConfirmSceneChange(std::function<void()> Action);
 
+        /**
+         * @brief 게임 대상을 내보냅니다.
+         * @param Destination 처리에 사용할 목적지입니다.
+         */
         void ExportGameTo(const std::filesystem::path& Destination);
 
     private:
@@ -130,6 +141,7 @@ namespace Editor {
          * @brief 편집 대상과 공유 서비스에 접근하는 에디터 컨텍스트의 비소유 주소입니다.
          */
         Editor::FEditorContext* mContext{};
+        /** @brief 레벨 에디터입니다. */
         Editor::ULevelEditorSubsystem& mLevelEditor;
 
         /**
@@ -147,6 +159,7 @@ namespace Editor {
          */
         Platform::FWindowsApplication* mPlatform{};
 
+        /** @brief 메시지 목록입니다. */
         Editor::FMessageBox& mMessages;
 
         /**

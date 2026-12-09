@@ -48,6 +48,7 @@ namespace Engine {
             Hit ///< 차단 충돌이 발생했습니다.
         };
 
+        /** @brief 애니메이션 노티파이 델리게이트를 구독하거나 호출할 때 사용하는 타입입니다. */
         using FAnimNotifyDelegate = CoreUObject::TDelegate<const Core::FString&>;
 
         using FComponentCollisionDelegate = CoreUObject::TDelegate<Engine::AActor::EComponentCollision, Engine::UPrimitiveComponent*, Engine::AActor*, Engine::UPrimitiveComponent*, const Engine::FHitResult*>; ///< 이벤트 종류, 발생 컴포넌트, 상대 액터·컴포넌트와 선택적 적중 결과를 전달합니다.
@@ -71,6 +72,10 @@ namespace Engine {
         Engine::UWorld* GetWorld() const;
 
 		// 소속 월드의 게임 인스턴스 조회
+		/**
+		 * @brief 게임 인스턴스를 반환합니다.
+		 * @return 게임 인스턴스의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+		 */
 		Engine::UGameInstance* GetGameInstance() const;
 
         /**
@@ -85,6 +90,11 @@ namespace Engine {
          * @return 조건을 만족하거나 작업이 성공하면 true, 그렇지 않으면 false입니다.
          */
         bool AddComponent(std::unique_ptr<Engine::UActorComponent> Component);
+        /**
+         * @brief 컴포넌트를 제거합니다.
+         * @param Component 처리에 사용할 컴포넌트입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         virtual bool RemoveComponent(Engine::UActorComponent* Component);
 
         /**
@@ -93,7 +103,15 @@ namespace Engine {
          */
         const Core::TArray<std::unique_ptr<Engine::UActorComponent>>& GetComponents() const;
 
+        /**
+         * @brief 액터가 소유한 컴포넌트의 충돌 알림을 구독할 델리게이트를 반환합니다.
+         * @return 겹침 시작과 종료 및 차단 충돌을 전달하는 델리게이트 참조입니다.
+         */
         FComponentCollisionDelegate& GetOnComponentCollision();
+        /**
+         * @brief 액터에서 발생하는 애니메이션 노티파이를 구독할 델리게이트를 반환합니다.
+         * @return 노티파이 이름을 전달하는 델리게이트 참조입니다.
+         */
         FAnimNotifyDelegate& GetOnAnimNotify();
 
         /**
@@ -109,7 +127,17 @@ namespace Engine {
          */
         bool SetRootComponent(Engine::USceneComponent* Component);
 
+        /**
+         * @brief Promote 루트 컴포넌트 조건을 충족하는지 확인합니다.
+         * @param Component 처리에 사용할 컴포넌트입니다.
+         * @return Promote 루트 컴포넌트 조건을 만족하면 true입니다.
+         */
         bool CanPromoteRootComponent(const Engine::USceneComponent* Component) const;
+        /**
+         * @brief 액터에서 계산하거나 보관한 Promote 루트 컴포넌트를 반환합니다.
+         * @param Component 처리에 사용할 컴포넌트입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool PromoteRootComponent(Engine::USceneComponent* Component);
 
         /**
@@ -237,10 +265,14 @@ namespace Engine {
          */
         void SetEditorTickable(bool EditorTickable);
 
-        /** @brief 이 액터의 Tick()을 호출하는 기본 Tick 함수의 참조를 반환합니다. */
+        /** @brief 이 액터의 Tick()을 호출하는 기본 Tick 함수의 참조를 반환합니다.
+         * @return 주 액터 프레임 갱신에 대한 참조입니다.
+         */
         Engine::FActorTickFunction& GetPrimaryActorTick();
 
-        /** @brief 액터의 기본 Tick에 설정된 그룹을 반환합니다. */
+        /** @brief 액터의 기본 Tick에 설정된 그룹을 반환합니다.
+         * @return 틱 그룹입니다.
+         */
         Engine::ETickingGroup GetTickGroup() const;
 
         /**
@@ -271,13 +303,32 @@ namespace Engine {
         void SetVisible(bool Visible);
 
 		// 월드 파티션 공간 스트리밍 대상 여부를 조회 및 설정
+		/**
+		 * @brief 공간적으로 로드된 상태인지 확인합니다.
+		 * @return 공간적으로 로드된 조건을 만족하면 true입니다.
+		 */
 		bool IsSpatiallyLoaded() const;
+		/**
+		 * @brief 공간적으로 로드된을 설정합니다.
+		 * @param SpatiallyLoaded 공간적으로 로드된 여부를 지정합니다.
+		 */
 		void SetSpatiallyLoaded(bool SpatiallyLoaded);
 
 		// 소유 프리미티브 컴포넌트의 월드 경계 상자를 합산해 반환
+		/**
+		 * @brief 액터 월드 경계를 계산합니다.
+		 * @param OutBounds 경계를 돌려받을 출력 인수입니다.
+		 * @return 요청한 작업을 처리했으면 true입니다.
+		 */
 		bool ComputeActorWorldBounds(FBox& OutBounds) const;
 
     protected:
+        /**
+         * @brief 기본 컴포넌트를 찾습니다.
+         * @param Class 처리에 사용할 클래스입니다.
+         * @param Name 작업 대상의 이름입니다.
+         * @return 기본 컴포넌트의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         Engine::UActorComponent* FindDefaultComponent(const CoreUObject::UClass* Class, const Core::FName& Name) const;
 
     private:
@@ -326,6 +377,7 @@ namespace Engine {
          * @return 현재 소유 컴포넌트의 전역 핸들 목록입니다.
          */
         Core::TArray<CoreUObject::TObjectRef<Engine::UActorComponent>> GetComponentRefs() const;
+        /** @brief 루트 이동 컴포넌트 목록을 갱신합니다. */
         void UpdateRootMovementComponents();
 
     private:
@@ -339,7 +391,9 @@ namespace Engine {
          */
         Core::TArray<std::unique_ptr<Engine::UActorComponent>> mComponents{};
 
+        /** @brief 발생 시 컴포넌트 충돌입니다. */
         FComponentCollisionDelegate mOnComponentCollision{};
+        /** @brief 발생 시 애니메이션 노티파이입니다. */
         FAnimNotifyDelegate mOnAnimNotify{};
 
         /**
@@ -387,6 +441,7 @@ namespace Engine {
         bool mEditorTransformLocked{}; ///< 장면에 저장되는 에디터 변환 잠금 플래그입니다.
 
 		// 월드 파티션 빌드 시 공간 스트리밍 셀 배치 허용 여부
+		/** @brief 공간적으로 로드된 상태인지 나타냅니다. */
 		UPROPERTY(Edit, Serialize, Category = "World Partition", Getter = IsSpatiallyLoaded, Setter = SetSpatiallyLoaded)
 		bool mIsSpatiallyLoaded{true};
     };

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 단위가 있는 수량을 표시하고 입력을 내부 단위로 변환합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorQuantityInputWidget.h"
 
 #include <imgui_internal.h>

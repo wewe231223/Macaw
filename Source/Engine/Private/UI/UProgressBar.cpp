@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 진행률, 채우기 방향 및 브러시를 사용해 진행 막대를 표시합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UProgressBar.h"
 
 #include <algorithm>

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 이미터 실행과 렌더링에 필요한 기본 모듈 설정을 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleRequired.h"
 #include "Core/Literals/UnitLiterals.h"
 

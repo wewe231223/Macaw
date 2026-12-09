@@ -28,6 +28,7 @@ namespace PhysicsRuntime {
     class UPhysicsAsset;
 }
 
+/** @brief 물리 에셋 편집 관련 타입과 연산을 묶습니다. */
 namespace Editor::PhysicsAssetEditing {
 
     /**
@@ -267,7 +268,12 @@ namespace Editor::PhysicsAssetEditing {
          */
         ~FBodyGrab();
 
+        /** @brief 바디 Grab의 복사 생성을 금지합니다. */
         FBodyGrab(const FBodyGrab&) = delete;
+        /**
+         * @brief 오른쪽 피연산자의 상태를 바디 Grab에 대입합니다.
+         * @return 대입 후 현재 객체의 참조입니다.
+         */
         FBodyGrab& operator=(const FBodyGrab&) = delete;
 
         /**

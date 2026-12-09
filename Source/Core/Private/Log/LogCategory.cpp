@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 카테고리별 로그 상세 수준과 필터 등록을 관리합니다.
+ * @ingroup Core
+ */
+
 #include "Core/Log/LogCategory.h"
 
 #include <algorithm>

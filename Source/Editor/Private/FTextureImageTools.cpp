@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 텍스처 편집기의 픽셀 처리와 이미지 변환을 수행합니다.
+ * @ingroup Editor
+ */
+
 #include "FTextureImageTools.h"
 #include "../ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor.h"
 #include "../ThirdParty/ImGuiTexInspect/backends/tex_inspect_directx11.h"

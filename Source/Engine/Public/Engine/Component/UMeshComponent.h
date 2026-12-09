@@ -114,6 +114,10 @@ namespace Engine {
         void UnregisterComponent() override;
 
     protected:
+        /**
+         * @brief 컴포넌트의 공통 상태와 머티리얼 슬롯을 메시 프록시에 복사합니다.
+         * @param Proxy 처리한 프록시를 기록할 인수입니다.
+         */
         void InitializeMeshSceneProxy(Engine::FPrimitiveSceneProxy& Proxy) const;
 
         /**

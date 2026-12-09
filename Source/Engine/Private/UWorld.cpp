@@ -71,6 +71,7 @@ namespace Engine {
      * @brief 월드의 로그 범주입니다.
      */
     namespace {
+        /** @brief 월드에서 사용하는 로컬 로그 카테고리입니다. */
         DEFINE_LOG_CATEGORY_STATIC(LogWorld, Log, All);
     }
 

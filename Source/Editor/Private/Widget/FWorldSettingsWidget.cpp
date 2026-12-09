@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 현재 월드 설정을 표시하고 속성 변경을 반영합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FWorldSettingsWidget.h"
 #include "Asset/FAssetFile.h"
 #include "Core/FilePath.h"
@@ -35,7 +41,14 @@
 
 namespace Editor {
 
+	/** @brief 월드 설정 위젯 구현에서만 사용하는 보조 선언을 묶습니다. */
 	namespace {
+		/**
+		 * @brief 월드 설정 위젯에서 계산하거나 보관한 Matches 필터를 반환합니다.
+		 * @param Filter 처리에 사용할 필터입니다.
+		 * @param Candidate 처리에 사용할 Candidate입니다.
+		 * @return 요청한 작업을 처리했으면 true입니다.
+		 */
 		bool MatchesFilter(std::string_view Filter, std::string_view Candidate) {
 			if (Filter.empty()) {
 				return true;
@@ -58,6 +71,11 @@ namespace Editor {
 			return LowerCandidate.find(LowerFilter) != Core::FString::npos;
 		}
 
+		/**
+		 * @brief Derived 클래스 이름 목록을 수집합니다.
+		 * @param BaseClass 처리에 사용할 기준 클래스입니다.
+		 * @return 수집 Derived 클래스 이름 목록입니다.
+		 */
 		Core::TArray<Core::FString> CollectDerivedClassNames(const CoreUObject::UClass* BaseClass) {
 			Core::TArray<Core::FString> Names{};
 
@@ -83,6 +101,15 @@ namespace Editor {
 			return Names;
 		}
 
+		/**
+		 * @brief 클래스 Combo를 그립니다.
+		 * @param Label 처리에 사용할 레이블입니다.
+		 * @param ComboId 처리에 사용할 콤보 식별자입니다.
+		 * @param CurrentValue 처리에 사용할 현재 값입니다.
+		 * @param Options 처리에 사용할 Options입니다.
+		 * @param OutSelected 선택을 돌려받을 출력 인수입니다.
+		 * @return 호출 중 편집 값이나 상태가 바뀌었으면 true입니다.
+		 */
 		bool DrawClassCombo(const char* Label, const char* ComboId, const Core::FString& CurrentValue, const Core::TArray<Core::FString>& Options, Core::FString& OutSelected) {
 			ImGui::TableNextRow();
 			ImGui::TableSetColumnIndex(0);
@@ -127,6 +154,11 @@ namespace Editor {
 			return Changed;
 		}
 
+		/**
+		 * @brief 월드 설정 위젯의 전환 모드 레이블 동작을 처리합니다.
+		 * @param Mode 처리에 사용할 모드입니다.
+		 * @return 전환 모드 레이블의 주소입니다.
+		 */
 		const char* TransitionModeLabel(Engine::ELevelTransitionMode Mode) {
 			switch (Mode) {
 				case Engine::ELevelTransitionMode::LoadingScreen:
@@ -137,6 +169,11 @@ namespace Editor {
 			}
 		}
 
+		/**
+		 * @brief 월드 설정 위젯의 월드 타입 레이블 동작을 처리합니다.
+		 * @param Type 처리에 사용할 타입입니다.
+		 * @return 월드 타입 레이블의 주소입니다.
+		 */
 		const char* WorldTypeLabel(Engine::EWorldType Type) {
 			switch (Type) {
 				case Engine::EWorldType::Game:

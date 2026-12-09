@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 파티클 생성, 수명 갱신, 이벤트 및 렌더링 데이터를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/FParticleEmitterInstance.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleRenderData.h"
@@ -23,6 +29,7 @@
 
 namespace Engine {
 
+    /** @brief 파티클 이미터 인스턴스 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
         /**
@@ -30,12 +37,22 @@ namespace Engine {
          */
         constexpr Int32 MaxParticleSlots{65535};
 
+        /** @brief 파티클 이미터 인스턴스에서 사용하는 초기 파티클 슬롯 목록 상수입니다. */
         constexpr Int32 InitialParticleSlots{64};
 
+        /**
+         * @brief 파티클 이미터 인스턴스의 비어있음 상자 동작을 처리합니다.
+         * @return 비어있음 상자입니다.
+         */
         FBox EmptyBox() {
             return FBox{FVector{FLT_MAX, FLT_MAX, FLT_MAX}, FVector{-FLT_MAX, -FLT_MAX, -FLT_MAX}};
         }
 
+        /**
+         * @brief LOD 한도를 반환합니다.
+         * @param Level 처리에 사용할 레벨입니다.
+         * @return LOD 한도입니다.
+         */
         Int32 GetLODLimit(const Engine::UParticleLODLevel& Level) {
             const Uint32 Limit{Level.GetRequiredModule()->GetMaxActiveParticles()};
 

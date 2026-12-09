@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 로그 메시지를 구성하고 등록된 출력 장치에 전달합니다.
+ * @ingroup Core
+ */
+
 #include "Core/Log/Log.h"
 
 #include "Core/Base/ErrorHandler.h"

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 캔버스 슬롯 설정으로 자식 위젯을 배치합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UCanvasPanel.h"
 
 namespace Engine {

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 대상 회전과 충돌 결과를 반영해 카메라 부착 위치를 계산합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Component/USpringArmComponent.h"
 #include "Core/Math/FQuat.h"
 #include "Core/Math/FTransform.h"

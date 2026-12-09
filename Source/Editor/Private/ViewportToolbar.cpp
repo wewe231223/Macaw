@@ -25,31 +25,54 @@ namespace Editor {
      * @brief 툴바와 메뉴에서 공유하는 변환 명령 목록과 표시 보조 함수를 제공합니다.
      */
     namespace {
+        /** @brief 뷰포트 툴바에서 사용하는 카메라 아이콘 상수입니다. */
         constexpr Editor::EditorStyle::EIcon CameraIcon{Editor::EditorStyle::EIcon::Camera};
+        /** @brief 뷰포트 툴바에서 사용하는 카메라 속력 아이콘 상수입니다. */
         constexpr Editor::EditorStyle::EIcon CameraSpeedIcon{Editor::EditorStyle::EIcon::CameraSpeed};
+        /** @brief 뷰포트 툴바에서 사용하는 뷰 모드 아이콘 상수입니다. */
         constexpr Editor::EditorStyle::EIcon ViewModeIcon{Editor::EditorStyle::EIcon::Material};
+        /** @brief 뷰포트 툴바에서 사용하는 색상 모드 목록 상수입니다. */
         constexpr Core::TStaticArray<Engine::EViewMode, 5> ColorModes{Engine::EViewMode::Lit_Gouraud, Engine::EViewMode::Lit_Lambert, Engine::EViewMode::Lit_Phong, Engine::EViewMode::Unlit, Engine::EViewMode::Wireframe};
+        /** @brief 뷰포트 툴바에서 사용하는 색상 모드 이름 목록 상수입니다. */
         constexpr Core::TStaticArray<const char*, ColorModes.size()> ColorModeNames{"Lit (Gouraud)", "Lit (Lambert)", "Lit", "Unlit", "Wireframe"};
+        /** @brief 뷰포트 툴바에서 사용하는 물리 바디 목록 이름 상수입니다. */
         constexpr char PhysicsBodiesName[]{"Physics Bodies"};
+        /** @brief 뷰포트 툴바에서 사용하는 뷰 타입 이름 목록 상수입니다. */
         constexpr Core::TStaticArray<const char*, 7> ViewTypeNames{"Perspective", "Top", "Bottom", "Front", "Back", "Left", "Right"};
 
+        /** @brief 좌표 편집 중 스냅 간격과 동작을 구성합니다. */
         struct FSnapControl {
+            /** @brief 스냅 제어에 사용하는 명령입니다. */
             Editor::EViewportCommand mCommand{};
+            /** @brief Setting입니다. */
             Editor::EGizmoSetting mSetting{};
+            /** @brief Tooltip에 접근하는 포인터입니다. */
             const char* mTooltip{};
+            /** @brief Suffix에 접근하는 포인터입니다. */
             const char* mSuffix{};
+            /** @brief 스냅 제어에서 사용하는 프리셋 목록입니다. */
             std::span<const float> mPresets{};
         };
 
+        /** @brief 뷰포트 툴바에서 사용하는 이동 프리셋 목록 상수입니다. */
         constexpr Core::TStaticArray<float, 12> TranslationPresets{(0.01_m).GetBase(), (0.05_m).GetBase(), (0.1_m).GetBase(), (0.25_m).GetBase(), (0.5_m).GetBase(), (1_m).GetBase(), (2_m).GetBase(), (5_m).GetBase(), (10_m).GetBase(), (25_m).GetBase(), (50_m).GetBase(), (100_m).GetBase()};
+        /** @brief 뷰포트 툴바에서 사용하는 회전 프리셋 목록 상수입니다. */
         constexpr Core::TStaticArray<float, 8> RotationPresets{Core::Math::ToDegrees(1_deg), Core::Math::ToDegrees(5_deg), Core::Math::ToDegrees(10_deg), Core::Math::ToDegrees(15_deg), Core::Math::ToDegrees(30_deg), Core::Math::ToDegrees(45_deg), Core::Math::ToDegrees(60_deg), Core::Math::ToDegrees(90_deg)};
+        /** @brief 뷰포트 툴바에서 사용하는 스케일 프리셋 목록 상수입니다. */
         constexpr Core::TStaticArray<float, 8> ScalePresets{0.01f, 0.025f, 0.05f, 0.1f, 0.125f, 0.25f, 0.5f, 1.0f};
+        /** @brief 뷰포트 툴바에서 사용하는 스냅 제어 목록 상수입니다. */
         constexpr Core::TStaticArray<FSnapControl, 3> SnapControls{
             FSnapControl{Editor::EViewportCommand::ToggleTranslationSnap, Editor::EGizmoSetting::TranslationStep, "이동 스냅", " m", TranslationPresets},
             FSnapControl{Editor::EViewportCommand::ToggleRotationSnap, Editor::EGizmoSetting::RotationStep, "회전 스냅", "°", RotationPresets},
             FSnapControl{Editor::EViewportCommand::ToggleScaleSnap, Editor::EGizmoSetting::ScaleStep, "스케일 스냅", "", ScalePresets}
         };
 
+        /**
+         * @brief 툴바 팝업을 시작합니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         * @param Open 열기 여부를 지정합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool BeginToolbarPopup(const char* Id, bool Open) {
             if (Open) {
                 ImGui::OpenPopup(Id);
@@ -61,6 +84,12 @@ namespace Editor {
             return Editor::EditorStyle::BeginPopup(Id);
         }
 
+        /**
+         * @brief Placeholder를 그립니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Icon 처리에 사용할 아이콘입니다.
+         * @param Dropdown Dropdown 여부를 지정합니다.
+         */
         void DrawPlaceholder(const char* Label, Editor::EditorStyle::EIcon Icon, bool Dropdown) {
             const Core::FString Tooltip{std::format("{} ( 준비중 )", Label)};
             Editor::EditorStyle::IconButton(Label, Icon, false, false, Dropdown, Tooltip.c_str());
@@ -150,6 +179,11 @@ namespace Editor {
             }
         }
 
+        /**
+         * @brief 스냅 값 목록을 그립니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         * @param Control 처리에 사용할 제어입니다.
+         */
         void DrawSnapValues(Editor::FEditorViewportClient* Client, const FSnapControl& Control) {
             const float Current{Client->GetGizmoSettingValue(Control.mSetting)};
 
@@ -182,6 +216,12 @@ namespace Editor {
             }
         }
 
+        /**
+         * @brief 스냅 버튼을 그립니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         * @param Control 처리에 사용할 제어입니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         */
         void DrawSnapButton(Editor::FEditorViewportClient* Client, const FSnapControl& Control, const char* Label) {
             const Editor::FViewportCommandInfo* Info{Editor::FViewportCommandInfo::Find(Control.mCommand)};
             const bool Enabled{Client->CanExecuteCommand(Control.mCommand)};
@@ -202,6 +242,10 @@ namespace Editor {
             }
         }
 
+        /**
+         * @brief 변환 설정을 그립니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         */
         void DrawTransformSettings(Editor::FEditorViewportClient* Client) {
             DrawCoordinateMenu(Client);
             ImGui::Separator();
@@ -210,6 +254,11 @@ namespace Editor {
             ImGui::EndDisabled();
         }
 
+        /**
+         * @brief 뷰 타입 메뉴를 그립니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         * @param SetViewType 집합 뷰 타입 단계에서 호출할 함수입니다.
+         */
         void DrawViewTypeMenu(Editor::FEditorViewportClient* Client, const std::function<void(Editor::EEditorViewportType)>& SetViewType) {
             for (Index_t Index{}; Index < ViewTypeNames.size(); ++Index) {
                 const auto Type{static_cast<Editor::EEditorViewportType>(Index)};
@@ -228,6 +277,11 @@ namespace Editor {
             }
         }
 
+        /**
+         * @brief 버퍼 모드 인덱스를 반환합니다.
+         * @param Mode 처리에 사용할 모드입니다.
+         * @return 버퍼 모드 인덱스입니다.
+         */
         Index_t GetBufferModeIndex(Engine::EViewMode Mode) {
             const auto& Modes{Editor::BufferVisualization::Modes};
             const auto Current{std::find(Modes.begin(), Modes.end(), Mode)};
@@ -235,6 +289,11 @@ namespace Editor {
             return Current == Modes.end() ? 0u : static_cast<Index_t>(Current - Modes.begin());
         }
 
+        /**
+         * @brief 뷰 모드 이름을 반환합니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         * @return 뷰 모드 이름의 주소입니다.
+         */
         const char* GetViewModeName(Editor::FEditorViewportClient* Client) {
             if (Client->GetViewMode() == Engine::EViewMode::PhysicsBodies) {
                 return PhysicsBodiesName;
@@ -251,6 +310,10 @@ namespace Editor {
             return Current == ColorModes.end() ? "Lit" : ColorModeNames[Current - ColorModes.begin()];
         }
 
+        /**
+         * @brief 뷰 모드 메뉴를 그립니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         */
         void DrawViewModeMenu(Editor::FEditorViewportClient* Client) {
             for (Index_t Mode{}; Mode < ColorModes.size(); ++Mode) {
                 if (ImGui::MenuItem(ColorModeNames[Mode], nullptr, Client->GetViewMode() == ColorModes[Mode])) {
@@ -279,6 +342,10 @@ namespace Editor {
             }
         }
 
+        /**
+         * @brief 표시 플래그를 그립니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         */
         void DrawShowFlags(Editor::FEditorViewportClient* Client) {
             ImGui::SeparatorText("Show Flags");
 
@@ -328,6 +395,10 @@ namespace Editor {
             }
         }
 
+        /**
+         * @brief 카메라 속력을 그립니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         */
         void DrawCameraSpeed(Editor::FEditorViewportClient* Client) {
             float Speed{Client->GetCameraSpeed().GetBase()};
 
@@ -336,6 +407,10 @@ namespace Editor {
             }
         }
 
+        /**
+         * @brief 뷰포트 설정을 그립니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         */
         void DrawViewportSettings(Editor::FEditorViewportClient* Client) {
             ImGui::SeparatorText("Camera Settings");
 
@@ -361,6 +436,11 @@ namespace Editor {
             DrawGridSettings(Client);
         }
 
+        /**
+         * @brief 압축 메뉴를 그립니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         * @param SetViewType 집합 뷰 타입 단계에서 호출할 함수입니다.
+         */
         void DrawCompactMenu(Editor::FEditorViewportClient* Client, const std::function<void(Editor::EEditorViewportType)>& SetViewType) {
             ImGui::Separator();
             DrawTransformSettings(Client);
@@ -404,6 +484,12 @@ namespace Editor {
             }
         }
 
+        /**
+         * @brief 도구 목록 버튼을 그립니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         * @param Compact 압축 여부를 지정합니다.
+         * @param SetViewType 집합 뷰 타입 단계에서 호출할 함수입니다.
+         */
         void DrawToolsButton(Editor::FEditorViewportClient* Client, bool Compact, const std::function<void(Editor::EEditorViewportType)>& SetViewType) {
             if (BeginToolbarPopup("TransformTools", Editor::EditorStyle::IconButton("Tools", Editor::EditorStyle::EIcon::Tools, false, true, true, Compact ? "뷰포트 도구" : "변환 도구"))) {
                 DrawModeCommands(Client, true);
@@ -416,6 +502,13 @@ namespace Editor {
             }
         }
 
+        /**
+         * @brief 변환 제어 목록을 그립니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         * @param SnapLabels 처리에 사용할 스냅 레이블 목록입니다.
+         * @param GroupSpacing 처리에 사용할 그룹 간격입니다.
+         * @param ShowPlaceholders Placeholders를 표시할지 지정합니다.
+         */
         void DrawTransformControls(Editor::FEditorViewportClient* Client, const Core::TStaticArray<Core::FString, SnapControls.size()>& SnapLabels, float GroupSpacing, bool ShowPlaceholders) {
             ImGui::SameLine(0.0f, GroupSpacing);
 
@@ -450,6 +543,12 @@ namespace Editor {
             }
         }
 
+        /**
+         * @brief 뷰 타입 버튼을 그립니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param SetViewType 집합 뷰 타입 단계에서 호출할 함수입니다.
+         */
         void DrawViewTypeButton(Editor::FEditorViewportClient* Client, const char* Label, const std::function<void(Editor::EEditorViewportType)>& SetViewType) {
             const bool Open{Label != nullptr ? Editor::EditorStyle::LabelButton(Label, &CameraIcon, true, true, "뷰포트 종류") : Editor::EditorStyle::IconButton("ViewType", CameraIcon, false, true, true, "뷰포트 종류")};
 
@@ -459,6 +558,14 @@ namespace Editor {
             }
         }
 
+        /**
+         * @brief 뷰 제어 목록을 그립니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         * @param ViewModeLabel 처리에 사용할 뷰 모드 레이블입니다.
+         * @param SpeedLabel 처리에 사용할 속력 레이블입니다.
+         * @param GroupSpacing 처리에 사용할 그룹 간격입니다.
+         * @param ShowPlaceholders Placeholders를 표시할지 지정합니다.
+         */
         void DrawViewControls(Editor::FEditorViewportClient* Client, const char* ViewModeLabel, const char* SpeedLabel, float GroupSpacing, bool ShowPlaceholders) {
             ImGui::SameLine();
 
@@ -496,6 +603,15 @@ namespace Editor {
             }
         }
 
+        /**
+         * @brief 제어 목록을 그립니다.
+         * @param Client 처리에 사용할 클라이언트입니다.
+         * @param Start 처리에 사용할 시작입니다.
+         * @param Width 처리에 사용할 너비입니다.
+         * @param Scale 처리에 사용할 스케일입니다.
+         * @param SetViewType 집합 뷰 타입 단계에서 호출할 함수입니다.
+         * @param DrawLayout 그리기 레이아웃 단계에서 호출할 함수입니다.
+         */
         void DrawControls(Editor::FEditorViewportClient* Client, const ImVec2& Start, float Width, float Scale, const std::function<void(Editor::EEditorViewportType)>& SetViewType, const std::function<void()>& DrawLayout) {
             const float IconWidth{ImGui::GetFrameHeight()};
             const float DropdownWidth{IconWidth + 12.0f * Scale};

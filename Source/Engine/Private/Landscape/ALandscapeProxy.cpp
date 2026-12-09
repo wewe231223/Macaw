@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 지형 컴포넌트를 소유하고 머티리얼 및 지형 설정을 전달합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/ALandscapeProxy.h"
 #include "FLandscapeHeightmapSource.h"
 
@@ -61,6 +67,7 @@ namespace Engine {
          * @param[in] Y 페이지의 Y축 시작과 크기입니다.
          * @param[in] Encoding 높이를 16비트로 변환할 범위입니다.
          * @return R·G에 높이 상위·하위 바이트, B·A에 법선 X·Y를 기록한 페이지입니다.
+         * @param SampleHeight 샘플 높이 단계에서 호출할 함수입니다.
          */
         Core::TArray<Uint8> BakeHeightmap(const FHeightmapAxis& X, const FHeightmapAxis& Y, const Engine::FLandscapeHeightEncoding& Encoding, const std::function<float(std::int64_t, std::int64_t)>& SampleHeight) {
             constexpr Uint8 FlatNormal{128};

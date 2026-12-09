@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 지형 컴포넌트의 높이맵과 레이어 데이터를 렌더링에 전달합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/FLandscapeComponentSceneProxy.h"
 #include "Engine/Landscape/ULandscapeComponent.h"
 #include "Asset/UStaticMesh.h"
@@ -12,6 +18,7 @@ using namespace Engine;
 
 /** @brief 프록시가 공유할 타일 격자 메시를 생성하는 내부 구현입니다. */
 namespace {
+    /** @brief 지형 컴포넌트 장면 프록시에서 사용하는 최대 지형 사각형 목록 상수입니다. */
     constexpr Uint32 MaxLandscapeQuads{1024};
 
     /**
@@ -74,6 +81,15 @@ namespace {
         return Mesh;
     }
 
+    /**
+     * @brief 지형 격자를 생성합니다.
+     * @param BaseQuads 처리에 사용할 기준 사각형 목록입니다.
+     * @param GridQuads 처리에 사용할 격자 사각형 목록입니다.
+     * @param SetTessFlag 집합 테셀레이션 플래그 여부를 지정합니다.
+     * @param QuadHoleMasks 처리에 사용할 사각형 구멍 마스크 목록입니다.
+     * @param OmitHoles Omit 구멍 목록 여부를 지정합니다.
+     * @return 지형 격자입니다.
+     */
     std::shared_ptr<Asset::UStaticMesh> CreateLandscapeGrid(Uint32 BaseQuads, Uint32 GridQuads, bool SetTessFlag = true, std::span<const Uint8> QuadHoleMasks = {}, bool OmitHoles = true) {
         auto Data{BuildGrid(BaseQuads, GridQuads, SetTessFlag, QuadHoleMasks, OmitHoles)};
         if (Data.GetIndices().empty()) {

@@ -203,7 +203,16 @@ namespace Engine {
          */
         bool GetReceiveShadow() const;
 
+        /**
+         * @brief 캐스팅 원거리 그림자를 반환합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool GetCastFarShadow() const;
+        /**
+         * @brief 캐스팅 원거리 그림자를 설정합니다.
+         * @param CastFarShadow 캐스팅 원거리 그림자 여부를 지정합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetCastFarShadow(bool CastFarShadow);
 
         /**
@@ -431,6 +440,12 @@ namespace Engine {
          * @note 바디 셋업이 없으면 아무것도 그리지 않습니다.
          */
         void DrawCollision(Engine::FPrimitiveDrawInterface& DrawInterface, bool Highlight, float Thickness = 1.0f) const;
+        /**
+         * @brief 충돌을 그립니다.
+         * @param DrawInterface 처리에 사용할 그리기 인터페이스입니다.
+         * @param Color 처리에 사용할 색상입니다.
+         * @param Thickness 처리에 사용할 두께입니다.
+         */
         void DrawCollision(Engine::FPrimitiveDrawInterface& DrawInterface, const FVector4& Color, float Thickness) const;
 
     private:
@@ -441,6 +456,10 @@ namespace Engine {
         void QueueUpdate();
 
     protected:
+        /**
+         * @brief 장면 프록시를 초기화합니다.
+         * @param Proxy 처리한 프록시를 기록할 인수입니다.
+         */
         void InitializeSceneProxy(Engine::FPrimitiveSceneProxy& Proxy) const;
 
         /**
@@ -456,9 +475,19 @@ namespace Engine {
 
     private:
 
+        /** @brief 이동 컴포넌트에서 프리미티브 컴포넌트의 내부 상태에 접근할 수 있도록 허용합니다. */
         friend class UMovementComponent;
+        /** @brief 차량 이동 컴포넌트에서 프리미티브 컴포넌트의 내부 상태에 접근할 수 있도록 허용합니다. */
         friend class UVehicleMovementComponent;
 
+        /**
+         * @brief 컴포넌트 Swept를 이동합니다.
+         * @param Delta 처리에 사용할 변화량입니다.
+         * @param NewRotation 처리에 사용할 새 회전입니다.
+         * @param PenetrationMode 처리에 사용할 Penetration 모드입니다.
+         * @param OutHit 히트를 돌려받을 출력 인수입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool MoveComponentSwept(const FVector& Delta, const FQuat& NewRotation, EInitialPenetrationMode PenetrationMode, Engine::FHitResult& OutHit);
 
     private:
@@ -473,6 +502,7 @@ namespace Engine {
         UPROPERTY(Edit, Serialize, Category = "Rendering", Getter = GetCastShadow, Setter = SetCastShadow)
         bool mCastShadow{true};
 
+        /** @brief 캐스팅 원거리 그림자 여부를 나타냅니다. */
         UPROPERTY(Edit, Serialize, Category = "Rendering", Getter = GetCastFarShadow, Setter = SetCastFarShadow)
         bool mCastFarShadow{};
 

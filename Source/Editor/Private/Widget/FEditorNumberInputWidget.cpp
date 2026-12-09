@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 수치형 속성의 표시, 입력 및 변경 전달을 처리합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorNumberInputWidget.h"
 
 using namespace Editor;

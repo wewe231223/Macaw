@@ -21,8 +21,10 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 파티클 모듈 메시 회전 빈도를 기본 초기 상태로 구성합니다. */
         UParticleModuleMeshRotationRate();
 
+        /** @brief 파티클 모듈 메시 회전 빈도의 수명을 종료합니다. */
         ~UParticleModuleMeshRotationRate() override;
 
     public:
@@ -30,6 +32,10 @@ namespace Engine {
 
         void BakeDistributions() override;
 
+        /**
+         * @brief 시작 회전 빈도를 반환합니다.
+         * @return 시작 회전 빈도에 대한 참조입니다.
+         */
         Engine::FVectorDistribution& GetStartRotationRate();
 
     private:

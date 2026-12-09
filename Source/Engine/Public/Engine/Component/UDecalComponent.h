@@ -27,6 +27,7 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 데칼 컴포넌트를 기본 초기 상태로 구성합니다. */
         UDecalComponent();
 
 

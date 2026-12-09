@@ -26,6 +26,7 @@ namespace Editor {
     public:
         /**
          * @brief FEditorShell의 초기 상태와 전달받은 의존성을 구성합니다.
+         * @param Toolkit 처리에 사용할 툴킷입니다.
          */
         explicit FEditorShell(Editor::FLevelEditorToolkit& Toolkit);
 
@@ -83,6 +84,7 @@ namespace Editor {
         void DrawPlayOptions();
 
     private:
+        /** @brief 에디터 셸에 사용하는 툴킷입니다. */
         Editor::FLevelEditorToolkit& mToolkit;
 
         /**
@@ -99,15 +101,25 @@ namespace Editor {
          * @brief 그림자 아틀라스 미리 보기 확대 배율입니다.
          */
         Editor::FEditorButtonWidget mSaveButton;
+        /** @brief 추가 버튼입니다. */
         Editor::FEditorButtonWidget mAddButton;
+        /** @brief 순번 버튼입니다. */
         Editor::FEditorButtonWidget mSequenceButton;
+        /** @brief 설정 버튼입니다. */
         Editor::FEditorButtonWidget mSettingsButton;
+        /** @brief 플레이 버튼입니다. */
         Editor::FEditorButtonWidget mPlayButton;
+        /** @brief 일시 정지 버튼입니다. */
         Editor::FEditorButtonWidget mPauseButton;
+        /** @brief 단계 버튼입니다. */
         Editor::FEditorButtonWidget mStepButton;
+        /** @brief 정지 버튼입니다. */
         Editor::FEditorButtonWidget mStopButton;
+        /** @brief 시뮬레이션 버튼입니다. */
         Editor::FEditorButtonWidget mSimulateButton;
+        /** @brief 플레이 옵션 버튼입니다. */
         Editor::FEditorButtonWidget mPlayOptionsButton;
+        /** @brief 그림자 아틀라스 확대 배율입니다. */
         float mShadowAtlasZoom{1.0f};
     };
 

@@ -82,9 +82,13 @@ namespace PhysicsRuntime {
         Uint32 mMaxStepsPerFrame{4};
 
     private:
+        /** @brief 기본 Typical 속력입니다. */
         static const Core::FSpeed mDefaultTypicalSpeed;
+        /** @brief 기본 질량 Density입니다. */
         static const Core::FDensity mDefaultMassDensity;
+        /** @brief 기본 중력 Z입니다. */
         static const float mDefaultGravityZ;
+        /** @brief 기본 Fixed 단계입니다. */
         static const Core::FTime mDefaultFixedStep;
     };
 

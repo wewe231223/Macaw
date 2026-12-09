@@ -61,7 +61,9 @@ namespace PhysicsRuntime {
         Core::FLength mLength{mDefaultLength};
 
     private:
+        /** @brief 기본 반경입니다. */
         static const Core::FLength mDefaultRadius;
+        /** @brief 기본 길이입니다. */
         static const Core::FLength mDefaultLength;
     };
 

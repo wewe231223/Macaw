@@ -150,8 +150,24 @@ namespace CoreUObject {
          */
         bool WriteValue(void* Container, const CoreUObject::FPropertyValue& Value) const;
 
+        /**
+         * @brief 물리량 표시 단위를 반환합니다.
+         * @param Dimension 처리에 사용할 Dimension입니다.
+         * @return 물리량 표시 단위 값입니다. 결과가 없으면 빈 값입니다.
+         */
         std::optional<Core::FQuantityUnit> GetQuantityDisplayUnit(Core::FDimension Dimension) const;
+        /**
+         * @brief 속성에서 계산하거나 보관한 대상 Numeric 값을 반환합니다.
+         * @param Value 처리에 사용할 값입니다.
+         * @return 대상 Numeric 값 값입니다. 결과가 없으면 빈 값입니다.
+         */
         std::optional<float> ToNumericValue(const CoreUObject::FPropertyValue& Value) const;
+        /**
+         * @brief 속성에서 계산하거나 보관한 시작 Numeric 값을 반환합니다.
+         * @param Number 처리에 사용할 번호입니다.
+         * @param Value 처리에 사용할 값입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool FromNumericValue(float Number, CoreUObject::FPropertyValue& Value) const;
 
         /**
@@ -179,6 +195,12 @@ namespace CoreUObject {
         void BindObjectReferences(void* Container, const CoreUObject::FObjectGuidMap& Objects) const;
 
     private:
+        /**
+         * @brief 물리량 단위를 반환합니다.
+         * @param Symbol 처리에 사용할 Symbol입니다.
+         * @param Dimension 처리에 사용할 Dimension입니다.
+         * @return 물리량 단위 값입니다. 결과가 없으면 빈 값입니다.
+         */
         std::optional<Core::FQuantityUnit> GetQuantityUnit(std::string_view Symbol, Core::FDimension Dimension) const;
 
         /**

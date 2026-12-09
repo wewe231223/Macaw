@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 레벨 전환 중 로딩 화면과 진행률 표시를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Subsystem/ULoadingScreenSubsystem.h"
 #include "Core/FilePath.h"
 #include "CoreUObject/Reflection/NewObject.h"
@@ -11,7 +17,9 @@
 
 namespace Engine {
 
+	/** @brief 로딩 화면 서브시스템 구현에서만 사용하는 보조 선언을 묶습니다. */
 	namespace {
+		/** @brief 로딩 화면 서브시스템에서 사용하는 로딩 화면 위 앞뒤 표시 순서 상수입니다. */
 		constexpr Int32 LoadingScreenTopZOrder = 10000;
 	}
 

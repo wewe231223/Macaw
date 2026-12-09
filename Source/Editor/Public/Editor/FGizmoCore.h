@@ -100,6 +100,10 @@ namespace Editor {
          * @return 월드 좌표계의 세 단위 축입니다.
          */
         static const Core::TStaticArray<FVector, 3>& GetUnitAxes();
+        /**
+         * @brief 기즈모 핸들이 주어진 로컬 축에 영향을 주는지 검사합니다.
+         * @return 축 색상 목록에 대한 읽기 전용 참조입니다.
+         */
         static const Core::TStaticArray<FVector, 3>& GetAxisColors();
 
         /**

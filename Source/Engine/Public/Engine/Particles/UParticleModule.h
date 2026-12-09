@@ -52,8 +52,10 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 파티클 모듈을 기본 초기 상태로 구성합니다. */
         UParticleModule();
 
+        /** @brief 파티클 모듈의 수명을 종료합니다. */
         ~UParticleModule() override;
 
     public:
@@ -68,11 +70,15 @@ namespace Engine {
 
         /**
          * @brief 매 프레임 살아 있는 파티클을 갱신합니다. IsUpdateModule()이 true일 때만 불립니다.
+         * @param Owner 처리에 사용할 소유자입니다.
+         * @param Offset 처리에 사용할 오프셋입니다.
+         * @param DeltaTime 이전 갱신 이후 경과한 시간입니다. 단위는 초입니다.
          */
         virtual void Update(Engine::FParticleEmitterInstance& Owner, Int32 Offset, float DeltaTime) const;
 
         /**
          * @brief 파티클마다 필요한 Payload 크기(바이트)입니다.
+         * @return 필수 바이트입니다.
          */
         virtual Uint32 RequiredBytes() const;
 
@@ -81,23 +87,45 @@ namespace Engine {
          */
         virtual void BakeDistributions();
 
+        /**
+         * @brief 이미터가 모듈을 분류할 때 사용하는 유형을 반환합니다.
+         * @return 모듈 타입입니다.
+         */
         virtual Engine::EParticleModuleType GetModuleType() const;
 
+        /**
+         * @brief 생성 모듈 상태인지 확인합니다.
+         * @return 생성 모듈 조건을 만족하면 true입니다.
+         */
         bool IsSpawnModule() const;
 
+        /**
+         * @brief 갱신 모듈 상태인지 확인합니다.
+         * @return 갱신 모듈 조건을 만족하면 true입니다.
+         */
         bool IsUpdateModule() const;
 
+        /**
+         * @brief 활성화되어 있는지 확인합니다.
+         * @return 활성화되어 있으면 true입니다.
+         */
         bool IsEnabled() const;
 
+        /**
+         * @brief 활성화를 설정합니다.
+         * @param Enabled 이 기능의 활성화 여부입니다.
+         */
         void SetEnabled(bool Enabled);
 
         /**
          * @brief 하위 객체라 식별자는 저장하지 않고 프로퍼티만 읽고 씁니다.
+         * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
          */
         void Serialize(Core::FArchive& Archive) override;
 
         /**
          * @brief 값이 바뀌면 분포를 다시 굽습니다.
+         * @param Event 처리에 사용할 이벤트입니다.
          */
         void PostEditChangeProperty(const CoreUObject::FPropertyChangedEvent& Event) override;
 
@@ -113,6 +141,7 @@ namespace Engine {
         bool mUpdateModule{};
 
     private:
+        /** @brief 활성화되어 있는지 나타냅니다. */
         UPROPERTY(Edit, Serialize, Category = "Module", Getter = IsEnabled, Setter = SetEnabled)
         bool mEnabled{true};
     };

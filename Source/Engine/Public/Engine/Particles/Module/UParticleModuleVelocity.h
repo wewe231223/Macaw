@@ -23,8 +23,10 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 파티클 모듈 속도를 기본 초기 상태로 구성합니다. */
         UParticleModuleVelocity();
 
+        /** @brief 파티클 모듈 속도의 수명을 종료합니다. */
         ~UParticleModuleVelocity() override;
 
     public:
@@ -32,8 +34,16 @@ namespace Engine {
 
         void BakeDistributions() override;
 
+        /**
+         * @brief 시작 속도를 반환합니다.
+         * @return 시작 속도에 대한 참조입니다.
+         */
         Engine::FVectorDistribution& GetStartVelocity();
 
+        /**
+         * @brief 시작 속도 Radial를 반환합니다.
+         * @return 시작 속도 Radial에 대한 참조입니다.
+         */
         Engine::FFloatDistribution& GetStartVelocityRadial();
 
     private:

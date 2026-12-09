@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 접거나 펼칠 수 있는 속성 섹션과 자식 위젯을 구성합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorSectionWidget.h"
 
 using namespace Editor;

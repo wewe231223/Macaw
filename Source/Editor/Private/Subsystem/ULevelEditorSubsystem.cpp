@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 레벨 에디터의 현재 월드와 레벨 작업에 대한 접근을 제공합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Subsystem/ULevelEditorSubsystem.h"
 #include "Editor/EditorEngine.h"
 

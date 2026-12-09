@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 색상 값을 표시하고 선택한 색상을 속성에 반영합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorColorInputWidget.h"
 #include "Core/Math/FVector4.h"
 

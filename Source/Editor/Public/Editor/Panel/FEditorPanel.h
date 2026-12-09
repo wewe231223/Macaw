@@ -112,6 +112,7 @@ namespace Editor {
         /**
          * @brief FEditorPanel의 초기 상태와 전달받은 의존성을 구성합니다.
          * @param[in] Layout 자식 위젯을 배치할 방식입니다.
+         * @param Id 처리에 사용할 식별자입니다.
          */
         FEditorPanel(Core::FString Id, Editor::EEditorPanelLayout Layout = Editor::EEditorPanelLayout::Vertical);
 

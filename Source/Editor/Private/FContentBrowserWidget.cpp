@@ -55,16 +55,30 @@ using namespace Editor;
  */
 namespace {
 
+    /** @brief 콘텐츠 브라우저 위젯에서 사용하는 콘텐츠 이동 페이로드 상수입니다. */
     constexpr char ContentMovePayload[]{"MacawContentMove"};
+    /** @brief 콘텐츠 브라우저 위젯에서 사용하는 잘라내기 콘텐츠 불투명도 상수입니다. */
     constexpr float CutContentOpacity{0.65f};
+    /** @brief 콘텐츠 브라우저 위젯에서 사용하는 최대 이미지 차원 상수입니다. */
     constexpr int MaximumImageDimension{D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION};
 
+    /**
+     * @brief 셰이더 소스 상태인지 확인합니다.
+     * @param Path 작업 대상 경로입니다.
+     * @return 셰이더 소스 조건을 만족하면 true입니다.
+     */
     bool IsShaderSource(const std::filesystem::path& Path) {
         const auto Extension{Core::FilePath::ToLowerExtension(Path)};
 
         return Extension == L".hlsl" || Extension == L".hlsli";
     }
 
+    /**
+     * @brief 콘텐츠 Kind를 반환합니다.
+     * @param Path 작업 대상 경로입니다.
+     * @param Directory 디렉터리 여부를 지정합니다.
+     * @return 콘텐츠 Kind입니다.
+     */
     FAssetTileWidget::EContentKind GetContentKind(const std::filesystem::path& Path, bool Directory) {
         if (Directory) {
             return FAssetTileWidget::EContentKind::Folder;
@@ -77,6 +91,16 @@ namespace {
         return IsShaderSource(Path) ? FAssetTileWidget::EContentKind::ShaderSource : FAssetTileWidget::EContentKind::File;
     }
 
+    /**
+     * @brief 폴더 항목을 그립니다.
+     * @param AssetTile 처리에 사용할 에셋 타일입니다.
+     * @param Style 처리에 사용할 스타일입니다.
+     * @param Name 작업 대상의 이름입니다.
+     * @param Size 처리에 사용할 크기입니다.
+     * @param Scale 처리에 사용할 스케일입니다.
+     * @param Selected 선택 여부를 지정합니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool DrawFolderEntry(const FAssetTileWidget& AssetTile, const FAssetTileWidget::FStyle& Style, const Core::FString& Name, const ImVec2& Size, float Scale, bool Selected) {
         const ImVec2 Origin{ImGui::GetCursorScreenPos()};
         const bool Pressed{EditorStyle::Selectable("##Folder", Selected, ImGuiSelectableFlags_AllowDoubleClick, Size)};
@@ -101,11 +125,22 @@ namespace {
         return Pressed;
     }
 
+    /**
+     * @brief 콘텐츠 경로가 지정한 폴더에 속하는지 확인합니다.
+     * @param Path 작업 대상 경로입니다.
+     * @param Directory 처리에 사용할 디렉터리입니다.
+     * @return 콘텐츠 경로가 지정한 폴더에 속하면 true입니다.
+     */
     bool IsContentPathWithin(const std::filesystem::path& Path, const std::filesystem::path& Directory) {
         const auto Relative{Core::FilePath::ToLower(Path).lexically_relative(Core::FilePath::ToLower(Directory))};
         return !Relative.empty() && *Relative.begin() != L"..";
     }
 
+    /**
+     * @brief 참조 텍스트를 정규화합니다.
+     * @param Text 처리에 사용할 텍스트입니다.
+     * @return 정규화 참조 텍스트입니다.
+     */
     Core::FString NormalizeReferenceText(Core::FString Text) {
         std::ranges::transform(Text, Text.begin(), [](unsigned char Letter) {
             return Letter == '\\' ? '/' : static_cast<char>(std::tolower(Letter));
@@ -117,10 +152,26 @@ namespace {
         return Text;
     }
 
+    /**
+     * @brief 콘텐츠 브라우저 위젯의 에셋 유무 참조 필드 목록 동작을 처리합니다.
+     * @param Type 처리에 사용할 타입입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool AssetHasReferenceFields(Asset::EAssetType Type) {
         return Type != Asset::EAssetType::Texture && Type != Asset::EAssetType::Skeleton && Type != Asset::EAssetType::AnimSequence && Type != Asset::EAssetType::PhysicsAsset;
     }
 
+    /**
+     * @brief 콘텐츠 브라우저 위젯에서 계산하거나 보관한 Rewrite JSON 참조 값 목록을 반환합니다.
+     * @param Value 처리에 사용할 값입니다.
+     * @param Field 처리에 사용할 필드입니다.
+     * @param Graph 그래프 여부를 지정합니다.
+     * @param Allocator 처리에 사용할 Allocator입니다.
+     * @param Remap 재매핑 단계에서 호출할 함수입니다.
+     * @param Changed 변경 사항 여부를 지정합니다.
+     * @param Depth 처리에 사용할 깊이입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool RewriteJsonReferenceValues(rapidjson::Value& Value, std::string_view Field, bool Graph, rapidjson::Document::AllocatorType& Allocator, const std::function<Core::FString(const Core::FString&, bool)>& Remap, bool& Changed, std::size_t Depth) {
         if (Depth == 256) {
             return false;
@@ -150,6 +201,15 @@ namespace {
         return true;
     }
 
+    /**
+     * @brief 콘텐츠 브라우저 위젯에서 계산하거나 보관한 Rewrite JSON 에셋 참조 목록을 반환합니다.
+     * @param Type 처리에 사용할 타입입니다.
+     * @param Payload 처리에 사용할 페이로드입니다.
+     * @param Remap 재매핑 단계에서 호출할 함수입니다.
+     * @param Changed 변경 사항 여부를 지정합니다.
+     * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool RewriteJsonAssetReferences(Asset::EAssetType Type, Core::TArray<Uint8>& Payload, const std::function<Core::FString(const Core::FString&, bool)>& Remap, bool& Changed, Core::FString& Error) {
         std::span<const Uint8> Json{Payload};
         std::span<const Uint8> Navigation{};
@@ -187,6 +247,16 @@ namespace {
         return true;
     }
 
+    /**
+     * @brief 콘텐츠 브라우저 위젯의 Rewrite 에셋 참조 목록 동작을 처리합니다.
+     * @param Assets 처리에 사용할 에셋 목록입니다.
+     * @param Type 처리에 사용할 타입입니다.
+     * @param Payload 처리에 사용할 페이로드입니다.
+     * @param Remap 재매핑 단계에서 호출할 함수입니다.
+     * @param Changed 변경 사항 여부를 지정합니다.
+     * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool RewriteAssetReferences(const Asset::FAssetManager& Assets, Asset::EAssetType Type, Core::TArray<Uint8>& Payload, const std::function<Core::FString(const Core::FString&, bool)>& Remap, bool& Changed, Core::FString& Error) {
         const bool Json{Type == Asset::EAssetType::Scene || Type == Asset::EAssetType::Sequence || Type == Asset::EAssetType::BlendSpace || Type == Asset::EAssetType::AnimGraph || Type == Asset::EAssetType::ParticleSystem || Type == Asset::EAssetType::Widget};
         return Json ? RewriteJsonAssetReferences(Type, Payload, Remap, Changed, Error) : Assets.RewriteBinaryAssetReferences(Type, Payload, Remap, Changed, Error);

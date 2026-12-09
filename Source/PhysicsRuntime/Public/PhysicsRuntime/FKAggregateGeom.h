@@ -43,6 +43,11 @@ namespace PhysicsRuntime {
          */
         bool IsEmpty() const;
 
+        /**
+         * @brief K Aggregate Geom에서 계산하거나 보관한 계산 AABB를 반환합니다.
+         * @param LocalToWorld 처리에 사용할 로컬에서 월드로의 변환입니다.
+         * @return 계산 AABB 값입니다. 결과가 없으면 빈 값입니다.
+         */
         std::optional<FBox> CalcAABB(const FMatrix& LocalToWorld) const;
 
     public:

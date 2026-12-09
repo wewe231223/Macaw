@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 사용자가 만든 위젯 트리의 배치, 그리기와 입력 수명을 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UUserWidget.h"
 #include "CoreUObject/Reflection/Cast.h"
 #include "Engine/AHUD.h"

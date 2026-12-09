@@ -82,6 +82,7 @@ namespace Editor {
              * @brief 시작 시점의 뼈 기준 중심과 회전이며 취소할 때 복원합니다.
              */
             FVector mStartCenter{};
+            /** @brief 시작 로컬 회전입니다. */
             FRotator mStartLocalRotation{};
         };
 
@@ -98,14 +99,18 @@ namespace Editor {
              * @brief 시작 시점의 프레임 월드 위치와 X(주 축), Y(보조 축) 방향입니다.
              */
             FVector mPosition{};
+            /** @brief 기즈모 프레임 상태에 사용하는 축 X입니다. */
             FVector mAxisX{};
+            /** @brief 기즈모 프레임 상태에 사용하는 축 Y입니다. */
             FVector mAxisY{};
 
             /**
              * @brief 시작 시점의 뼈 기준 위치와 축이며 취소할 때 복원합니다.
              */
             FVector mStartPos{};
+            /** @brief 시작 Pri입니다. */
             FVector mStartPri{};
+            /** @brief 시작 Sec입니다. */
             FVector mStartSec{};
         };
 
@@ -523,6 +528,7 @@ namespace Editor {
             Local ///< 선택 형상 또는 관절 프레임의 로컬 축을 사용합니다.
         };
 
+        /** @brief 기즈모 Axes입니다. */
         EGizmoAxes mGizmoAxes{EGizmoAxes::Bone};
 
         /**

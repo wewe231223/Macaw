@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 정규화된 수명에 따라 파티클의 색상을 갱신합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleColorOverLife.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

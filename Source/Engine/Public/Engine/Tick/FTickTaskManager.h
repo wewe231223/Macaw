@@ -120,6 +120,11 @@ namespace Engine {
         bool CanExecuteTick(const Engine::FTickFunction& Function) const;
 
 		// 현재 프레임에 연결된 활성 레벨의 Tick 목록인지 확인
+		/**
+		 * @brief 활성 작업 레벨 상태인지 확인합니다.
+		 * @param TaskLevel 처리에 사용할 작업 레벨입니다.
+		 * @return 활성 작업 레벨 조건을 만족하면 true입니다.
+		 */
 		bool IsActiveTaskLevel(const Engine::FTickTaskLevel* TaskLevel) const;
 
     private:

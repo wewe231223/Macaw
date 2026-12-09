@@ -60,7 +60,9 @@ namespace Engine {
         Engine::FTickFunction& operator=(const Engine::FTickFunction&) = delete;
 
     public:
-        /** @brief 선행 조건과 프레임 진행 상황을 적용하기 전의 설정 그룹을 반환합니다. */
+        /** @brief 선행 조건과 프레임 진행 상황을 적용하기 전의 설정 그룹을 반환합니다.
+         * @return 틱 그룹입니다.
+         */
         Engine::ETickingGroup GetTickGroup() const;
 
         /**
@@ -71,7 +73,9 @@ namespace Engine {
          */
         bool SetTickGroup(Engine::ETickingGroup Group);
 
-        /** @brief 이 함수가 Tick의 실행 후보가 될 수 있는지 반환합니다. */
+        /** @brief 이 함수가 Tick의 실행 후보가 될 수 있는지 반환합니다.
+         * @return Ever 프레임 갱신 조건을 만족하면 true입니다.
+         */
         bool CanEverTick() const;
 
         /**
@@ -80,7 +84,9 @@ namespace Engine {
          */
         void SetCanEverTick(bool CanEverTick);
 
-        /** @brief 이 함수의 현재 Tick 활성화 설정을 반환합니다. */
+        /** @brief 이 함수의 현재 Tick 활성화 설정을 반환합니다.
+         * @return 프레임 갱신 활성화되어 있으면 true입니다.
+         */
         bool IsTickEnabled() const;
 
         /**
@@ -90,7 +96,9 @@ namespace Engine {
          */
         void SetTickEnabled(bool Enabled);
 
-        /** @brief 일시정지 실행 목록에 포함될 수 있는지 반환합니다. */
+        /** @brief 일시정지 실행 목록에 포함될 수 있는지 반환합니다.
+         * @return 프레임 갱신 Even When 일시 정지 조건을 만족하면 true입니다.
+         */
         bool IsTickEvenWhenPaused() const;
 
         /**
@@ -113,7 +121,9 @@ namespace Engine {
          */
         void UnregisterTickFunction();
 
-        /** @brief 이 함수가 현재 레벨의 Tick 목록에 등록되어 있는지 반환합니다. */
+        /** @brief 이 함수가 현재 레벨의 Tick 목록에 등록되어 있는지 반환합니다.
+         * @return 프레임 갱신 함수 등록된 조건을 만족하면 true입니다.
+         */
         bool IsTickFunctionRegistered() const;
 
         /**
@@ -138,7 +148,9 @@ namespace Engine {
         /** @brief 실행 큐를 구성할 때 이 함수의 선행 조건과 프레임 배치 상태에 접근합니다. */
         friend class FTickTaskManager;
 
-        /** @brief 이 Tick의 등록과 실행 조건을 확인할 대상 객체를 반환합니다. */
+        /** @brief 이 Tick의 등록과 실행 조건을 확인할 대상 객체를 반환합니다.
+         * @return 대상의 주소입니다.
+         */
         virtual const CoreUObject::UObject* GetTarget() const = 0;
 
         /**
@@ -161,7 +173,9 @@ namespace Engine {
         /** @brief 등록된 함수가 실행 후보가 되면 레벨의 활성 매니저에 알립니다. */
         void NotifyTickEnabled();
 
-        /** @brief 수명 토큰을 필요할 때 만들고 함수 주소와 토큰을 담은 약한 참조를 반환합니다. */
+        /** @brief 수명 토큰을 필요할 때 만들고 함수 주소와 토큰을 담은 약한 참조를 반환합니다.
+         * @return Weak 참조입니다.
+         */
         Engine::FTickFunction::FWeakTickFunction GetWeakReference();
 
         /**
@@ -216,7 +230,9 @@ namespace Engine {
         explicit FActorTickFunction(Engine::AActor& Target);
 
     private:
-        /** @brief 등록과 실행 조건 확인에 사용할 액터를 반환합니다. */
+        /** @brief 등록과 실행 조건 확인에 사용할 액터를 반환합니다.
+         * @return 대상의 주소입니다.
+         */
         const CoreUObject::UObject* GetTarget() const override;
 
         /**
@@ -248,7 +264,9 @@ namespace Engine {
         explicit FActorComponentTickFunction(Engine::UActorComponent& Target);
 
     private:
-        /** @brief 등록과 실행 조건 확인에 사용할 컴포넌트를 반환합니다. */
+        /** @brief 등록과 실행 조건 확인에 사용할 컴포넌트를 반환합니다.
+         * @return 대상의 주소입니다.
+         */
         const CoreUObject::UObject* GetTarget() const override;
 
         /**

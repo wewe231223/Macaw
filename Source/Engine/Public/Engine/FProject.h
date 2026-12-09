@@ -75,11 +75,31 @@ namespace Engine {
          */
         bool SetStartupScene(const std::filesystem::path& Path, Core::FString& Error);
 
+        /**
+         * @brief 앞 Shading를 사용하는지 확인합니다.
+         * @return 앞 셰이딩 조건을 만족하면 true입니다.
+         */
         bool UsesForwardShading() const;
+        /**
+         * @brief 앞 Shading를 설정합니다.
+         * @param ForwardShading 앞 셰이딩 여부를 지정합니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetForwardShading(bool ForwardShading, Core::FString& Error);
 
 		// 프로젝트 기본 게임 모드 클래스 이름 조회 및 저장
+		/**
+		 * @brief 기본 게임 모드를 반환합니다.
+		 * @return 기본 게임 모드에 대한 읽기 전용 참조입니다.
+		 */
 		const Core::FString& GetDefaultGameMode() const;
+		/**
+		 * @brief 기본 게임 모드를 설정합니다.
+		 * @param ClassName 처리에 사용할 클래스 이름입니다.
+		 * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+		 * @return 요청한 작업을 처리했으면 true입니다.
+		 */
 		bool SetDefaultGameMode(const Core::FString& ClassName, Core::FString& Error);
 
         /**
@@ -139,7 +159,9 @@ namespace Engine {
          * @brief 콘텐츠 폴더 기준으로 저장하는 시작 장면의 상대 경로입니다.
          */
         Core::FString mStartupScene{"Maps/Main.masset"};
+		/** @brief 프로젝트에 사용하는 기본 게임 모드 문자열입니다. */
 		Core::FString mDefaultGameMode{};
+        /** @brief 앞 셰이딩 여부를 나타냅니다. */
         bool mForwardShading{};
 
         /**

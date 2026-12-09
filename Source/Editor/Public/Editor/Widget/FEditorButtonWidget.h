@@ -22,6 +22,7 @@ namespace Editor {
         Radio, ///< 선택 상태를 표시하는 라디오 버튼입니다.
         ArrowLeft, ///< 왼쪽을 가리키는 화살표 버튼입니다.
         Selectable, ///< 목록 행과 같이 선택 상태를 갖는 항목입니다.
+        /** @brief 버튼의 기본 시각 요소를 생략한 클릭 영역입니다. */
         Invisible,
         MenuItem ///< 메뉴 안에서 표시할 명령 항목입니다.
     };
@@ -49,7 +50,20 @@ namespace Editor {
          * @return 이번 그리기에서 버튼이 눌렸으면 true입니다.
          */
         static bool Press(const char* Label, Editor::EEditorButtonStyle Style = Editor::EEditorButtonStyle::Normal, bool Selected = false, bool Enabled = true);
+        /**
+         * @brief 에디터 버튼 위젯의 Press 동작을 처리합니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Size 처리에 사용할 크기입니다.
+         * @param Selected 선택 여부를 지정합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool Press(const char* Label, const FVector2& Size, bool Selected = false);
+        /**
+         * @brief 히트 영역을 그립니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         * @param Size 처리에 사용할 크기입니다.
+         * @param Flags 처리에 사용할 플래그입니다.
+         */
         static void DrawHitArea(const char* Id, const FVector2& Size, ImGuiButtonFlags Flags = 0);
 
         /**
@@ -77,6 +91,10 @@ namespace Editor {
          * @param[in] Selected 적용할 선택 상태입니다.
          */
         void SetSelected(bool Selected);
+        /**
+         * @brief Selectable 플래그를 설정합니다.
+         * @param Flags 처리에 사용할 플래그입니다.
+         */
         void SetSelectableFlags(ImGuiSelectableFlags Flags);
         /**
          * @brief 자동으로 계산한 버튼 크기를 축별로 재정의합니다.
@@ -114,7 +132,9 @@ namespace Editor {
         std::optional<Editor::EEditorIcon> mIcon{}; ///< 지원하는 스타일에 표시할 아이콘입니다.
         Editor::EEditorButtonStyle mStyle{Editor::EEditorButtonStyle::Normal}; ///< 다음 그리기에서 사용할 버튼 유형입니다.
         FVector2 mSize{}; ///< 크기를 직접 지정할 때 사용하는 가로·세로 값입니다.
+        /** @brief Selectable 플래그입니다. */
         ImGuiSelectableFlags mSelectableFlags{};
+        /** @brief 버튼 플래그입니다. */
         ImGuiButtonFlags mButtonFlags{};
         bool mDropdown{}; ///< 지원하는 버튼에서 드롭다운 표시를 그릴지 지정합니다.
         bool mSelected{}; ///< 선택 표시를 지원하는 스타일의 선택 상태입니다.

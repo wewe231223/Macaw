@@ -76,7 +76,9 @@ namespace Editor {
         float mSize{1.0f};
 
     private:
+        /** @brief 기본 이동 단계입니다. */
         static const Core::FLength mDefaultTranslationStep;
+        /** @brief 기본 회전 단계입니다. */
         static const Core::FAngle mDefaultRotationStep;
     };
 

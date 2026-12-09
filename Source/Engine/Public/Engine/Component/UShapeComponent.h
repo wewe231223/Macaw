@@ -108,6 +108,7 @@ namespace Engine {
          * @brief 월드 트랜스폼을 적용한 형상의 윤곽선을 수집합니다.
          * @param[in] DrawInterface 보조 선분을 추가할 프레임 수집기입니다.
          * @param[in] Color 선 색상입니다.
+         * @param Opacity 처리에 사용할 불투명도입니다.
          */
         virtual void DrawShape(Engine::FPrimitiveDrawInterface& DrawInterface, const FVector& Color, float Opacity) const = 0;
 

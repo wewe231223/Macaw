@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 텍스트, 글꼴 크기 및 색상으로 게임 UI의 글자를 그립니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UTextBlock.h"
 
 #include <cmath>

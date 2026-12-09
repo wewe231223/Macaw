@@ -27,16 +27,32 @@
 
 namespace Engine {
 
+    /** @brief 차량 이동 컴포넌트 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
+        /**
+         * @brief Positive 유한 상태인지 확인합니다.
+         * @param Value 처리에 사용할 값입니다.
+         * @return Positive 유한 조건을 만족하면 true입니다.
+         */
         template <Core::FDimension D>
         bool IsPositiveFinite(Core::TQuantity<D, float> Value) {
             return std::isfinite(Value.GetBase()) && Value > decltype(Value){};
         }
 
+        /**
+         * @brief 바퀴 Inertia를 계산합니다.
+         * @param Wheel 처리에 사용할 바퀴입니다.
+         * @return 바퀴 Inertia입니다.
+         */
         Core::FMomentOfInertia ComputeWheelInertia(const FVehicleWheelSettings& Wheel) {
             return 0.5f * Wheel.mMass * Wheel.mRadius * Wheel.mRadius;
         }
 
+        /**
+         * @brief 유효 바퀴 상태인지 확인합니다.
+         * @param Wheel 처리에 사용할 바퀴입니다.
+         * @return 유효 바퀴 조건을 만족하면 true입니다.
+         */
         bool IsValidWheel(const FVehicleWheelSettings& Wheel) {
             return Wheel.mCenterOffset.IsFinite() && IsPositiveFinite(Wheel.mRadius) && IsPositiveFinite(Wheel.mWidth) &&
                    IsPositiveFinite(Wheel.mMass) && IsPositiveFinite(ComputeWheelInertia(Wheel)) &&
@@ -45,6 +61,13 @@ namespace Engine {
                    std::isfinite(Wheel.mDamperRate.GetBase()) && Wheel.mDamperRate >= Core::FLinearDampingCoefficient{};
         }
 
+        /**
+         * @brief 바퀴 목록을 구성합니다.
+         * @param Data 처리에 사용할 데이터입니다.
+         * @param Settings 처리에 사용할 설정입니다.
+         * @param Chassis 처리에 사용할 Chassis입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ConfigureWheels(physx::PxVehicleWheelsSimData& Data, const Core::TArray<FVehicleWheelSettings>& Settings,
                              const physx::PxRigidDynamic& Chassis) {
             const auto Count{Data.getNbWheels()};

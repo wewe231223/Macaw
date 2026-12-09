@@ -26,6 +26,14 @@ namespace RenderCore {
          */
         bool Compile(const RenderCore::FShaderDescription& Description, RenderCore::FShaderCompilation& Compilation, Core::FString& Diagnostics) const;
 
+        /**
+         * @brief 소스를 검증합니다.
+         * @param Description 처리에 사용할 설명입니다.
+         * @param EditedPath 처리에 사용할 편집됨 경로입니다.
+         * @param EditedSource 처리에 사용할 편집됨 소스입니다.
+         * @param Diagnostics 처리에 사용할 진단입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ValidateSource(const RenderCore::FShaderDescription& Description, const std::filesystem::path& EditedPath, std::string_view EditedSource, Core::FString& Diagnostics) const;
     };
 

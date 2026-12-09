@@ -33,16 +33,25 @@ namespace Renderer {
      */
     class FSkyResources {
     private:
+        /** @brief 스카이 돔 셰이더에 전달하는 카메라와 하늘 색상 설정입니다. */
         struct FSkyConstants {
+            /** @brief 역행렬 뷰 회전 투영입니다. */
             FMatrix mInverseViewRotationProjection{};
+            /** @brief Panorama 파라미터 목록입니다. */
             FVector4 mPanoramaParameters{};
         };
 
+        /** @brief 대기 산란 셰이더에서 사용할 대기 및 태양광 상수입니다. */
         struct FSkyAtmosphereConstants {
+            /** @brief 하늘 대기 상수 목록에 적용되는 카메라 위치 및 지면 반경 벡터입니다. */
             FVector4 mCameraPositionAndGroundRadius{};
+            /** @brief 하늘 대기 상수 목록에 적용되는 태양 방향 및 대기 높이 벡터입니다. */
             FVector4 mSunDirectionAndAtmosphereHeight{};
+            /** @brief 태양 색상 및 Mie Anisotropy입니다. */
             FVector4 mSunColorAndMieAnisotropy{};
+            /** @brief 하늘 대기 상수 목록에 적용되는 Density 스케일 높이 목록 및 Scattering 스케일 목록 벡터입니다. */
             FVector4 mDensityScaleHeightsAndScatteringScales{};
+            /** @brief 하늘 대기 상수 목록에 적용되는 Ozone Absorption 스케일 및 태양 Disk 벡터입니다. */
             FVector4 mOzoneAbsorptionScaleAndSunDisk{};
         };
 
@@ -76,6 +85,12 @@ namespace Renderer {
          * @return 두 셰이더를 생성하면 true이며 실패하면 기존 셰이더를 유지하고 false입니다.
          */
         bool CreateShaders(ID3D11Device* Device, std::span<const Uint8> VertexCode, std::span<const Uint8> PixelCode);
+        /**
+         * @brief 대기 셰이더를 생성합니다.
+         * @param Device 처리에 사용할 장치입니다.
+         * @param PixelCode 처리에 사용할 픽셀 코드입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool CreateAtmosphereShader(ID3D11Device* Device, std::span<const Uint8> PixelCode);
 
         /**
@@ -85,6 +100,8 @@ namespace Renderer {
          * @param[in] View 시선 방향을 복원할 카메라 뷰입니다.
          * @param[in] Preview true이면 미리 보기 파노라마를 사용하며 불러오지 못했으면 기본 파노라마로 대체합니다.
          * @return 제출한 드로 수이며 파노라마가 없거나 역행렬을 구하지 못하면 0입니다.
+         * @param Device 처리에 사용할 장치입니다.
+         * @param Scene 처리에 사용할 장면입니다.
          */
         Uint32 Render(ID3D11Device* Device, ID3D11DeviceContext* Context, const Renderer::FPassTarget& Target, const Engine::FSceneView& View, const Renderer::FScene& Scene, bool Preview);
 
@@ -97,6 +114,13 @@ namespace Renderer {
          * @return 셰이더 리소스 뷰를 생성하면 true입니다.
          */
         bool LoadPanorama(ID3D11Device* Device, const std::filesystem::path& Path, Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>& Panorama);
+        /**
+         * @brief 대기를 바인딩합니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         * @param View 처리에 사용할 뷰입니다.
+         * @param Atmosphere 처리에 사용할 대기입니다.
+         * @param Sun 처리에 사용할 태양입니다.
+         */
         void BindAtmosphere(ID3D11DeviceContext* Context, const Engine::FSceneView& View, const Engine::FSkyAtmosphereSceneProxy& Atmosphere, const Engine::FLightSceneProxy* Sun);
 
     private:
@@ -115,7 +139,9 @@ namespace Renderer {
          */
         RenderCore::TConstantBuffer<FSkyConstants> mConstants{};
 
+        /** @brief 대기 픽셀 셰이더입니다. */
         Microsoft::WRL::ComPtr<ID3D11PixelShader> mAtmospherePixelShader{};
+        /** @brief 대기 상수 목록입니다. */
         RenderCore::TConstantBuffer<FSkyAtmosphereConstants> mAtmosphereConstants{};
 
         /**

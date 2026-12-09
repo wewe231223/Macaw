@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 테스트 게임 모드에서 사용하는 캐릭터와 기본 동작을 정의합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/ATestCharacter.h"
 #include "Core/Input.h"
 #include "Core/Math/FQuat.h"
@@ -22,7 +28,9 @@
 
 namespace Engine {
 
+	/** @brief 검사 캐릭터 구현에서만 사용하는 보조 선언을 묶습니다. */
 	namespace {
+		/** @brief 검사 캐릭터에서 사용하는 도 대상 Radians 상수입니다. */
 		constexpr float DegreesToRadians = 3.14159265358979323846f / 180.0f;
 	}
 

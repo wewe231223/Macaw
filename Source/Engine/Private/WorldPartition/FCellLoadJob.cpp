@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 스트리밍 셀의 액터를 읽고 로딩 결과를 주 스레드에 전달합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/WorldPartition/FCellLoadJob.h"
 #include "CoreUObject/Reflection/NewObject.h"
 #include "Engine/ULevel.h"

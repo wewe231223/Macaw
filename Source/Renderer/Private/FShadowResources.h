@@ -61,6 +61,7 @@ namespace Renderer {
          * @brief 수신면 PCF 깊이 비교의 전이 폭입니다.
          */
         float mReceiverTransition{};
+        /** @brief 수신자 바이어스입니다. */
         float mReceiverBias{};
 
         /**
@@ -105,7 +106,9 @@ namespace Renderer {
              */
             Engine::EShadowBiasPreset mSlopeBiasPreset{Engine::DefaultShadowBiasPreset};
 
+            /** @brief 방향광 컬링입니다. */
             std::optional<FDirectionalShadowCull> mDirectionalCull{};
+            /** @brief 타일 깊이에서 사용하는 깊이 상수 목록입니다. */
             Core::TStaticArray<FVector4, 2> mDepthConstants{};
         };
 
@@ -162,6 +165,7 @@ namespace Renderer {
          * @param[in] Index GetMaps 기준 그림자 맵 인덱스입니다.
          * @param[in] DepthShaderRevision 깊이를 그릴 깊이 전용 정점 셰이더의 리비전입니다.
          * @return 블록, 광원 행렬, 캐스터와 셰이더의 리비전, 바이어스 프리셋을 묶은 스탬프입니다.
+         * @param LandscapeLodRevision 처리에 사용할 지형 LOD 리비전입니다.
          */
         Renderer::FShadowTileStamp MakeTileStamp(Index_t Index, Uint64 DepthShaderRevision, Core::FRevision LandscapeLodRevision) const;
 
@@ -210,11 +214,37 @@ namespace Renderer {
          */
         void UpdatePreview(ID3D11DeviceContext* Context);
 
+        /**
+         * @brief 방향광 그림자 컬링을 반환합니다.
+         * @param Index 처리에 사용할 인덱스입니다.
+         * @return 방향광 그림자 컬링의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         const FDirectionalShadowCull* GetDirectionalShadowCull(Index_t Index) const;
+        /**
+         * @brief 깊이를 바인딩합니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         * @param Index 처리에 사용할 인덱스입니다.
+         */
         void BindDepth(ID3D11DeviceContext* Context, Index_t Index) const;
+        /**
+         * @brief 깊이를 바인딩을 해제합니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         */
         void UnbindDepth(ID3D11DeviceContext* Context) const;
+        /**
+         * @brief 방향광 그림자 시작을 반환합니다.
+         * @return 방향광 그림자 시작입니다.
+         */
         Uint32 GetDirectionalShadowStart() const;
+        /**
+         * @brief 방향광 그림자 개수를 반환합니다.
+         * @return 방향광 그림자 개수입니다.
+         */
         Uint32 GetDirectionalShadowCount() const;
+        /**
+         * @brief 방향광 그림자 방향을 반환합니다.
+         * @return 방향광 그림자 방향에 대한 읽기 전용 참조입니다.
+         */
         const FVector& GetDirectionalShadowDirection() const;
 
     private:
@@ -336,9 +366,13 @@ namespace Renderer {
          */
         RenderCore::TConstantBuffer<Core::TStaticArray<FVector4, 3>> mViewBuffer{};
 
+        /** @brief 그림자 리소스 목록에서 사용하는 깊이 버퍼 목록입니다. */
         RenderCore::TConstantBuffer<Core::TStaticArray<FVector4, 2>> mDepthBuffer{};
+        /** @brief 방향광 그림자 시작입니다. */
         Uint32 mDirectionalShadowStart{};
+        /** @brief 방향광 그림자 개수입니다. */
         Uint32 mDirectionalShadowCount{};
+        /** @brief 그림자 리소스 목록에 적용되는 방향광 그림자 방향 벡터입니다. */
         FVector mDirectionalShadowDirection{};
 
         /**

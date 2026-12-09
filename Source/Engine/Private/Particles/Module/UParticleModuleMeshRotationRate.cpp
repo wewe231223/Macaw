@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 메시 파티클의 회전 속도를 설정하고 회전을 갱신합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleMeshRotationRate.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleMeshEmitterInstance.h"

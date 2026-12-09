@@ -30,6 +30,14 @@ namespace Editor {
         ~FEditorSliderWidget() override;
 
     private:
+        /**
+         * @brief 전달받은 레이블 정보로 에디터 슬라이더 위젯을 초기화합니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Value 처리에 사용할 값입니다.
+         * @param Minimum 범위의 하한입니다.
+         * @param Maximum 범위의 상한입니다.
+         * @param Speed 처리에 사용할 속력입니다.
+         */
         FEditorSliderWidget(const char* Label, Int32& Value, Int32 Minimum, Int32 Maximum, float Speed);
 
         /**
@@ -45,6 +53,15 @@ namespace Editor {
         FEditorSliderWidget(const char* Label, std::span<float> Values, float Minimum, float Maximum, const char* Format, float DragSpeed, ImGuiSliderFlags Flags);
 
     public:
+        /**
+         * @brief 에디터 슬라이더 위젯의 드래그 Integer 동작을 처리합니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Value 처리에 사용할 값입니다.
+         * @param Minimum 범위의 하한입니다.
+         * @param Maximum 범위의 상한입니다.
+         * @param Speed 처리에 사용할 속력입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool DragInteger(const char* Label, Int32& Value, Int32 Minimum = 0, Int32 Maximum = 0, float Speed = 1.0f);
 
         /**
@@ -98,8 +115,11 @@ namespace Editor {
         std::function<float()> mGetter{}; ///< 원본의 현재 값을 읽는 콜백입니다.
         std::function<void(float)> mSetter{}; ///< 편집한 값을 원본에 기록하는 콜백입니다.
         std::span<float> mValues{}; ///< 일회성 편집에서 직접 수정하는 실수 성분의 배열 뷰입니다.
+        /** @brief Integer 값에 접근하는 포인터입니다. */
         Int32* mIntegerValue{};
+        /** @brief Integer 최소입니다. */
         Int32 mIntegerMinimum{};
+        /** @brief Integer 최대입니다. */
         Int32 mIntegerMaximum{};
         float mMinimum{}; ///< 편집 범위의 최솟값입니다.
         float mMaximum{}; ///< 편집 범위의 최댓값입니다.

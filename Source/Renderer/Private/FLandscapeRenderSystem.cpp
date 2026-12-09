@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 뷰와 지형 컴포넌트에 따라 지오메트리 LOD 및 렌더링 데이터를 계산합니다.
+ * @ingroup Renderer
+ */
+
 #include "FLandscapeRenderSystem.h"
 
 #include "Asset/UStaticMesh.h"

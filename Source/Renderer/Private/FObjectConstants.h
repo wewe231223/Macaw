@@ -37,9 +37,12 @@ namespace Renderer {
         FVector4 mUVTransform{1.0f, 1.0f, 0.0f, 0.0f};
     };
 
+    /** @brief 메시 인스턴스에 대해 GPU에 전달할 변환과 추가 속성을 담습니다. */
     struct FMeshInstanceData {
     public:
+        /** @brief 메시 인스턴스 데이터에 사용하는 객체입니다. */
         Renderer::FObjectConstants mObject{};
+        /** @brief 파티클 색상입니다. */
         FVector4 mParticleColor{1.0f, 1.0f, 1.0f, 1.0f};
     };
 

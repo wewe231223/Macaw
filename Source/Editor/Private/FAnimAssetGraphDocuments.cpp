@@ -17,6 +17,7 @@
 using namespace Editor;
 using namespace TGL;
 
+/** @brief 애니메이션 에셋 그래프 문서 목록 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
 
     constexpr FNodeId SpecialNode{1}; ///< 포즈 문서의 Output Pose 및 상태 머신 문서의 Entry 예약 노드입니다.

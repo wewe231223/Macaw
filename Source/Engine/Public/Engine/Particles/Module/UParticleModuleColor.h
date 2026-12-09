@@ -23,8 +23,10 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 파티클 모듈 색상을 기본 초기 상태로 구성합니다. */
         UParticleModuleColor();
 
+        /** @brief 파티클 모듈 색상의 수명을 종료합니다. */
         ~UParticleModuleColor() override;
 
     public:
@@ -32,14 +34,24 @@ namespace Engine {
 
         void BakeDistributions() override;
 
+        /**
+         * @brief 시작 색상을 반환합니다.
+         * @return 시작 색상에 대한 참조입니다.
+         */
         Engine::FVectorDistribution& GetStartColor();
 
+        /**
+         * @brief 시작 알파를 반환합니다.
+         * @return 시작 알파에 대한 참조입니다.
+         */
         Engine::FFloatDistribution& GetStartAlpha();
 
     private:
+        /** @brief 시작 색상입니다. */
         UPROPERTY(Edit, Serialize, Category = "Color")
         Engine::FVectorDistribution mStartColor{};
 
+        /** @brief 시작 알파입니다. */
         UPROPERTY(Edit, Serialize, Category = "Color")
         Engine::FFloatDistribution mStartAlpha{};
 

@@ -49,6 +49,7 @@ namespace Engine {
          */
         Uint64 NextWorldGeneration{1};
 
+        /** @brief 엔진에서 사용하는 로컬 로그 카테고리입니다. */
         DEFINE_LOG_CATEGORY_STATIC(LogEngine, Log, All);
     }
 

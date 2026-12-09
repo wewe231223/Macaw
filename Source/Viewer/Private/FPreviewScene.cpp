@@ -27,7 +27,13 @@ using namespace Core::Literals;
 
 using namespace Viewer;
 
+/** @brief 미리 보기 장면 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
+    /**
+     * @brief 미리 보기 장면의 포함 바닥 입력 클립 범위 동작을 처리합니다.
+     * @param View 처리한 뷰를 기록할 인수입니다.
+     * @param FloorBounds 처리에 사용할 바닥 경계입니다.
+     */
     void IncludeFloorInClipRange(Engine::FSceneView& View, const FBox& FloorBounds) {
         const float DepthScale{View.mProjection(2, 2)};
 

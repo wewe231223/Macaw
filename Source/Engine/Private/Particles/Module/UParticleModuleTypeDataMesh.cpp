@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 메시 파티클이 사용할 메시와 렌더링 구성을 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleTypeDataMesh.h"
 #include "Engine/Particles/FParticleMeshEmitterInstance.h"
 

@@ -50,12 +50,14 @@ namespace Engine {
         };
 
     private:
+        /** @brief Lua 런타임에서 Lua 스크립트 인스턴스의 내부 상태에 접근할 수 있도록 허용합니다. */
         friend class FLuaRuntime;
 
         /**
          * @brief 소유 액터의 충돌 델리게이트에서 이벤트 수집 처리기를 제거합니다.
          */
         void DisconnectCollision();
+        /** @brief Lua 스크립트 인스턴스의 Disconnect 애니메이션 노티파이 동작을 처리합니다. */
         void DisconnectAnimNotify();
 
     private:
@@ -78,6 +80,7 @@ namespace Engine {
          * @brief 소유 액터의 충돌 델리게이트에 등록한 처리기 핸들입니다.
          */
         CoreUObject::FDelegateHandle mCollisionHandle{};
+        /** @brief 애니메이션 노티파이 핸들입니다. */
         CoreUObject::FDelegateHandle mAnimNotifyHandle{};
 
         /**
@@ -89,6 +92,7 @@ namespace Engine {
          * @brief 마지막 Tick 이후 수집한 충돌 이벤트입니다.
          */
         std::vector<FEvent> mEvents{};
+        /** @brief Lua 스크립트 인스턴스에서 사용하는 애니메이션 노티파이 목록입니다. */
         Core::TArray<Core::FString> mAnimNotifies{};
 
         /**
@@ -148,10 +152,12 @@ namespace Engine {
             /**
              * @brief Lua 바인딩에서 사용할 유효한 컴포넌트를 반환합니다.
              * @exception sol::error Get()이 nullptr을 반환하면 발생하며 Lua 오류로 전달됩니다.
+             * @return 해석에 대한 참조입니다.
              */
             Engine::UActorComponent& Resolve() const;
 
         private:
+            /** @brief 컴포넌트 객체를 가리키는 비소유 참조입니다. */
             CoreUObject::TObjectRef<Engine::UActorComponent> mComponent{};
         };
 
@@ -227,6 +233,7 @@ namespace Engine {
     private:
         /**
          * @brief 수학 타입, 충돌 결과, Actor, Component, World, Input 등 엔진 API를 Lua에 등록합니다.
+         * @param Lua 처리에 사용할 Lua입니다.
          */
         void RegisterBindings(sol::state_view Lua);
 

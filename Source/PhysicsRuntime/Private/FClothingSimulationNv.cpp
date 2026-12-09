@@ -33,6 +33,7 @@ namespace PhysicsRuntime {
      * @brief 천 시뮬레이션 로그 범주, 상수, 내부 함수입니다.
      */
     namespace {
+        /** @brief 천 시뮬레이션 Nv에서 사용하는 로컬 로그 카테고리입니다. */
         DEFINE_LOG_CATEGORY_STATIC(LogCloth, Log, All);
 
         /**

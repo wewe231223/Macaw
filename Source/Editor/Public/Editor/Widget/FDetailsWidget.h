@@ -342,6 +342,7 @@ namespace Editor {
          * @param EmptyLabel 경로가 없을 때 표시할 이름입니다.
          * @param InheritedPath 명시적 선택이 없을 때 사용할 상속 에셋 경로입니다.
          * @return 선택 경로가 변경되면 true입니다.
+         * @param IncludeMaterialInstances 머티리얼 인스턴스 목록을 포함할지 지정합니다.
          */
         bool DrawAssetPicker(const char* Label, Core::FString& Path, Asset::EAssetType Type, const char* EmptyLabel, const Core::FString& InheritedPath = {}, bool IncludeMaterialInstances = false);
 
@@ -402,6 +403,7 @@ namespace Editor {
          */
         Core::TStaticArray<char, 128> mComponentSearch{};
 
+        /** @brief 루트 드롭 컴포넌트 객체를 가리키는 비소유 참조입니다. */
         CoreUObject::TObjectRef<Engine::USceneComponent> mRootDropComponent{};
 
         /**

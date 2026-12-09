@@ -26,20 +26,26 @@ namespace Engine {
     class FLandscapeSculptTool;
     class FLandscapeSplatMapSource;
 
+    /** @brief 지형 높이 편집 범위와 범위 안의 높이 샘플을 담습니다. */
     USTRUCT()
     struct FLandscapeHeightEditBlock {
         GENERATED_BODY()
 
     private:
+        /** @brief 지형에서 지형 높이 편집 블록의 내부 상태에 접근할 수 있도록 허용합니다. */
         friend class ALandscape;
+        /** @brief 지형 높이 편집에서 지형 높이 편집 블록의 내부 상태에 접근할 수 있도록 허용합니다. */
         friend class FLandscapeHeightEdit;
 
+        /** @brief 지형 높이 편집 블록의 X 성분입니다. */
         UPROPERTY(Serialize)
         Int32 mX{};
 
+        /** @brief 지형 높이 편집 블록의 Y 성분입니다. */
         UPROPERTY(Serialize)
         Int32 mY{};
 
+        /** @brief 지형 높이 편집 블록에서 사용하는 변화량 목록입니다. */
         UPROPERTY(Serialize)
         Core::TArray<float> mDeltas{};
     };
@@ -70,7 +76,18 @@ namespace Engine {
          */
         bool BuildLandscape(Core::FString& Error);
 
+        /**
+         * @brief 지형에서 계산하거나 보관한 스컬프 높이를 반환합니다.
+         * @param HitTile 처리에 사용할 히트 타일입니다.
+         * @param Centers 처리에 사용할 중심 목록입니다.
+         * @param Brush 처리에 사용할 브러시입니다.
+         * @param Tool 처리에 사용할 도구입니다.
+         * @param Seconds 처리에 사용할 초입니다.
+         * @param Lower 내리기 여부를 지정합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SculptHeight(const Engine::ULandscapeComponent& HitTile, std::span<const FVector2> Centers, const Engine::FLandscapeBrush& Brush, const Engine::FLandscapeSculptTool& Tool, float Seconds, bool Lower);
+        /** @brief 스컬프 높이를 완료합니다. */
         void FinishSculptHeight();
         /**
          * @brief 높이맵 경로를 저장하고 이전 로드 결과와 오류를 비웁니다.
@@ -78,14 +95,28 @@ namespace Engine {
          */
         void SetHeightmapPath(Core::FString Path);
 
+        /**
+         * @brief 지형 머티리얼 경로를 반환합니다.
+         * @return 지형 머티리얼 경로에 대한 읽기 전용 참조입니다.
+         */
         const Core::FString& GetLandscapeMaterialPath() const;
+        /**
+         * @brief 스플랫 맵 경로를 반환합니다.
+         * @return 스플랫 맵 경로에 대한 읽기 전용 참조입니다.
+         */
         const Core::FString& GetSplatMapPath() const;
-        /** @brief 원본 SplatMap의 R, G, B, A 순서로 연결할 레이어 이름을 반환합니다. */
+        /** @brief 원본 SplatMap의 R, G, B, A 순서로 연결할 레이어 이름을 반환합니다.
+         * @return 스플랫 맵 레이어 이름 목록 기준 채널입니다.
+         */
         Core::TStaticArray<Core::FName, 4> GetSplatLayerNamesByChannel() const;
 
-        /** @brief 다음 빌드에서 전체 높이맵의 Y축을 뒤집을지 지정합니다. */
+        /** @brief 다음 빌드에서 전체 높이맵의 Y축을 뒤집을지 지정합니다.
+         * @param Flip 뒤집기 여부를 지정합니다.
+         */
         void SetFlipHeightmapY(bool Flip);
-        /** @brief 다음 빌드에서 PhysX 충돌 쿼드의 대각선을 지정합니다. */
+        /** @brief 다음 빌드에서 PhysX 충돌 쿼드의 대각선을 지정합니다.
+         * @param Set 집합 여부를 지정합니다.
+         */
         void SetCollisionTessFlag(bool Set);
 
         /**
@@ -158,22 +189,77 @@ namespace Engine {
 
     private:
         friend class ALandscapeProxy; ///< 프록시가 타일을 베이크할 때 루트의 높이맵 원본을 조회할 수 있게 합니다.
+        /** @brief 지형 높이 편집에서 지형의 내부 상태에 접근할 수 있도록 허용합니다. */
         friend class FLandscapeHeightEdit;
 
+        /** @brief 지형 레이어 합성에 사용할 스플랫 맵 채널 정보를 담습니다. */
         struct FSplatData {
+            /** @brief 여러 사용자가 수명을 공유하는 소스 리소스입니다. */
             std::shared_ptr<Engine::FLandscapeSplatMapSource> mSource{};
+            /** @brief 머티리얼 객체를 가리키는 비소유 참조입니다. */
             CoreUObject::TObjectRef<Asset::UMaterial> mMaterial{};
+            /** @brief 스플랫 맵 데이터에서 사용하는 채널 목록 기준 머티리얼 레이어 목록입니다. */
             Core::TStaticArray<Uint32, LandscapeWeightmapChannelCount> mChannelsByMaterialLayer{};
+            /** @brief Resolved 여부를 나타냅니다. */
             bool mResolved{};
         };
 
+        /**
+         * @brief 높이 편집 블록을 찾습니다.
+         * @param X X축 값입니다.
+         * @param Y Y축 값입니다.
+         * @return 높이 편집 블록의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         const Engine::FLandscapeHeightEditBlock* FindHeightEditBlock(Int32 X, Int32 Y) const;
+        /**
+         * @brief 높이 편집 블록을 추가합니다.
+         * @param X X축 값입니다.
+         * @param Y Y축 값입니다.
+         * @return 추가 높이 편집 블록에 대한 참조입니다.
+         */
         Engine::FLandscapeHeightEditBlock& AddHeightEditBlock(Int32 X, Int32 Y);
+        /**
+         * @brief 높이를 샘플링합니다.
+         * @param Source 처리에 사용할 소스입니다.
+         * @param X X축 값입니다.
+         * @param Y Y축 값입니다.
+         * @param QuadsX 처리에 사용할 사각형 목록 X입니다.
+         * @param QuadsY 처리에 사용할 사각형 목록 Y입니다.
+         * @param FlipY 뒤집기 Y 여부를 지정합니다.
+         * @return 높이입니다.
+         */
         float SampleHeight(const Engine::FLandscapeHeightmapSource* Source, std::int64_t X, std::int64_t Y, Uint64 QuadsX, Uint64 QuadsY, bool FlipY) const;
+        /**
+         * @brief 스컬프 높이 Encoding를 반환합니다.
+         * @param Source 처리에 사용할 소스입니다.
+         * @return 스컬프 높이 Encoding입니다.
+         */
         Engine::FLandscapeHeightEncoding GetSculptHeightEncoding(const Engine::FLandscapeHeightmapSource* Source) const;
+        /**
+         * @brief 스컬프 높이를 갱신합니다.
+         * @param Source 처리에 사용할 소스입니다.
+         * @param MinX 처리에 사용할 최소 X입니다.
+         * @param MinY 처리에 사용할 최소 Y입니다.
+         * @param MaxX 처리에 사용할 최대 X입니다.
+         * @param MaxY 처리에 사용할 최대 Y입니다.
+         */
         void RefreshSculptHeight(const Engine::FLandscapeHeightmapSource* Source, Int32 MinX, Int32 MinY, Int32 MaxX, Int32 MaxY);
 
+        /**
+         * @brief 스플랫 맵 데이터를 해석합니다.
+         * @param Assets 처리에 사용할 에셋 목록입니다.
+         */
         void ResolveSplatData(Asset::FAssetManager& Assets);
+        /**
+         * @brief 컴포넌트 가중치 맵을 베이크합니다.
+         * @param Assets 처리에 사용할 에셋 목록입니다.
+         * @param TileX 처리에 사용할 타일 X입니다.
+         * @param TileY 처리에 사용할 타일 Y입니다.
+         * @param Quads 처리에 사용할 사각형 목록입니다.
+         * @param TotalQuadsX 처리에 사용할 전체 사각형 목록 X입니다.
+         * @param TotalQuadsY 처리에 사용할 전체 사각형 목록 Y입니다.
+         * @return 베이크 컴포넌트 가중치 맵입니다.
+         */
         Engine::FLandscapeWeightmapData BakeComponentWeightmap(Asset::FAssetManager& Assets, Uint32 TileX, Uint32 TileY, Uint32 Quads, Uint64 TotalQuadsX, Uint64 TotalQuadsY);
 
         /**
@@ -205,6 +291,7 @@ namespace Engine {
         Uint64 GetQuadsPerComponentSide() const;
 
     private:
+        /** @brief 지형에서 사용하는 높이 편집 블록 Side 상수입니다. */
         static constexpr Int32 mHeightEditBlockSide{32};
         bool mSynchronizingProxies{}; ///< 프록시 변환 동기화 중 재진입을 방지합니다.
         std::shared_ptr<Engine::FLandscapeHeightmapSource> mHeightmapSource{}; ///< 로드한 높이맵의 CPU 샘플을 공유 소유합니다.
@@ -214,21 +301,27 @@ namespace Engine {
         UPROPERTY(Serialize)
         Core::FString mHeightmapPath{}; ///< 높이맵 원본 텍스처의 경로입니다.
 
+        /** @brief 지형에서 사용하는 높이 편집 목록입니다. */
         UPROPERTY(Serialize)
         Core::TArray<Engine::FLandscapeHeightEditBlock> mHeightEdits{};
 
+        /** @brief 지형에 사용하는 지형 머티리얼 경로 문자열입니다. */
         UPROPERTY(Edit, Serialize, Category = "Landscape Splat", Name = "Landscape Material", Meta = (AssetType = "Material"))
         Core::FString mLandscapeMaterialPath{};
 
+        /** @brief 지형에 사용하는 스플랫 맵 경로 문자열입니다. */
         UPROPERTY(Edit, Serialize, Category = "Landscape Splat", Name = "Splat Map", Meta = (AssetType = "Texture"))
         Core::FString mSplatMapPath{};
 
+        /** @brief 지형에 사용하는 스플랫 맵 레이어 R 문자열입니다. */
         UPROPERTY(Edit, Serialize, Category = "Landscape Splat", Name = "R Layer")
         Core::FString mSplatLayerR{"Grass"};
 
+        /** @brief 지형에 사용하는 스플랫 맵 레이어 G 문자열입니다. */
         UPROPERTY(Edit, Serialize, Category = "Landscape Splat", Name = "G Layer")
         Core::FString mSplatLayerG{"Dirt"};
 
+        /** @brief 지형에 사용하는 스플랫 맵 레이어 B 문자열입니다. */
         UPROPERTY(Edit, Serialize, Category = "Landscape Splat", Name = "B Layer")
         Core::FString mSplatLayerB{"Rock"};
 

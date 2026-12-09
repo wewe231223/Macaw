@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 지형 높이 및 레이어 데이터와 렌더링 상태를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/ULandscapeComponent.h"
 
 #include "Asset/FAssetManager.h"

@@ -68,7 +68,19 @@ namespace Viewer {
          * @return 에셋을 표시할 콘텐츠를 구성했으면 true이며 실패 원인은 Error에 기록합니다.
          */
         bool SetAsset(CoreUObject::UObject* Object, Asset::EAssetType Type, Core::FString& Error);
+        /**
+         * @brief 머티리얼 미리 보기 프리미티브를 설정합니다.
+         * @param Type 처리에 사용할 타입입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetMaterialPreviewPrimitive(Engine::EPrimitiveType Type, Core::FString& Error);
+        /**
+         * @brief 머티리얼 미리 보기 메시를 설정합니다.
+         * @param Mesh 처리에 사용할 메시입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetMaterialPreviewMesh(Asset::UStaticMesh& Mesh, Core::FString& Error);
 
         /**
@@ -148,6 +160,7 @@ namespace Viewer {
          * @brief 현재 스켈레탈 메시와 호환되는 스켈레톤으로 기준 포즈를 재구성합니다.
          * @param Skeleton 호출자가 수명을 보장하는 스켈레톤입니다.
          * @return 메시와 스켈레톤을 함께 사용할 수 있으면 true입니다.
+         * @param ShowBones 스켈레톤의 본을 화면에 함께 표시할지 지정합니다.
          */
         bool SetSkeleton(Asset::USkeleton* Skeleton, bool ShowBones = false);
 
@@ -169,6 +182,13 @@ namespace Viewer {
         void ClearClothSimulationData();
 
     private:
+        /**
+         * @brief 머티리얼 미리 보기 메시를 적용합니다.
+         * @param Mesh 처리에 사용할 메시입니다.
+         * @param Transform 처리에 사용할 변환입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ApplyMaterialPreviewMesh(Asset::UStaticMesh& Mesh, const FMatrix& Transform, Core::FString& Error);
 
     private:
@@ -192,6 +212,7 @@ namespace Viewer {
          * @brief 재질 미리보기에 사용할 기본 메시의 소유 포인터입니다.
          */
         std::unique_ptr<Asset::UStaticMesh> mPrimitiveMesh{};
+        /** @brief 머티리얼 미리 보기 변환입니다. */
         FMatrix mMaterialPreviewTransform{};
 
         /**
@@ -234,6 +255,7 @@ namespace Viewer {
          * @brief 스켈레톤 오버레이의 본·관절 도형 캐시입니다.
          */
         Core::TArray<Viewer::FBoneShape> mSkeletonShapes{};
+        /** @brief 본 목록 표시할지 지정합니다. */
         bool mShowBones{};
         
 

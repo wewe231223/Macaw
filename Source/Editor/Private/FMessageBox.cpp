@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 에디터의 메시지 팝업과 버튼 선택 결과를 처리합니다.
+ * @ingroup Editor
+ */
+
 #include "FMessageBox.h"
 #include "EditorStyle.h"
 #include <imgui.h>

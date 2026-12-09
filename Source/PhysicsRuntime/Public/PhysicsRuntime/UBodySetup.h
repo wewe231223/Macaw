@@ -23,19 +23,30 @@ namespace physx {
 }
 
 namespace PhysicsRuntime {
+    /** @brief 물리 런타임에서 사용하는 높이장 삼각형 0 구멍 상수입니다. */
     inline constexpr Uint8 HeightFieldTriangle0Hole{1u << 0};
+    /** @brief 물리 런타임에서 사용하는 높이장 삼각형 1 구멍 상수입니다. */
     inline constexpr Uint8 HeightFieldTriangle1Hole{1u << 1};
+    /** @brief 물리 런타임에서 사용하는 높이장 사각형 구멍 상수입니다. */
     inline constexpr Uint8 HeightFieldQuadHole{HeightFieldTriangle0Hole | HeightFieldTriangle1Hole};
     class FPhysicsRuntime;
     class UPhysicalMaterial;
 
+    /** @brief 물리 엔진에 넘길 높이장 샘플과 격자 크기입니다. */
     struct FHeightFieldData {
+        /** @brief 높이장 데이터에서 사용하는 샘플 목록입니다. */
         Core::TArray<std::uint16_t> mSamples{};
+        /** @brief 샘플 목록 당 Side입니다. */
         Uint32 mSamplesPerSide{};
+        /** @brief 사각형 크기입니다. */
         float mQuadSize{};
+        /** @brief 최소 높이입니다. */
         float mMinimumHeight{};
+        /** @brief 최대 높이입니다. */
         float mMaximumHeight{};
+        /** @brief 집합 테셀레이션 플래그 여부를 나타냅니다. */
         bool mSetTessFlag{true};
+        /** @brief 높이장 데이터에서 사용하는 사각형 구멍 마스크 목록입니다. */
         Core::TArray<Uint8> mQuadHoleMasks{};
     };
 }
@@ -78,10 +89,24 @@ namespace PhysicsRuntime {
          */
         const PhysicsRuntime::FKAggregateGeom& GetAggGeom() const;
 
-        /** @brief 높이 샘플과 쿼드별 삼각형 홀 비트를 지정합니다. 빈 홀 배열은 전체가 막힌 지형입니다. */
+        /** @brief 높이 샘플과 쿼드별 삼각형 홀 비트를 지정합니다. 빈 홀 배열은 전체가 막힌 지형입니다.
+         * @param Samples 처리에 사용할 샘플 목록입니다.
+         * @param SamplesPerSide 처리에 사용할 샘플 목록 당 Side입니다.
+         * @param QuadSize 처리에 사용할 사각형 크기입니다.
+         * @param MinimumHeight 처리에 사용할 최소 높이입니다.
+         * @param MaximumHeight 처리에 사용할 최대 높이입니다.
+         * @param SetTessFlag 집합 테셀레이션 플래그 여부를 지정합니다.
+         * @param QuadHoleMasks 처리에 사용할 사각형 구멍 마스크 목록입니다.
+         */
         void SetHeightField(Core::TArray<std::uint16_t> Samples, Uint32 SamplesPerSide, float QuadSize, float MinimumHeight, float MaximumHeight, bool SetTessFlag = true, Core::TArray<Uint8> QuadHoleMasks = {});
-        /** @brief 정적 바디에 붙일 높이 필드가 있으면 true입니다. */
+        /** @brief 정적 바디에 붙일 높이 필드가 있으면 true입니다.
+         * @return 높이장이 있으면 true입니다.
+         */
         bool HasHeightField() const;
+        /**
+         * @brief 높이장을 반환합니다.
+         * @return 높이장의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         const PhysicsRuntime::FHeightFieldData* GetHeightField() const;
 
         /**
@@ -236,9 +261,18 @@ namespace PhysicsRuntime {
         Index_t AddShapesToRigidActor(physx::PxRigidActor& Actor, const FVector& Scale, const PhysicsRuntime::FPhysicsRuntime& Runtime, const physx::PxMaterial* MaterialOverride = nullptr) const;
 
     private:
+        /**
+         * @brief 높이장을 연결합니다.
+         * @param Actor 처리에 사용할 액터입니다.
+         * @param Scale 처리에 사용할 스케일입니다.
+         * @param Runtime 처리에 사용할 런타임입니다.
+         * @param Material 처리에 사용할 머티리얼입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool AttachHeightField(physx::PxRigidActor& Actor, const FVector& Scale, const PhysicsRuntime::FPhysicsRuntime& Runtime, const physx::PxMaterial& Material) const;
 
     private:
+        /** @brief 바디 설정에 사용하는 높이장입니다. */
         PhysicsRuntime::FHeightFieldData mHeightField{};
 
 

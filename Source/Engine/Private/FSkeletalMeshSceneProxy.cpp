@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 스켈레탈 메시의 렌더링 데이터와 갱신된 자세를 장면에 전달합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/FSkeletalMeshSceneProxy.h"
 #include "Asset/USkeletalMesh.h"
 

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 부모 머티리얼에 대한 참조와 인스턴스별 파라미터 재정의를 관리합니다.
+ * @ingroup Asset
+ */
+
 #include "Asset/MaterialGraph/UMaterialInstance.h"
 #include "Asset/FAssetManager.h"
 #include "Asset/UTexture2D.h"

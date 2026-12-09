@@ -37,15 +37,29 @@ namespace Engine {
         void Deinitialize();
 
 		// 등록된 월드 서브시스템에 BeginPlay 통지 전달
+		/** @brief 월드 시작 플레이를 알립니다. */
 		void NotifyWorldBeginPlay();
 
 		// 등록된 게임 인스턴스 서브시스템에 월드 교체 통지 전달
+		/**
+		 * @brief 월드 변경 사항을 알립니다.
+		 * @param PreviousWorld 처리에 사용할 이전 월드입니다.
+		 * @param NextWorld 처리에 사용할 다음 월드입니다.
+		 */
 		void NotifyWorldChanged(Engine::UWorld* PreviousWorld, Engine::UWorld* NextWorld);
 
 		// 등록된 게임 인스턴스 서브시스템 프레임 갱신 호출
+		/**
+		 * @brief 프레임 갱신 게임 인스턴스 서브시스템 목록에 필요한 상태를 한 단계 갱신합니다.
+		 * @param DeltaTime 이전 갱신 이후 경과한 시간입니다. 단위는 초입니다.
+		 */
 		void TickGameInstanceSubsystems(float DeltaTime);
 
 		// 등록된 월드 서브시스템 프레임 갱신 호출
+		/**
+		 * @brief 프레임 갱신 월드 서브시스템 목록에 필요한 상태를 한 단계 갱신합니다.
+		 * @param DeltaTime 이전 갱신 이후 경과한 시간입니다. 단위는 초입니다.
+		 */
 		void TickWorldSubsystems(float DeltaTime);
 
         /**

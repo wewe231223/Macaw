@@ -112,6 +112,7 @@ namespace Engine {
          */
         float mShadowResolutionScale{1.0f};
 
+        /** @brief 그림자 바이어스 모드입니다. */
         Engine::EShadowBiasMode mShadowBiasMode{Engine::EShadowBiasMode::Manual};
 
         /**
@@ -154,23 +155,38 @@ namespace Engine {
          */
         float mCascadeTransitionFraction{0.1f};
 
+        /** @brief 캐스케이드 분포 Exponent입니다. */
         float mCascadeDistributionExponent{3.0f};
+        /** @brief 그림자 거리 페이드아웃 분율입니다. */
         float mShadowDistanceFadeoutFraction{0.1f};
+        /** @brief 그림자 바이어스입니다. */
         float mShadowBias{0.5f};
+        /** @brief 그림자 경사 바이어스입니다. */
         float mShadowSlopeBias{0.5f};
+        /** @brief 그림자 캐스케이드 바이어스 분포입니다. */
         float mShadowCascadeBiasDistribution{1.0f};
+        /** @brief 원거리 그림자 캐스케이드 개수입니다. */
         Uint32 mFarShadowCascadeCount{};
+        /** @brief 원거리 그림자 거리입니다. */
         Core::FLength mFarShadowDistance{mDefaultFarShadowDistance};
 
+        /** @brief 대기 태양 조명 여부를 나타냅니다. */
         bool mAtmosphereSunLight{};
 
     private:
+        /** @brief 기본 Attenuation 반경입니다. */
         static const Core::FLength mDefaultAttenuationRadius;
+        /** @brief 기본 내부 원뿔 각도입니다. */
         static const Core::FAngle mDefaultInnerConeAngle;
+        /** @brief 기본 외부 원뿔 각도입니다. */
         static const Core::FAngle mDefaultOuterConeAngle;
+        /** @brief 기본 그림자 소스 반경입니다. */
         static const Core::FLength mDefaultShadowSourceRadius;
+        /** @brief 기본 그림자 소스 각도입니다. */
         static const Core::FAngle mDefaultShadowSourceAngle;
+        /** @brief 기본 그림자 거리입니다. */
         static const Core::FLength mDefaultShadowDistance;
+        /** @brief 기본 원거리 그림자 거리입니다. */
         static const Core::FLength mDefaultFarShadowDistance;
     };
 

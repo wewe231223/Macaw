@@ -99,6 +99,7 @@ namespace Editor {
          */
         bool IsFocused() const;
 
+        /** @brief Docked 포커스를 준비합니다. */
         void PrepareDockedFocus() const;
 
         /**
@@ -264,6 +265,7 @@ namespace Editor {
          * @brief 탭에 연결된 콘텐츠 위젯의 비소유 주소입니다.
          */
         Editor::FEditorWidget* mContent{};
+        /** @brief 콘텐츠 수명입니다. */
         std::weak_ptr<void> mContentLifetime{};
 
         /**

@@ -19,6 +19,7 @@
 
 #include "FBodyInstance.generated.h"
 
+/** @brief physx 관련 타입과 연산을 묶습니다. */
 namespace physx {
     class PxActor;
     class PxRigidActor;
@@ -226,6 +227,12 @@ namespace PhysicsRuntime {
          * @return 동적 강체가 있고 값이 유한하여 적용했으면 true입니다.
          */
         bool AddImpulse(const FVector& Impulse, bool VelocityChange = false);
+        /**
+         * @brief 충격량 위치의 위치를 추가합니다.
+         * @param Impulse 처리에 사용할 충격량입니다.
+         * @param Location 처리에 사용할 위치입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool AddImpulseAtLocation(const FVector& Impulse, const FVector& Location);
 
         /**
@@ -270,6 +277,7 @@ namespace PhysicsRuntime {
          * @param[in] ShouldIgnore true를 반환한 바디는 무시합니다. 비어 있으면 자기 강체만 무시합니다.
          * @return 응답이 Block인 바디에 막혔으면 true입니다.
          * @note 쿼리에 참여하지 않는 바디는 쓸지 않습니다. 시작부터 겹친 바디는 그 바디에서 멀어지는 방향이면 무시합니다.
+         * @param StartOffset 처리에 사용할 시작 오프셋입니다.
          */
         bool Sweep(const FVector& Delta, PhysicsRuntime::FBodySweepHit& OutHit, const PhysicsRuntime::FIgnoreBodyPredicate& ShouldIgnore = {}, const FVector& StartOffset = {}) const;
 

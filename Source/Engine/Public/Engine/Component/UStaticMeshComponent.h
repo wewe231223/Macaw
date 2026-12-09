@@ -93,10 +93,14 @@ namespace Engine {
          */
         bool ShouldCreateRenderState() const override;
 
-        /** @brief 메시가 물리 충돌 형상을 사용하는지 반환합니다. */
+        /** @brief 메시가 물리 충돌 형상을 사용하는지 반환합니다.
+         * @return 충돌 활성화되어 있으면 true입니다.
+         */
         bool IsCollisionEnabled() const;
 
-        /** @brief 메시의 표시를 유지하며 물리 충돌을 켜거나 끕니다. */
+        /** @brief 메시의 표시를 유지하며 물리 충돌을 켜거나 끕니다.
+         * @param Enabled 이 기능의 활성화 여부입니다.
+         */
         void SetCollisionEnabled(bool Enabled);
 
         /**
@@ -129,6 +133,7 @@ namespace Engine {
         UPROPERTY(Edit, Serialize, Category = "Mesh", Name = "Mesh", Meta = (AssetType = "Mesh", EmptyLabel = "Primitive mesh"), Getter = GetMeshPath, Setter = SetMeshPath)
         Core::FString mMeshPath{};
 
+        /** @brief 충돌 활성화되어 있는지 나타냅니다. */
         UPROPERTY(Edit, Serialize, Name = "CollisionEnabled", Getter = IsCollisionEnabled, Setter = SetCollisionEnabled)
         bool mCollisionEnabled{true};
 
@@ -137,6 +142,7 @@ namespace Engine {
          */
         CoreUObject::TObjectRef<Asset::UStaticMesh> mStaticMesh{};
 
+        /** @brief 여러 사용자가 수명을 공유하는 프리미티브 바디 설정 리소스입니다. */
         mutable std::shared_ptr<const PhysicsRuntime::UBodySetup> mPrimitiveBodySetup{};
     };
 

@@ -78,6 +78,13 @@ namespace Renderer {
         bool Draw(ID3D11DeviceContext* Context, const Engine::FDrawText& Text, const Engine::FSceneView& View);
 
 		// 뷰포트 크기만으로 화면 공간 텍스트를 그리는 함수
+		/**
+		 * @brief 화면 공간을 그립니다.
+		 * @param Context 처리에 사용할 컨텍스트입니다.
+		 * @param Text 처리에 사용할 텍스트입니다.
+		 * @param ViewportSize 처리에 사용할 뷰포트 크기입니다.
+		 * @return 요청한 작업을 처리했으면 true입니다.
+		 */
 		bool DrawScreenSpace(ID3D11DeviceContext* Context, const Engine::FDrawText& Text, const FVector2& ViewportSize);
 
         /**
@@ -97,6 +104,13 @@ namespace Renderer {
 
     private:
 		// 정점 업로드와 드로우 호출을 공통 처리
+		/**
+		 * @brief 텍스트를 제출합니다.
+		 * @param Context 처리에 사용할 컨텍스트입니다.
+		 * @param Text 처리에 사용할 텍스트입니다.
+		 * @param Constants 처리에 사용할 상수 목록입니다.
+		 * @return 요청한 작업을 처리했으면 true입니다.
+		 */
 		bool SubmitText(ID3D11DeviceContext* Context, const Core::FString& Text, const FTextConstants& Constants);
 
         /**

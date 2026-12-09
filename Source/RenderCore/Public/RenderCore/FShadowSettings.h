@@ -59,8 +59,11 @@ namespace RenderCore {
          */
         Uint32 mCascadeOverride{};
 
+        /** @brief 캐스케이드 그림자 맵 깊이 바이어스입니다. */
         float mCSMDepthBias{10.0f};
+        /** @brief 캐스케이드 그림자 맵 경사 스케일 깊이 바이어스입니다. */
         float mCSMSlopeScaleDepthBias{3.0f};
+        /** @brief 캐스케이드 그림자 맵 수신자 바이어스입니다. */
         float mCSMReceiverBias{0.9f};
 
         /**

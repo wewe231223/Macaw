@@ -8,6 +8,11 @@
 #include "PhysicsRuntime/FClothingSimulationNv.h"
 #include "Core/Log/Log.h"
 
+/**
+ * @class nv::cloth::PxAssertHandler
+ * @brief NvCloth가 단언 실패 조건과 소스 위치를 전달하는 콜백 인터페이스입니다.
+ */
+
 #include <NvCloth/Callbacks.h>
 #include <NvCloth/Factory.h>
 #include <NvClothExt/ClothMeshQuadifier.h>
@@ -18,6 +23,7 @@ namespace PhysicsRuntime {
      * @brief NvCloth 콜백 구현과 로그 범주입니다.
      */
     namespace {
+        /** @brief 클로딩 시스템 런타임 모듈 Nv에서 사용하는 로컬 로그 카테고리입니다. */
         DEFINE_LOG_CATEGORY_STATIC(LogCloth, Log, All);
 
         /**

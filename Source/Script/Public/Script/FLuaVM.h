@@ -26,6 +26,7 @@ namespace Script {
         Overlap, ///< 겹침 시작 콜백입니다.
         EndOverlap, ///< 겹침 종료 콜백입니다.
         Hit, ///< 물리 적중 콜백입니다.
+        /** @brief 애니메이션 노티파이 이름을 Lua 스크립트에 전달하는 콜백입니다. */
         AnimNotify,
         Count ///< 콜백 배열의 슬롯 수입니다.
     };

@@ -234,9 +234,11 @@ namespace CoreUObject {
 
     namespace ObjectHandlePrivate {
 
+        /** @brief 객체 참조를 키로 사용하는 컨테이너의 해시 타입을 선택합니다. */
         template <typename T>
         struct TObjectHashType<CoreUObject::TObjectRef<T>> {
         public:
+            /** @brief 객체 해시 타입에서 사용하는 타입 별칭입니다. */
             using Type = CoreUObject::TObjectRefHash<T>;
         };
 

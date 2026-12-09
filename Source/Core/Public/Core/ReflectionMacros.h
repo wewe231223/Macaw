@@ -53,16 +53,19 @@ namespace CoreUObject {
 
 /**
  * @brief 다음 class 또는 struct 정의를 리플렉션 구조체로 표시합니다.
+ * @param ... 추가로 전달할 인수입니다.
  */
 #define USTRUCT(...)
 
 /**
  * @brief 다음 열거형을 표시합니다. 네임스페이스 범위에 있어야 합니다.
+ * @param ... 추가로 전달할 인수입니다.
  */
 #define UENUM(...)
 
 /**
  * @brief UENUM 값의 지정자입니다. Hidden 값은 리플렉션에서 빠집니다.
+ * @param ... 추가로 전달할 인수입니다.
  */
 #define UMETA(...)
 
@@ -99,5 +102,6 @@ namespace CoreUObject {
  * @brief 헤더 툴이 generated.h에 만든 리플렉션 선언으로 바뀝니다. UCLASS 또는 USTRUCT 본문의 맨 앞에 둡니다.
  * 펼친 뒤의 접근 수준은 class면 private, struct면 public입니다.
  * 헤더의 마지막 include 지시문은 자기 이름에 .generated.h를 붙인 헤더여야 합니다.
+ * @param ... 추가로 전달할 인수입니다.
  */
 #define GENERATED_BODY(...) MACAW_GENERATED_BODY_COMBINE(CURRENT_FILE_ID, _, __LINE__, _GENERATED_BODY)

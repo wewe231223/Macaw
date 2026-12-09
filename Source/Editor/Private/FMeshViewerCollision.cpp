@@ -26,11 +26,16 @@
 
 namespace Editor {
 
+    /** @brief 메시 뷰어 충돌 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
+        /** @brief 메시 뷰어 충돌에서 사용하는 형상 없음 상수입니다. */
         constexpr Uint32 ShapeNone{0};
+        /** @brief 메시 뷰어 충돌에서 사용하는 형상 구 상수입니다. */
         constexpr Uint32 ShapeSphere{1};
+        /** @brief 메시 뷰어 충돌에서 사용하는 형상 상자 상수입니다. */
         constexpr Uint32 ShapeBox{2};
+        /** @brief 메시 뷰어 충돌에서 사용하는 형상 캡슐 상수입니다. */
         constexpr Uint32 ShapeCapsule{3};
 
         /**

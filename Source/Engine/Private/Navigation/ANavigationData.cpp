@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 경로 탐색과 내비게이션 데이터 갱신의 공통 액터 인터페이스를 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Navigation/ANavigationData.h"
 
 #include "Engine/Navigation/UNavigationSystem.h"

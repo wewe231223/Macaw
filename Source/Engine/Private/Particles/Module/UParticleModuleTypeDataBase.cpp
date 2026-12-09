@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 스프라이트 이외의 이미터 렌더링 유형에서 사용하는 공통 타입 데이터입니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleTypeDataBase.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"
 

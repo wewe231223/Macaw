@@ -89,6 +89,8 @@ namespace Renderer {
          * @param[out] Commands 정렬된 드로 목록을 받습니다.
          * @param[out] Primitives 드로 목록에 포함된 프리미티브 수를 받습니다.
          * @return 패스에 필요한 기본 파이프라인을 준비하면 true입니다.
+         * @param LandscapeLods 처리에 사용할 지형 LOD 목록입니다.
+         * @param DirectionalShadowCull 처리에 사용할 방향광 그림자 컬링입니다.
          */
         bool BuildCommands(const Renderer::FScene& Scene, const Engine::FSceneViewFamily& Family, const FMatrix& ViewProjection, const FLandscapeViewLods* LandscapeLods, const FDirectionalShadowCull* DirectionalShadowCull, Core::TArray<Renderer::FMeshDrawCommand>& Commands, Uint32& Primitives);
 
@@ -115,9 +117,18 @@ namespace Renderer {
          * @param[in] Mesh GPU 자원이 준비된 정적 메시입니다.
          * @param[in] Family 표시 모드를 가진 현재 뷰 요청입니다.
          * @param[in,out] Commands 드로 명령을 추가할 목록입니다.
+         * @param ParticleBatch 처리에 사용할 파티클 배치입니다.
          */
         virtual void AddCommands(const Renderer::FScenePrimitive& Primitive, Asset::UStaticMesh& Mesh, const Engine::FSceneViewFamily& Family, Core::TArray<Renderer::FMeshDrawCommand>& Commands, const Engine::FParticleMeshBatch* ParticleBatch) = 0;
 
+        /**
+         * @brief 머티리얼을 해석합니다.
+         * @param Primitive 처리에 사용할 프리미티브입니다.
+         * @param MaterialIndex 처리에 사용할 머티리얼 인덱스입니다.
+         * @param Default 처리에 사용할 기본입니다.
+         * @param ParticleBatch 처리에 사용할 파티클 배치입니다.
+         * @return 머티리얼의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         static Asset::UMaterial* ResolveMaterial(const Renderer::FScenePrimitive& Primitive, Index_t MaterialIndex, Asset::UMaterial* Default, const Engine::FParticleMeshBatch* ParticleBatch);
 
         /**
@@ -129,6 +140,14 @@ namespace Renderer {
         static Index_t GetClothAssetIndex(const Renderer::FScenePrimitive& Primitive, Index_t SubMeshIndex);
 
     private:
+        /**
+         * @brief 파티클 명령 목록을 추가합니다.
+         * @param Primitive 처리에 사용할 프리미티브입니다.
+         * @param Family 처리에 사용할 Family입니다.
+         * @param ViewProjection 처리에 사용할 뷰 투영입니다.
+         * @param Commands 처리에 사용할 명령 목록입니다.
+         * @param Primitives 처리에 사용할 프리미티브 목록입니다.
+         */
         void AddParticleCommands(const Renderer::FScenePrimitive& Primitive, const Engine::FSceneViewFamily& Family, const FMatrix& ViewProjection, Core::TArray<Renderer::FMeshDrawCommand>& Commands, Uint32& Primitives);
 
     protected:

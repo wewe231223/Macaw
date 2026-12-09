@@ -40,6 +40,7 @@ namespace Editor {
          * @param InheritedLabel 상속 경로의 출처 설명입니다.
          * @param ShowLabel 선택기 앞에 위젯 이름을 표시할지 여부입니다.
          * @return 선택 또는 드롭으로 경로를 바꾸면 true입니다.
+         * @param IncludeMaterialInstances 머티리얼 인스턴스 목록을 포함할지 지정합니다.
          */
         bool Draw(Editor::FEditorAssetCatalog& Catalog, Editor::FAssetThumbnailCache& Thumbnails, const char* Label, Core::FString& Path, Asset::EAssetType Type, const Core::FString& InheritedPath = {}, const char* EmptyLabel = "None", const char* InheritedLabel = "Mesh", bool ShowLabel = true, bool IncludeMaterialInstances = false);
 
@@ -65,6 +66,7 @@ namespace Editor {
          * @param Type 허용 종류입니다.
          * @param EmptyLabel 기본값 선택의 설명입니다.
          * @return 목록에서 값을 선택하면 true입니다.
+         * @param IncludeMaterialInstances 머티리얼 인스턴스 목록을 포함할지 지정합니다.
          */
         bool DrawOptions(Editor::FEditorAssetCatalog& Catalog, Editor::FAssetThumbnailCache& Thumbnails, Core::FString& Path, Asset::EAssetType Type, const char* EmptyLabel, bool IncludeMaterialInstances = false);
 
@@ -74,6 +76,7 @@ namespace Editor {
          * @param Path 교체할 경로입니다.
          * @param Type 허용할 종류입니다.
          * @return 유효한 경로가 전달되면 true입니다.
+         * @param IncludeMaterialInstances 머티리얼 인스턴스 목록을 포함할지 지정합니다.
          */
         static bool AcceptDrop(Editor::FEditorAssetCatalog& Catalog, Core::FString& Path, Asset::EAssetType Type, bool IncludeMaterialInstances = false);
 

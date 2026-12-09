@@ -170,6 +170,11 @@ namespace Core::Math {
      */
     Core::FAngle GetRoll(const FRotator& Rotation);
 
+    /**
+     * @brief 수학의 대상 도 동작을 처리합니다.
+     * @param Angle 처리에 사용할 각도입니다.
+     * @return 대상 Degrees입니다.
+     */
     template <typename T>
     constexpr T ToDegrees(Core::TQuantity<Core::Dim::Angle, T> Angle) {
         return static_cast<T>(static_cast<long double>(Angle.GetBase()) / Core::QuantityUnits::RadiansPerDegree);

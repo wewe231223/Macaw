@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 머티리얼 표현식과 핀 연결을 정의하고 셰이더 생성에 사용할 연산 순서로 변환합니다.
+ * @ingroup Asset
+ */
+
 #include "Asset/MaterialGraph/FMaterialGraph.h"
 #include "Core/GuidHash.h"
 
@@ -10,36 +16,96 @@
 
 using namespace Asset;
 
+/** @brief 머티리얼 그래프 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
+    /** @brief 표현식 의존성을 순회하고 연결 오류를 검사해 셰이더 생성용 프로그램을 만듭니다. */
     class FMaterialGraphBuilder {
     private:
+        /** @brief 그래프 빌드 중 표현식의 출력 연산 인덱스와 순회 상태를 추적합니다. */
         struct FExpressionState {
+            /** @brief 표현식에 접근하는 포인터입니다. */
             const FMaterialExpression* mExpression{};
+            /** @brief 표현식 상태에 사용하는 연산입니다. */
             Uint32 mOperation{};
+            /** @brief 표현식 상태에서 사용하는 출력 목록입니다. */
             Core::TStaticArray<Uint32, 6> mOutputs{};
+            /** @brief 방문 중 여부를 나타냅니다. */
             bool mVisiting{};
         };
 
     public:
+        /**
+         * @brief 전달받은 그래프 정보로 머티리얼 그래프 생성기를 초기화합니다.
+         * @param Graph 처리에 사용할 그래프입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @param ErrorExpression 빌드 오류와 연결할 표현식의 식별자를 돌려받습니다.
+         */
         FMaterialGraphBuilder(const FMaterialGraph& Graph, Core::FString& Error, Uint32& ErrorExpression);
 
     public:
+        /**
+         * @brief 머티리얼 그래프 생성기를 빌드합니다.
+         * @param Program 처리한 프로그램을 기록할 인수입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool Build(FMaterialGraphProgram& Program);
 
     private:
+        /**
+         * @brief 그래프 빌드를 중단할 원인과 문제가 발생한 표현식 ID를 기록합니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         * @param Message 처리에 사용할 메시지입니다.
+         * @return Fail입니다.
+         */
         Uint32 Fail(Uint32 Id, Core::FString Message);
+        /**
+         * @brief 머티리얼 그래프 생성기를 뒤에 추가합니다.
+         * @param Operation 처리에 사용할 연산입니다.
+         * @return 추가입니다.
+         */
         Uint32 Append(const FMaterialGraphOperation& Operation);
+        /**
+         * @brief 생성한 연산 결과에서 사용하는 벡터 성분 수를 조회합니다.
+         * @param Operation 처리에 사용할 연산입니다.
+         * @return 너비입니다.
+         */
         Uint32 Width(Uint32 Operation) const;
+        /**
+         * @brief 머티리얼 그래프 생성기를 해석합니다.
+         * @param Input 현재 처리할 입력입니다.
+         * @return 해석입니다.
+         */
         Uint32 Resolve(const FMaterialExpressionInput& Input);
+        /**
+         * @brief 머티리얼 그래프 생성기에서 계산하거나 보관한 방문을 반환합니다.
+         * @param State 처리한 상태를 기록할 인수입니다.
+         * @return 방문입니다.
+         */
         Uint32 Visit(FExpressionState& State);
+        /**
+         * @brief 머티리얼 그래프 생성기를 생성합니다.
+         * @param Expression 처리에 사용할 표현식입니다.
+         * @return 생성입니다.
+         */
         Uint32 Emit(const FMaterialExpression& Expression);
+        /**
+         * @brief 머티리얼 그래프 생성기에서 계산하거나 보관한 머티리얼 입력을 반환합니다.
+         * @param Input 현재 처리할 입력입니다.
+         * @param Default 처리에 사용할 기본입니다.
+         * @return 머티리얼 입력입니다.
+         */
         Uint32 MaterialInput(const FMaterialExpressionInput& Input, float Default);
 
     private:
+        /** @brief 상태 목록 항목을 키로 조회하는 매핑입니다. */
         Core::TMap<Uint32, FExpressionState> mStates{};
+        /** @brief 프로그램입니다. */
         FMaterialGraphProgram mProgram{};
+        /** @brief 머티리얼 그래프 생성기에 사용하는 그래프입니다. */
         const FMaterialGraph& mGraph;
+        /** @brief 머티리얼 그래프 생성기에 사용하는 오류 문자열입니다. */
         Core::FString& mError;
+        /** @brief 오류 표현식입니다. */
         Uint32& mErrorExpression;
     };
 

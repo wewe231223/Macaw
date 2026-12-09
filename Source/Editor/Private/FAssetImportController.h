@@ -28,14 +28,21 @@ namespace Editor {
     class FAssetImportController {
 
     private:
+        /** @brief 일괄 임포트 요청의 파일 하나와 처리 정보를 담습니다. */
         struct FImportFile {
+            /** @brief 임포트 파일에 사용하는 소스입니다. */
             std::filesystem::path mSource{};
+            /** @brief 디렉터리입니다. */
             std::filesystem::path mDirectory{};
         };
 
+        /** @brief 함께 처리할 임포트 파일과 일괄 작업의 상태를 담습니다. */
         struct FImportBatch {
+            /** @brief 디렉터리입니다. */
             std::filesystem::path mDirectory{};
+            /** @brief 임포트 배치에서 사용하는 파일 목록입니다. */
             Core::TArray<FImportFile> mFiles{};
+            /** @brief 임포트 배치에 사용하는 Failures 문자열입니다. */
             Core::FString mFailures{};
         };
 
@@ -72,6 +79,7 @@ namespace Editor {
 
         /**
          * @brief 파일 선택 대화상자를 열어 에셋 가져오기를 요청합니다.
+         * @param Folder 폴더 여부를 지정합니다.
          */
         void ImportAsset(bool Folder = false);
 
@@ -106,8 +114,24 @@ namespace Editor {
         void RegisterContentDropTarget(const std::filesystem::path& Directory, const FVector4& Bounds);
 
     private:
+        /**
+         * @brief 임포트 파일 목록을 수집합니다.
+         * @param Batch 처리에 사용할 배치입니다.
+         * @param Source 처리에 사용할 소스입니다.
+         */
         void CollectImportFiles(FImportBatch& Batch, const std::filesystem::path& Source);
+        /**
+         * @brief 임포트 Failure를 추가합니다.
+         * @param Batch 처리에 사용할 배치입니다.
+         * @param Source 처리에 사용할 소스입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         */
         void AddImportFailure(FImportBatch& Batch, const std::filesystem::path& Source, const Core::FString& Error);
+        /**
+         * @brief 파일 목록을 가져옵니다.
+         * @param Batch 처리에 사용할 배치입니다.
+         * @param Option 처리에 사용할 Option입니다.
+         */
         void ImportFiles(FImportBatch Batch, const Asset::FAssetImportOption& Option);
 
     private:
@@ -141,6 +165,7 @@ namespace Editor {
          */
         Core::TArray<std::filesystem::path> mDropDirectories{};
 
+        /** @brief 에셋 임포트 컨트롤러에서 사용하는 대기 중인 임포트 목록입니다. */
         Core::TArray<FImportBatch> mPendingImports{};
 
         /**

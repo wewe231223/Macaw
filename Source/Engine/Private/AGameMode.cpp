@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 게임 규칙과 플레이어 컨트롤러, 폰 및 HUD의 생성 흐름을 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/AGameMode.h"
 #include "CoreUObject/Reflection/Cast.h"
 #include "CoreUObject/Reflection/FReflectionRegistry.h"
@@ -13,7 +19,14 @@
 
 namespace Engine {
 
+	/** @brief 게임 모드 구현에서만 사용하는 보조 선언을 묶습니다. */
 	namespace {
+		/**
+		 * @brief 액터 클래스 기준 이름을 찾습니다.
+		 * @param ClassName 처리에 사용할 클래스 이름입니다.
+		 * @param ExpectedBase 처리에 사용할 Expected 기준입니다.
+		 * @return 액터 클래스 기준 이름의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+		 */
 		const CoreUObject::UClass* FindActorClassByName(const Core::FString& ClassName, const CoreUObject::UClass* ExpectedBase) {
 			if (ClassName.empty() || ExpectedBase == nullptr) {
 				return nullptr;

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 자식 위젯을 소유하고 레이아웃과 그리기를 전달합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UPanelWidget.h"
 
 #include <algorithm>

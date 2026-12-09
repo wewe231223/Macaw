@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 게임 UI 위젯의 레이아웃, 가시성 및 입력 인터페이스를 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UWidget.h"
 
 #include <algorithm>

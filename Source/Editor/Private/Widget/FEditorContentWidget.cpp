@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 등록된 그리기 콜백을 에디터 위젯 콘텐츠로 실행합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorContentWidget.h"
 
 #include <utility>

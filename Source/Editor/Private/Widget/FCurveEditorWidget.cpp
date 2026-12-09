@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 커브와 키를 표시하고 시간 및 값 편집 입력을 처리합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FCurveEditorWidget.h"
 
 #include "EditorStyle.h"
@@ -12,12 +18,24 @@
 
 using namespace Editor;
 
+/** @brief 커브 에디터 위젯 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
 
+    /**
+     * @brief 시간을 범위 안으로 제한합니다.
+     * @param Time 처리에 사용할 시간입니다.
+     * @param Options 처리에 사용할 Options입니다.
+     * @return 제한 시간입니다.
+     */
     float ClampTime(float Time, const FCurveEditorWidget::FOptions& Options) {
         return std::max(Time, Options.mMinimumTime.value_or(std::numeric_limits<float>::lowest()));
     }
 
+    /**
+     * @brief 커브 범위를 반환합니다.
+     * @param Keys 작업 대상 키 목록입니다.
+     * @return 커브 범위입니다.
+     */
     FVector4 GetCurveRange(const Core::TArray<Engine::FFloatCurveKey>& Keys) {
         FVector4 Range{0.0f, 1.0f, 0.0f, 1.0f};
 

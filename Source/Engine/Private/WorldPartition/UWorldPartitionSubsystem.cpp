@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 스트리밍 소스 주변 셀의 로딩, 활성화 및 언로딩을 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/WorldPartition/UWorldPartitionSubsystem.h"
 #include "Asset/FAssetManager.h"
 #include "Asset/USkeletalMesh.h"
@@ -24,9 +30,16 @@
 
 namespace Engine {
 
+	/** @brief 월드 파티션 서브시스템 구현에서만 사용하는 보조 선언을 묶습니다. */
 	namespace {
+		/** @brief 월드 파티션 서브시스템에서 사용하는 로컬 로그 카테고리입니다. */
 		DEFINE_LOG_CATEGORY_STATIC(LogWorldPartition, Log, All);
 
+		/**
+		 * @brief 월드 파티션 서브시스템의 상태 Rank 동작을 처리합니다.
+		 * @param State 작업에서 참고할 상태입니다.
+		 * @return 상태 Rank입니다.
+		 */
 		Int32 StateRank(Engine::EWorldPartitionCellState State) {
 			if (State == Engine::EWorldPartitionCellState::Activated) {
 				return 2;

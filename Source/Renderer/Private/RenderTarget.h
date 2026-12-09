@@ -25,7 +25,9 @@ namespace Renderer {
     public:
         /** @brief 절반 해상도의 전경·배경 분리 및 블러 결과 텍스처입니다. */
         struct FDepthOfFieldTargets {
+            /** @brief 깊이 의 필드 대상 목록에서 사용하는 Separated 목록입니다. */
             Core::TStaticArray<std::unique_ptr<Asset::UTexture2D>, 2> mSeparated{};
+            /** @brief 깊이 의 필드 대상 목록에서 사용하는 Blurred 목록입니다. */
             Core::TStaticArray<std::unique_ptr<Asset::UTexture2D>, 2> mBlurred{};
             /** @brief 절반 해상도 텍셀의 전경·배경 착란원 반경(절반 해상도 텍셀 단위)을 RG에 저장합니다. */
             std::unique_ptr<Asset::UTexture2D> mCircleOfConfusion{};
@@ -33,6 +35,7 @@ namespace Renderer {
 
         /**
          * @brief FDXRenderTarget의 초기 상태와 전달받은 의존성을 구성합니다.
+         * @param ForwardShading 앞 셰이딩 여부를 지정합니다.
          */
         explicit FDXRenderTarget(bool ForwardShading = false);
 
@@ -132,7 +135,9 @@ namespace Renderer {
          */
         Asset::UTexture2D* GetSceneDepth() const;
 
-        /** @brief 현재 뷰포트 크기의 DOF 텍스처를 필요할 때 생성합니다. */
+        /** @brief 현재 뷰포트 크기의 DOF 텍스처를 필요할 때 생성합니다.
+         * @return 준비 깊이 의 필드 대상 목록의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         const FDepthOfFieldTargets* PrepareDepthOfFieldTargets();
 
         /**
@@ -155,6 +160,7 @@ namespace Renderer {
          * @brief UI 샘플링에 사용할 셰이더 리소스 뷰입니다.
          */
         std::unique_ptr<Asset::UTexture2D> mColor{};
+        /** @brief 앞 셰이딩 여부를 나타냅니다. */
         const bool mForwardShading{};
 
         /**
@@ -167,6 +173,7 @@ namespace Renderer {
          */
         std::unique_ptr<Asset::UTexture2D> mPostProcessColor{};
 
+        /** @brief DX 렌더 타깃에서 수명을 관리하는 깊이 의 필드 대상 목록 객체입니다. */
         std::unique_ptr<FDepthOfFieldTargets> mDepthOfFieldTargets{};
 
         /**

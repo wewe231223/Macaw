@@ -205,6 +205,7 @@ namespace RenderCore {
          */
         static RenderCore::UShader* FindBuiltin(const Core::FString& SourcePath);
 
+        /** @brief 내장 목록을 해제합니다. */
         static void ReleaseBuiltins();
 
     private:

@@ -85,6 +85,12 @@ namespace Renderer {
             return static_cast<Uint32>(Preset) < Engine::ShadowBiasPresetCount ? Preset : Engine::DefaultShadowBiasPreset;
         }
 
+        /**
+         * @brief 그림자 리소스 목록에서 계산하거나 보관한 양자화 바이어스 프리셋을 반환합니다.
+         * @param Bias 처리에 사용할 바이어스입니다.
+         * @param Step 처리에 사용할 단계입니다.
+         * @return 양자화 바이어스 프리셋입니다.
+         */
         Engine::EShadowBiasPreset QuantizeBiasPreset(float Bias, float Step) {
             if (!std::isfinite(Bias)) {
                 return Engine::DefaultShadowBiasPreset;
@@ -96,6 +102,12 @@ namespace Renderer {
             return static_cast<Engine::EShadowBiasPreset>(Level);
         }
 
+        /**
+         * @brief 깊이 바이어스 프리셋을 선택합니다.
+         * @param Map 처리에 사용할 맵입니다.
+         * @param Resolution 처리에 사용할 해상도입니다.
+         * @return Select 깊이 바이어스 프리셋입니다.
+         */
         Engine::EShadowBiasPreset SelectDepthBiasPreset(const Renderer::FGpuShadow& Map, Uint32 Resolution) {
             constexpr float DepthUnits{static_cast<float>((1u << 24) - 1u)};
             constexpr float MinimumOffset{(0.25_mm).GetBase()};
@@ -119,6 +131,12 @@ namespace Renderer {
             return QuantizeBiasPreset(WorldOffset * DepthScale * DepthUnits, static_cast<float>(Engine::ShadowDepthBiasStep));
         }
 
+        /**
+         * @brief 경사 바이어스 프리셋을 선택합니다.
+         * @param Map 처리에 사용할 맵입니다.
+         * @param Settings 처리에 사용할 설정입니다.
+         * @return Select 경사 바이어스 프리셋입니다.
+         */
         Engine::EShadowBiasPreset SelectSlopeBiasPreset(const Renderer::FGpuShadow& Map, const RenderCore::FShadowSettings& Settings) {
             float FilterRadius{};
 
@@ -132,6 +150,15 @@ namespace Renderer {
             return QuantizeBiasPreset(0.5f + FilterRadius, Engine::ShadowSlopeBiasStep);
         }
 
+        /**
+         * @brief 캐스케이드 분할을 반환합니다.
+         * @param NearDistance 처리에 사용할 근거리 거리입니다.
+         * @param FarDistance 처리에 사용할 원거리 거리입니다.
+         * @param Exponent 처리에 사용할 Exponent입니다.
+         * @param Split 처리에 사용할 분할입니다.
+         * @param Count 처리에 사용할 개수입니다.
+         * @return 캐스케이드 분할입니다.
+         */
         float GetCascadeSplit(float NearDistance, float FarDistance, float Exponent, Uint32 Split, Uint32 Count) {
             if (Split == 0) {
                 return NearDistance;
@@ -157,6 +184,13 @@ namespace Renderer {
             return std::lerp(NearDistance, FarDistance, Accumulated / Total);
         }
 
+        /**
+         * @brief 캐스케이드 모서리 목록을 반환합니다.
+         * @param View 처리에 사용할 뷰입니다.
+         * @param NearDistance 처리에 사용할 근거리 거리입니다.
+         * @param FarDistance 처리에 사용할 원거리 거리입니다.
+         * @return 캐스케이드 모서리 목록입니다.
+         */
         Core::TStaticArray<FVector, 8> GetCascadeCorners(const Engine::FSceneView& View, float NearDistance, float FarDistance) {
             const FVector Right{View.mView(0, 0), View.mView(1, 0), View.mView(2, 0)};
             const FVector Up{View.mView(0, 1), View.mView(1, 1), View.mView(2, 1)};
@@ -176,6 +210,15 @@ namespace Renderer {
             return Corners;
         }
 
+        /**
+         * @brief 방향광 Caster 볼륨을 구성합니다.
+         * @param View 처리에 사용할 뷰입니다.
+         * @param Corners 처리에 사용할 모서리 목록입니다.
+         * @param Direction 처리에 사용할 방향입니다.
+         * @param MinimumLightDepth 처리에 사용할 최소 조명 깊이입니다.
+         * @param FarCascade 원거리 캐스케이드 여부를 지정합니다.
+         * @return 방향광 Caster 볼륨입니다.
+         */
         FDirectionalShadowCull MakeDirectionalCasterVolume(const Engine::FSceneView& View, const Core::TStaticArray<FVector, 8>& Corners, const FVector& Direction, float MinimumLightDepth, bool FarCascade) {
             constexpr Core::TStaticArray<Core::TStaticArray<Index_t, 3>, 6> Faces{{{0, 1, 2}, {4, 5, 6}, {0, 2, 4}, {1, 3, 5}, {0, 1, 4}, {2, 3, 6}}};
             constexpr Core::TStaticArray<Core::TStaticArray<Index_t, 2>, 12> Edges{{{0, 1}, {1, 3}, {3, 2}, {2, 0}, {4, 5}, {5, 7}, {7, 6}, {6, 4}, {0, 4}, {1, 5}, {2, 6}, {3, 7}}};
@@ -222,6 +265,19 @@ namespace Renderer {
             return Cull;
         }
 
+        /**
+         * @brief 그림자 리소스 목록의 설정 방향광 캐스케이드 동작을 처리합니다.
+         * @param View 처리에 사용할 뷰입니다.
+         * @param Light 처리에 사용할 조명입니다.
+         * @param Settings 처리에 사용할 설정입니다.
+         * @param NearDistance 처리에 사용할 근거리 거리입니다.
+         * @param FarDistance 처리에 사용할 원거리 거리입니다.
+         * @param Resolution 처리에 사용할 해상도입니다.
+         * @param FarCascade 원거리 캐스케이드 여부를 지정합니다.
+         * @param Map 처리한 맵을 기록할 인수입니다.
+         * @param Cull 처리한 컬링을 기록할 인수입니다.
+         * @param DepthConstants 처리한 깊이 상수 목록을 기록할 인수입니다.
+         */
         void SetupDirectionalCascade(const Engine::FSceneView& View, const Engine::FLightSceneProxy& Light, const RenderCore::FShadowSettings& Settings, float NearDistance, float FarDistance, Uint32 Resolution, bool FarCascade, FGpuShadow& Map, FDirectionalShadowCull& Cull, Core::TStaticArray<FVector4, 2>& DepthConstants) {
             const FVector Direction{Light.mDirection.Normalized()};
             const FVector Forward{View.mForward.Normalized()};

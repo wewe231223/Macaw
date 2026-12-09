@@ -91,6 +91,11 @@ namespace RenderCore {
          * @return 검사 조건을 만족하면 true, 그렇지 않으면 false입니다.
          */
         bool HasChanges(const RenderCore::UShader& Shader) const;
+        /**
+         * @brief 소스 Variants를 반환합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @return 소스 Variants입니다.
+         */
         Core::TArray<RenderCore::FShaderDescription> GetSourceVariants(const std::filesystem::path& Path) const;
 
         /**
@@ -100,6 +105,12 @@ namespace RenderCore {
          * @return 요청한 처리를 완료하면 true, 실패하면 false입니다.
          */
         bool ReloadChanged(Core::TArray<CoreUObject::TObjectRef<RenderCore::UShader>>& ChangedShaders, Core::FString& Diagnostics);
+        /**
+         * @brief 셰이더 관리자의 다시 로드 전체 동작을 처리합니다.
+         * @param ChangedShaders 처리에 사용할 변경 사항 셰이더 목록입니다.
+         * @param Diagnostics 처리에 사용할 진단입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ReloadAll(Core::TArray<CoreUObject::TObjectRef<RenderCore::UShader>>& ChangedShaders, Core::FString& Diagnostics);
 
         /**
@@ -114,6 +125,13 @@ namespace RenderCore {
         void SetCacheDirectory(std::filesystem::path Directory);
 
     private:
+        /**
+         * @brief 셰이더 관리자에서 계산하거나 보관한 다시 로드를 반환합니다.
+         * @param ChangedShaders 처리에 사용할 변경 사항 셰이더 목록입니다.
+         * @param Diagnostics 처리에 사용할 진단입니다.
+         * @param ForceCompile Compile를 강제로 적용할지 지정합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool Reload(Core::TArray<CoreUObject::TObjectRef<RenderCore::UShader>>& ChangedShaders, Core::FString& Diagnostics, bool ForceCompile);
 
         /**
@@ -123,6 +141,7 @@ namespace RenderCore {
          * @param[out] LoadedFromCache 컴파일 결과가 디스크 캐시에서 읽힌 것인지 나타냅니다.
          * @param[out] Diagnostics 실패 원인과 컴파일 메시지를 받을 문자열입니다.
          * @return 요청한 처리를 완료하면 true, 실패하면 false입니다.
+         * @param ForceCompile Compile를 강제로 적용할지 지정합니다.
          */
         bool LoadCompilation(const RenderCore::FShaderDescription& Description, RenderCore::FShaderCompilation& Compilation, bool& LoadedFromCache, Core::FString& Diagnostics, bool ForceCompile = false) const;
 

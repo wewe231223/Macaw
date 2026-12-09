@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 빔의 위치와 분할 등 빔 이미터에 필요한 구성 값을 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleTypeDataBeam.h"
 #include "Engine/Particles/FParticleBeamEmitterInstance.h"
 

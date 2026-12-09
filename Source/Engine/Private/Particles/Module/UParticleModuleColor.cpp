@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 파티클이 생성될 때 초기 색상과 불투명도를 정합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleColor.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

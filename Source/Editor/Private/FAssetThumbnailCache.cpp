@@ -48,9 +48,18 @@
 
 using namespace Editor;
 
+/** @brief 에셋 썸네일 캐시 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
+    /** @brief 에셋 썸네일 캐시에서 사용하는 썸네일 크기 상수입니다. */
     constexpr Uint32 ThumbnailSize{256};
 
+    /**
+     * @brief 에셋 썸네일 캐시에서 계산하거나 보관한 인코딩 썸네일을 반환합니다.
+     * @param Capture 처리에 사용할 캡처입니다.
+     * @param Renderer 처리에 사용할 렌더러입니다.
+     * @param Png 처리에 사용할 Png입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool EncodeThumbnail(const Viewer::FViewerCapture& Capture, const RenderCore::IRendererModule& Renderer, DirectX::Blob& Png) {
         auto* View{static_cast<ID3D11ShaderResourceView*>(Capture.GetNativeTexture())};
         auto* Device{static_cast<ID3D11Device*>(Renderer.GetNativeDevice())};
@@ -71,6 +80,12 @@ namespace {
         return SUCCEEDED(DirectX::SaveToWICMemory(*Image.GetImage(0, 0, 0), DirectX::WIC_FLAGS_FORCE_SRGB, GUID_ContainerFormatPng, Png, &GUID_WICPixelFormat24bppBGR));
     }
 
+    /**
+     * @brief 에셋 썸네일 캐시의 파일 시그니처 동작을 처리합니다.
+     * @param Assets 처리에 사용할 에셋 목록입니다.
+     * @param Path 작업 대상 경로입니다.
+     * @return 파일 시그니처입니다.
+     */
     std::size_t FileSignature(Asset::FAssetManager& Assets, const std::filesystem::path& Path) {
         if (Path.empty()) {
             return 0;

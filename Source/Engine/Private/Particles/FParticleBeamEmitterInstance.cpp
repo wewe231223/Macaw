@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 시작점과 끝점 사이를 연결하는 빔 파티클 인스턴스를 갱신합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/FParticleBeamEmitterInstance.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleRenderData.h"
@@ -20,10 +26,16 @@
 
 namespace Engine {
 
+    /** @brief 파티클 빔 이미터 인스턴스 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
         /**
          * @brief 노이즈 점을 빔 축에 수직인 평면으로 펼쳐 경로에 붙입니다.
+         * @param Source 처리에 사용할 소스입니다.
+         * @param Target 처리에 사용할 대상입니다.
+         * @param Noise 처리에 사용할 노이즈입니다.
+         * @param Points 처리에 사용할 점 목록입니다.
+         * @param Path 작업 대상 경로입니다.
          */
         void AppendNoisePath(const FVector& Source, const FVector& Target, const Engine::UParticleModuleBeamNoise& Noise, const Engine::FBeamNoisePoint* Points, Core::TArray<FVector>& Path) {
             const Uint32 Frequency{Noise.GetFrequency()};

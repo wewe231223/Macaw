@@ -66,6 +66,12 @@ namespace Editor {
      */
     namespace {
 
+        /**
+         * @brief Lua 스크립트 슬롯을 그립니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         * @param Path 처리한 경로를 기록할 인수입니다.
+         * @return 호출 중 편집 값이나 상태가 바뀌었으면 true입니다.
+         */
         bool DrawLuaScriptSlot(const Editor::FEditorContext& Context, Core::FString& Path) {
             const auto& Style{ImGui::GetStyle()};
             const Core::FString Name{Path.empty() ? "Drop Lua Script" : Core::FilePath::ToUtf8(Core::FilePath::FromUtf8(Path).filename())};

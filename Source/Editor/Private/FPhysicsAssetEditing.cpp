@@ -28,13 +28,17 @@
 using namespace Core::Literals;
 using namespace Editor::PhysicsAssetEditing;
 
+/** @brief 물리 에셋 편집 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
     /**
      * @brief 새로 추가하는 항목의 기본 크기이며 단위는 m입니다.
      */
     constexpr Core::FLength DefaultSphereRadius{5_cm};
+    /** @brief 물리 에셋 편집에서 사용하는 기본 상자 절반 반크기 상수입니다. */
     constexpr float DefaultBoxHalfExtent{0.05f};
+    /** @brief 물리 에셋 편집에서 사용하는 기본 캡슐 반경 상수입니다. */
     constexpr Core::FLength DefaultCapsuleRadius{4_cm};
+    /** @brief 물리 에셋 편집에서 사용하는 기본 캡슐 길이 상수입니다. */
     constexpr Core::FLength DefaultCapsuleLength{15_cm};
 }
 
@@ -480,6 +484,7 @@ bool Editor::PhysicsAssetEditing::PickBody(PhysicsRuntime::FPhysicsScene& Scene,
     return true;
 }
 
+/** @brief 공개 인터페이스와 분리하여 보관하는 내부 구현 상태입니다. */
 struct Editor::PhysicsAssetEditing::FBodyGrab::FImpl {
     /**
      * @brief 잡고 있는 Dynamic Actor입니다. 비소유이며 물리 장면이 소유합니다.

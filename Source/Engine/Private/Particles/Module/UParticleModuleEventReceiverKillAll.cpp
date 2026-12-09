@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 일치하는 이벤트를 받으면 대상 이미터의 파티클을 제거합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleEventReceiverKillAll.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"
 

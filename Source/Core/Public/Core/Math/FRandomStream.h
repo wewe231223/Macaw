@@ -47,18 +47,24 @@ public:
     /**
      * @brief [Minimum, Maximum) 구간의 실수를 뽑습니다.
      * @return 뽑은 값입니다.
+     * @param Minimum 범위의 하한입니다.
+     * @param Maximum 범위의 상한입니다.
      */
     float FRandRange(float Minimum, float Maximum);
 
     /**
      * @brief 성분마다 따로 뽑은 벡터를 반환합니다.
      * @return 각 성분이 Minimum과 Maximum 사이인 벡터입니다.
+     * @param Minimum 범위의 하한입니다.
+     * @param Maximum 범위의 상한입니다.
      */
     FVector FRandRange(const FVector& Minimum, const FVector& Maximum);
 
     /**
      * @brief [Minimum, Maximum] 구간의 정수를 뽑습니다.
      * @return 뽑은 값입니다.
+     * @param Minimum 범위의 하한입니다.
+     * @param Maximum 범위의 상한입니다.
      */
     Int32 RandRange(Int32 Minimum, Int32 Maximum);
 

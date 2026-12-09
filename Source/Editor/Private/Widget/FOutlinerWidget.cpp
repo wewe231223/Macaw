@@ -33,11 +33,16 @@ namespace Editor {
      * @brief 이 파일에서 사용하는 내부 보조 기능과 상태를 묶습니다.
      */
     namespace {
+        /** @brief 아웃라이너 위젯에서 사용하는 액터 참조의 타입 별칭입니다. */
         using FActorRef = CoreUObject::TObjectRef<Engine::AActor>;
 
+        /** @brief 월드 아웃라이너에 표시할 항목과 계층 정보를 보관합니다. */
         struct FOutlinerRow {
+            /** @brief 아웃라이너 행에 사용하는 액터입니다. */
             FActorRef mActor{};
+            /** @brief Indent입니다. */
             float mIndent{};
+            /** @brief Expansion 식별자입니다. */
             std::optional<ImGuiID> mExpansionId{};
         };
 
@@ -51,6 +56,14 @@ namespace Editor {
             return Filter.PassFilter(Object->GetName().c_str()) || Filter.PassFilter(ObjectRow::GetTypeLabel(Object).c_str());
         }
 
+        /**
+         * @brief 액터 행 목록을 빌드합니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         * @param Actors 처리에 사용할 액터 목록입니다.
+         * @param Filter 처리에 사용할 필터입니다.
+         * @param ExpansionState 처리에 사용할 Expansion 상태입니다.
+         * @return 액터 행 목록입니다.
+         */
         Core::TArray<FOutlinerRow> BuildActorRows(const FEditorContext& Context, const Core::TArray<FActorRef>& Actors, const ImGuiTextFilter& Filter, const ImGuiStorage& ExpansionState) {
             Core::TMap<const Engine::AActor*, const Engine::AActor*> Parents{};
             Core::TArray<Engine::AActor*> ResolvedActors{};

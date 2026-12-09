@@ -16,10 +16,14 @@
 
 namespace RenderCore {
 
+    /** @brief 셰이더 관리자 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
         /**
          * @brief 셰이더의 객체 세대 핸들과 컴파일 변형 키로 변경 추적 키를 생성합니다.
+         * @param Shader 처리에 사용할 셰이더입니다.
+         * @param VariantKey 처리에 사용할 Variant 키입니다.
+         * @return Managed 키입니다.
          */
         Core::FString GetManagedKey(const RenderCore::UShader& Shader, const Core::FString& VariantKey) {
             const auto Handle{Shader.GetHandle()};

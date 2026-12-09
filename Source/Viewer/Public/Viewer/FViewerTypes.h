@@ -68,6 +68,7 @@ namespace Viewer {
 
     private:
 
+        /** @brief 기본 Fixed 단계입니다. */
         static const float mDefaultFixedStep;
 
         /**

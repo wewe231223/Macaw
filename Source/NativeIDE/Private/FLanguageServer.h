@@ -89,6 +89,7 @@ namespace NativeIDE {
          * @brief 서버 프로세스 핸들입니다.
          */
         HANDLE mProcess{};
+        /** @brief 언어 서버에 사용하는 작업입니다. */
         HANDLE mJob{};
 
         /**

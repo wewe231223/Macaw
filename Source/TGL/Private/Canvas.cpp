@@ -42,10 +42,15 @@ namespace {
         bool mMovable{true}; ///< 이 노드의 드래그 이동을 허용하는지 나타냅니다.
     };
 
+    /** @brief 그래프 핀을 가리킬 때 연결 상태를 표시하는 정보를 담습니다. */
     struct FPinHoverVisual {
+        /** @brief 핀 호버 Visual에 사용하는 중심입니다. */
         ImVec2 mCenter{};
+        /** @brief 핀 호버 Visual에 사용하는 반경입니다. */
         float mRadius{};
+        /** @brief 핀 호버 Visual에 사용하는 색상입니다. */
         ImU32 mColor{};
+        /** @brief Diamond 여부를 나타냅니다. */
         bool mDiamond{};
     };
 
@@ -56,6 +61,7 @@ namespace {
         PinId mId{}; ///< 노드에 제출하는 논리 핀 식별자입니다.
         PinKind mKind{}; ///< 핀의 입력 또는 출력 방향입니다.
         std::optional<ImVec2> mCenter{}; ///< 핀 사각형을 제출했을 때 계산한 연결 기준점입니다.
+        /** @brief 호버 Visual입니다. */
         std::optional<FPinHoverVisual> mHoverVisual{};
     };
 
@@ -120,7 +126,9 @@ struct TGL::Canvas::EditorContext {
     std::uintptr_t mNextPin{1}; ///< 다음에 발급할 네이티브 핀 식별자입니다.
     std::map<LinkId, FTransitionRoute> mTransitions{}; ///< 이번 프레임에 그릴 전이의 경로입니다.
     std::unordered_map<std::uintptr_t, FPin> mFramePins{}; ///< 논리 핀의 연결 기준점입니다.
+    /** @brief 포인터아래 핀입니다. */
     PinId mHoveredPin{};
+    /** @brief 링크 대상입니다. */
     PinId mLinkTarget{};
     std::vector<FPin> mNodePins{}; ///< 현재 노드에 제출한 핀 목록입니다.
     std::vector<NodeId> mSubmittedNodes{}; ///< 이번 프레임에 제출한 노드 목록입니다.
@@ -185,6 +193,10 @@ namespace {
         return Found == Current->mLogicalPins.end() ? PinId{} : Found->second;
     }
 
+    /**
+     * @brief 포인터아래 핀을 그립니다.
+     * @param Context 처리에 사용할 컨텍스트입니다.
+     */
     void DrawHoveredPin(const EditorContext& Context) {
         const auto Found{Context.mFramePins.find(Context.mHoveredPin.Get())};
         if (Found == Context.mFramePins.end() || !Found->second.mHoverVisual) {

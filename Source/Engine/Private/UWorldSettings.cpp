@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 월드별 게임 모드와 내비게이션, 스트리밍 및 환경 설정을 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UWorldSettings.h"
 
 #include <algorithm>

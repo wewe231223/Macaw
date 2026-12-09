@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 선택 가능한 항목을 표시하고 변경된 선택을 전달합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorComboWidget.h"
 #include "Editor/Widget/FEditorButtonWidget.h"
 

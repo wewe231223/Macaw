@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 파티클 시스템 에셋의 로딩, 저장 및 캐시를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/ParticleAssets.h"
 #include "Engine/Particles/UParticleSystem.h"
 #include "Asset/FAssetManager.h"

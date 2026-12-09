@@ -22,6 +22,7 @@
 
 using namespace Core::Literals;
 
+/** @brief 물리 에셋 도우미 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
     /**
      * @brief 충돌 모양 한 변의 최소 절반 길이(m)입니다.

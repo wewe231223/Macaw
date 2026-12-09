@@ -65,7 +65,9 @@ namespace Editor {
              * @brief 탭 메뉴에서 표시할 항목 이름입니다.
              */
             Core::FString mLabel{};
+            /** @brief 항목에 사용하는 창 이름 문자열입니다. */
             Core::FString mWindowName{};
+            /** @brief Closable 여부를 나타냅니다. */
             bool mClosable{true};
 
             /**
@@ -238,6 +240,11 @@ namespace Editor {
          * @return 드로어가 아닌 탭이 해당 영역에 있으면 true입니다.
          */
         bool HasRegion(Editor::EEditorDockRegion Region) const;
+        /**
+         * @brief 표시 탭 목록을 반환합니다.
+         * @param Region 처리에 사용할 영역입니다.
+         * @return 표시 탭 목록의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         Core::TArray<const Editor::FEditorTab*> GetVisibleTabs(Editor::EEditorDockRegion Region) const;
 
         /**
@@ -260,6 +267,11 @@ namespace Editor {
          * @brief 등록 시 기록한 기본 탭 표시 상태를 복원합니다.
          */
         void RestoreDefaults();
+        /**
+         * @brief 기본 표시를 설정합니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         * @param Visible 표시 여부를 지정합니다.
+         */
         void SetDefaultVisible(const Core::FString& Id, bool Visible);
 
     private:

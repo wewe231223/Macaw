@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 내비게이션 경로의 웨이포인트 진행과 이동 컴포넌트 입력을 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Component/UPathFollowingComponent.h"
 
 #include "Engine/ACharacter.h"
@@ -14,13 +20,24 @@
 
 namespace Engine {
 
+	/** @brief 경로추종 컴포넌트 구현에서만 사용하는 보조 선언을 묶습니다. */
 	namespace {
+		/** @brief 경로추종 컴포넌트에서 사용하는 모서리 반경 상수입니다. */
 		constexpr float CornerRadius{0.08f};
+		/** @brief 경로추종 컴포넌트에서 사용하는 Acceptance 반경 상수입니다. */
 		constexpr float AcceptanceRadius{0.15f};
+		/** @brief 경로추종 컴포넌트에서 사용하는 높이 Tolerance 상수입니다. */
 		constexpr float HeightTolerance{0.45f};
+		/** @brief 경로추종 컴포넌트에서 사용하는 진행률 거리 상수입니다. */
 		constexpr float ProgressDistance{0.025f};
+		/** @brief 경로추종 컴포넌트에서 사용하는 Blocked 시간 상수입니다. */
 		constexpr float BlockedTime{1.0f};
 
+		/**
+		 * @brief 발 위치를 반환합니다.
+		 * @param Capsule 처리에 사용할 캡슐입니다.
+		 * @return 발 위치입니다.
+		 */
 		FVector GetFeetLocation(const Engine::UCapsuleComponent& Capsule) {
 			return Capsule.GetWorldMatrix().TransformPosition({}) - FVector{0.0f, 0.0f, Capsule.GetScaledCapsuleHalfHeight().GetBase()};
 		}

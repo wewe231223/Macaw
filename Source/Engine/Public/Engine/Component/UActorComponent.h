@@ -136,10 +136,14 @@ namespace Engine {
          */
         void SetEditorTickable(bool EditorTickable);
 
-        /** @brief 이 컴포넌트의 Tick()을 호출하는 기본 Tick 함수의 참조를 반환합니다. */
+        /** @brief 이 컴포넌트의 Tick()을 호출하는 기본 Tick 함수의 참조를 반환합니다.
+         * @return 주 컴포넌트 프레임 갱신에 대한 참조입니다.
+         */
         Engine::FActorComponentTickFunction& GetPrimaryComponentTick();
 
-        /** @brief 컴포넌트의 기본 Tick에 설정된 그룹을 반환합니다. */
+        /** @brief 컴포넌트의 기본 Tick에 설정된 그룹을 반환합니다.
+         * @return 틱 그룹입니다.
+         */
         Engine::ETickingGroup GetTickGroup() const;
 
         /**

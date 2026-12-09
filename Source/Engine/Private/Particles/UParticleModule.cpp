@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 파티클 생성과 갱신에 참여하는 모듈의 공통 인터페이스를 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/UParticleModule.h"
 
 #include "ParticleSerialization.h"

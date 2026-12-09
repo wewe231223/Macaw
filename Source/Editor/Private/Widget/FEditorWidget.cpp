@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 에디터 위젯의 표시와 탭 연결 수명을 관리합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorWidget.h"
 #include "Editor/Panel/FEditorPanel.h"
 

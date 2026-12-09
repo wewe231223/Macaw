@@ -18,13 +18,21 @@
 
 using namespace RenderCore;
 
+/** @brief 셰이더 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
 
+    /** @brief 렌더러가 초기화 중 로드하는 내장 셰이더 리소스를 묶습니다. */
     struct FBuiltinShaders {
+        /** @brief 내장 셰이더 목록에서 수명을 관리하는 Lit 객체입니다. */
         std::unique_ptr<UShader> mLit{};
+        /** @brief 내장 셰이더 목록에서 수명을 관리하는 Unlit 객체입니다. */
         std::unique_ptr<UShader> mUnlit{};
     };
 
+    /**
+     * @brief 내장 셰이더 목록을 반환합니다.
+     * @return 내장 셰이더 목록에 대한 참조입니다.
+     */
     FBuiltinShaders& GetBuiltinShaders() {
         CoreUObject::FObjectRegistry::Get();
         static FBuiltinShaders Shaders{};
@@ -34,6 +42,11 @@ namespace {
 
     /**
      * @brief 고정 GUID와 소스 설정으로 공유 내장 셰이더 객체를 생성합니다.
+     * @param Identity 처리에 사용할 식별정보입니다.
+     * @param Name 작업 대상의 이름입니다.
+     * @param SourcePath 처리에 사용할 소스 경로입니다.
+     * @param Unlit Unlit 여부를 지정합니다.
+     * @return 호출자가 소유권을 받는 내장 객체입니다.
      */
     std::unique_ptr<UShader> CreateBuiltin(const Core::FString& Identity, const Core::FString& Name, const Core::FString& SourcePath, bool Unlit) {
         auto Shader{CoreUObject::NewObject<UShader>()};

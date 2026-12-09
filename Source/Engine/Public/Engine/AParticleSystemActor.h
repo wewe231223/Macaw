@@ -22,13 +22,19 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 파티클 시스템 액터를 기본 초기 상태로 구성합니다. */
         AParticleSystemActor();
 
+        /** @brief 파티클 시스템 액터의 수명을 종료합니다. */
         ~AParticleSystemActor() override;
 
     public:
         bool InitializeDefaultComponents() override;
 
+        /**
+         * @brief 파티클 시스템 컴포넌트를 반환합니다.
+         * @return 파티클 시스템 컴포넌트의 주소입니다.
+         */
         Engine::UParticleSystemComponent* GetParticleSystemComponent() const;
     };
 

@@ -17,6 +17,7 @@ namespace PhysicsRuntime {
     class UBodySetup;
 }
 
+/** @brief 물리 에셋 그리기 관련 타입과 연산을 묶습니다. */
 namespace Editor::PhysicsAssetDrawing {
 
     /**

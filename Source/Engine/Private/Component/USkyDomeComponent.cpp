@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 스카이 돔 렌더링에 필요한 하늘의 색상과 방향 정보를 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Component/USkyDomeComponent.h"
 
 #include "Asset/FAssetManager.h"

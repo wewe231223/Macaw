@@ -138,6 +138,14 @@ public:
      * @return 연산을 적용한 새 값입니다.
      */
     static FMatrix Perspective(float FieldOfView, float Aspect, float NearPlane, float FarPlane);
+    /**
+     * @brief 행렬에서 계산하거나 보관한 원근을 반환합니다.
+     * @param FieldOfView 처리에 사용할 필드 의 뷰입니다.
+     * @param Aspect 처리에 사용할 Aspect입니다.
+     * @param NearPlane 처리에 사용할 근거리 평면입니다.
+     * @param FarPlane 처리에 사용할 원거리 평면입니다.
+     * @return 원근입니다.
+     */
     static FMatrix Perspective(Core::FAngle FieldOfView, float Aspect, Core::FLength NearPlane, Core::FLength FarPlane);
 
     /**
@@ -149,6 +157,14 @@ public:
      * @return 계산하거나 조회한 값입니다.
      */
     static FMatrix Orthographic(float Width, float Height, float NearPlane, float FarPlane);
+    /**
+     * @brief 행렬에서 계산하거나 보관한 직교를 반환합니다.
+     * @param Width 처리에 사용할 너비입니다.
+     * @param Height 처리에 사용할 높이입니다.
+     * @param NearPlane 처리에 사용할 근거리 평면입니다.
+     * @param FarPlane 처리에 사용할 원거리 평면입니다.
+     * @return 직교입니다.
+     */
     static FMatrix Orthographic(Core::FLength Width, Core::FLength Height, Core::FLength NearPlane, Core::FLength FarPlane);
 
     /**

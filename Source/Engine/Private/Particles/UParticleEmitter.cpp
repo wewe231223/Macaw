@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 이미터의 LOD 목록과 런타임 인스턴스 구성 정보를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/UParticleEmitter.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"
@@ -19,18 +25,31 @@
 #include <cmath>
 #include <string>
 
+/** @brief 파티클 이미터에서 사용하는 로컬 로그 카테고리입니다. */
 DEFINE_LOG_CATEGORY_STATIC(LogParticles, Log, All);
 
 namespace Engine {
 
+    /** @brief 파티클 이미터 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
         // Payload마다 16바이트로 올려 FVector Payload가 정렬되도록 합니다.
+        /**
+         * @brief 파티클 이미터의 Align 페이로드 동작을 처리합니다.
+         * @param Bytes 처리에 사용할 바이트입니다.
+         * @return Align 페이로드입니다.
+         */
         Int32 AlignPayload(Uint32 Bytes) {
             return static_cast<Int32>((Bytes + 15u) & ~15u);
         }
 
         // 같은 인덱스의 모듈끼리 같은 Payload 칸을 써도 되는지 봅니다.
+        /**
+         * @brief Same 모듈 슬롯 상태인지 확인합니다.
+         * @param High 처리에 사용할 High입니다.
+         * @param Low 처리에 사용할 Low입니다.
+         * @return Same 모듈 슬롯 조건을 만족하면 true입니다.
+         */
         bool IsSameModuleSlot(const Engine::UParticleModule* High, const Engine::UParticleModule* Low) {
             return High != nullptr && Low != nullptr && High->GetClass() == Low->GetClass() && High->RequiredBytes() == Low->RequiredBytes();
         }

@@ -31,8 +31,15 @@ namespace Engine {
      * @brief 이 구현 파일에서만 사용하는 내부 상태와 보조 함수입니다.
      */
     namespace {
+        /** @brief 월드 직렬화기에서 사용하는 Attachment 목록의 타입 별칭입니다. */
         using FAttachmentList = Core::TArray<std::pair<Engine::USceneComponent*, Core::FGuid>>;
 
+        /**
+         * @brief Attachment를 아카이브에 기록하거나 복원합니다.
+         * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+         * @param Component 처리에 사용할 컴포넌트입니다.
+         * @param Attachments 처리에 사용할 Attachments입니다.
+         */
         void SerializeAttachment(Core::FArchive& Archive, Engine::USceneComponent* Component, FAttachmentList& Attachments) {
             if (Component == nullptr || (Archive.IsLoading() && !Archive.HasField("AttachParent"))) {
                 return;
@@ -54,6 +61,12 @@ namespace Engine {
             }
         }
 
+        /**
+         * @brief Attachments를 복원합니다.
+         * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+         * @param Objects 처리에 사용할 객체 목록입니다.
+         * @param Attachments 처리에 사용할 Attachments입니다.
+         */
         void RestoreAttachments(Core::FArchive& Archive, const CoreUObject::FObjectGuidMap& Objects, const FAttachmentList& Attachments) {
             for (const auto& [Component, Guid] : Attachments) {
                 Core::FGuid ParentGuid{Guid};
@@ -201,6 +214,7 @@ namespace Engine {
          * @param[in,out] Archive 모드에 따라 값을 읽거나 쓸 아카이브입니다.
          * @param[in,out] Actor 컴포넌트를 저장하거나 불러온 컴포넌트를 추가할 액터입니다.
          * @param[in,out] Objects 이 장면에서 읽거나 저장한 객체의 비소유 대응표입니다.
+         * @param Attachments 처리에 사용할 Attachments입니다.
          */
         void SerializeComponents(Core::FArchive& Archive, Engine::AActor* Actor, Core::TMap<Core::FGuid, CoreUObject::UObject*, Core::FGuidHash>* Objects, FAttachmentList& Attachments) {
             Uint32 Count{static_cast<Uint32>(Actor->GetComponents().size())};

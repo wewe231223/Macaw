@@ -23,6 +23,7 @@ namespace Asset {
      * @brief 천 에셋 생성 로그 범주와 내부 함수입니다.
      */
     namespace {
+        /** @brief 클로딩 에셋 팩터리에서 사용하는 로컬 로그 카테고리입니다. */
         DEFINE_LOG_CATEGORY_STATIC(LogClothingAssetFactory, Log, All);
 
         /**

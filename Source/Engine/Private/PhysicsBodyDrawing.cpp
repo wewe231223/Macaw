@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 물리 바디와 충돌 형상을 디버그 렌더링할 선 데이터를 생성합니다.
+ * @ingroup Engine
+ */
+
 #include "Core/Types.h"
 #include "Engine/PhysicsBodyDrawing.h"
 #include "Asset/UTexture2D.h"
@@ -22,11 +28,26 @@
 using namespace Core::Literals;
 
 namespace Engine::PhysicsBodyDrawing {
+    /** @brief 물리 바디 그리기 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
+        /** @brief 정적 색상입니다. */
         const FVector StaticColor{0.35f, 0.6f, 1.0f};
+        /** @brief Kinematic 색상입니다. */
         const FVector KinematicColor{1.0f, 0.65f, 0.15f};
+        /** @brief 동적 색상입니다. */
         const FVector DynamicColor{0.35f, 1.0f, 0.35f};
 
+        /**
+         * @brief 구를 그립니다.
+         * @param Draw 처리에 사용할 그리기입니다.
+         * @param Center 처리에 사용할 중심입니다.
+         * @param Rotation 처리에 사용할 회전입니다.
+         * @param Radius 처리에 사용할 반경입니다.
+         * @param Color 처리에 사용할 색상입니다.
+         * @param DepthTest 깊이 검사 여부를 지정합니다.
+         * @param Thickness 처리에 사용할 두께입니다.
+         * @param Opacity 처리에 사용할 불투명도입니다.
+         */
         void DrawSphere(Engine::FPrimitiveDrawInterface& Draw, const FVector& Center, const FQuat& Rotation, Core::FLength Radius, const FVector& Color, bool DepthTest, float Thickness, float Opacity) {
             const FVector Forward{Rotation.ForwardVector()};
             const FVector Right{Rotation.RightVector()};
@@ -37,6 +58,18 @@ namespace Engine::PhysicsBodyDrawing {
             Draw.DrawArc(Center, Right, Up, Radius, 0_rad, 1_turn, Color, DepthTest, Thickness, Opacity);
         }
 
+        /**
+         * @brief 캡슐을 그립니다.
+         * @param Draw 처리에 사용할 그리기입니다.
+         * @param Center 처리에 사용할 중심입니다.
+         * @param Rotation 처리에 사용할 회전입니다.
+         * @param Radius 처리에 사용할 반경입니다.
+         * @param HalfLength 처리에 사용할 절반 길이입니다.
+         * @param Color 처리에 사용할 색상입니다.
+         * @param DepthTest 깊이 검사 여부를 지정합니다.
+         * @param Thickness 처리에 사용할 두께입니다.
+         * @param Opacity 처리에 사용할 불투명도입니다.
+         */
         void DrawCapsule(Engine::FPrimitiveDrawInterface& Draw, const FVector& Center, const FQuat& Rotation, Core::FLength Radius, Core::FLength HalfLength, const FVector& Color, bool DepthTest, float Thickness, float Opacity) {
             const FVector Forward{Rotation.ForwardVector()};
             const FVector Right{Rotation.RightVector()};
@@ -60,6 +93,14 @@ namespace Engine::PhysicsBodyDrawing {
             Draw.DrawArc(Bottom, Right, -Up, Radius, 0_rad, 0.5_turn, Color, DepthTest, Thickness, Opacity);
         }
 
+        /**
+         * @brief Convex를 그립니다.
+         * @param Draw 처리에 사용할 그리기입니다.
+         * @param Geometry 처리에 사용할 지오메트리입니다.
+         * @param Pose 처리에 사용할 포즈입니다.
+         * @param Color 처리에 사용할 색상입니다.
+         * @param Thickness 처리에 사용할 두께입니다.
+         */
         void DrawConvex(Engine::FPrimitiveDrawInterface& Draw, const physx::PxConvexMeshGeometry& Geometry, const physx::PxTransform& Pose, const FVector& Color, float Thickness) {
             const physx::PxConvexMesh& Mesh{*Geometry.convexMesh};
             const physx::PxVec3* Vertices{Mesh.getVertices()};
@@ -88,6 +129,14 @@ namespace Engine::PhysicsBodyDrawing {
             }
         }
 
+        /**
+         * @brief 높이장을 그립니다.
+         * @param Draw 처리에 사용할 그리기입니다.
+         * @param Geometry 처리에 사용할 지오메트리입니다.
+         * @param Pose 처리에 사용할 포즈입니다.
+         * @param Color 처리에 사용할 색상입니다.
+         * @param Thickness 처리에 사용할 두께입니다.
+         */
         void DrawHeightField(Engine::FPrimitiveDrawInterface& Draw, const physx::PxHeightFieldGeometry& Geometry, const physx::PxTransform& Pose, const FVector& Color, float Thickness) {
             const physx::PxHeightField& HeightField{*Geometry.heightField};
             const physx::PxU32 Rows{HeightField.getNbRows()};
@@ -117,6 +166,12 @@ namespace Engine::PhysicsBodyDrawing {
             }
         }
 
+        /**
+         * @brief 지형 높이장 미리 보기를 그립니다.
+         * @param Draw 처리에 사용할 그리기입니다.
+         * @param Component 처리에 사용할 컴포넌트입니다.
+         * @param Thickness 처리에 사용할 두께입니다.
+         */
         void DrawLandscapeHeightFieldPreview(Engine::FPrimitiveDrawInterface& Draw, const Engine::ULandscapeHeightfieldCollisionComponent& Component, float Thickness) {
             const auto* Tile{Component.GetRenderComponent()};
             const auto* Region{Tile != nullptr ? &Tile->GetHeightmapRegion() : nullptr};
@@ -161,6 +216,14 @@ namespace Engine::PhysicsBodyDrawing {
             }
         }
 
+        /**
+         * @brief 형상을 그립니다.
+         * @param Draw 처리에 사용할 그리기입니다.
+         * @param Shape 처리에 사용할 형상입니다.
+         * @param BodyPose 처리에 사용할 바디 포즈입니다.
+         * @param Color 처리에 사용할 색상입니다.
+         * @param Thickness 처리에 사용할 두께입니다.
+         */
         void DrawShape(Engine::FPrimitiveDrawInterface& Draw, const physx::PxShape& Shape, const physx::PxTransform& BodyPose, const FVector& Color, float Thickness) {
             const physx::PxGeometryHolder Geometry{Shape.getGeometry()};
             const physx::PxTransform Pose{BodyPose * Shape.getLocalPose()};
@@ -197,6 +260,12 @@ namespace Engine::PhysicsBodyDrawing {
             }
         }
 
+        /**
+         * @brief 장면 바디 목록을 그립니다.
+         * @param Draw 처리에 사용할 그리기입니다.
+         * @param Scene 처리에 사용할 장면입니다.
+         * @param Thickness 처리에 사용할 두께입니다.
+         */
         void DrawSceneBodies(Engine::FPrimitiveDrawInterface& Draw, const physx::PxScene& Scene, float Thickness) {
             const physx::PxActorTypeFlags Types{physx::PxActorTypeFlag::eRIGID_STATIC | physx::PxActorTypeFlag::eRIGID_DYNAMIC};
             Core::TArray<physx::PxActor*> Actors{};
@@ -228,6 +297,12 @@ namespace Engine::PhysicsBodyDrawing {
             }
         }
 
+        /**
+         * @brief 컴포넌트 바디 목록을 그립니다.
+         * @param Draw 처리에 사용할 그리기입니다.
+         * @param Component 처리에 사용할 컴포넌트입니다.
+         * @param Thickness 처리에 사용할 두께입니다.
+         */
         void DrawComponentBodies(Engine::FPrimitiveDrawInterface& Draw, const Engine::UPrimitiveComponent& Component, float Thickness) {
             const auto* Mesh{CoreUObject::Cast<Engine::USkeletalMeshComponent>(&Component)};
             const PhysicsRuntime::UPhysicsAsset* Asset{Mesh != nullptr ? Mesh->GetPhysicsAsset() : nullptr};
@@ -261,6 +336,16 @@ namespace Engine::PhysicsBodyDrawing {
         }
     }
 
+    /**
+     * @brief 바디 설정을 그립니다.
+     * @param Draw 처리에 사용할 그리기입니다.
+     * @param Setup 처리에 사용할 설정입니다.
+     * @param Transform 처리에 사용할 변환입니다.
+     * @param Color 처리에 사용할 색상입니다.
+     * @param DepthTest 깊이 검사 여부를 지정합니다.
+     * @param Thickness 처리에 사용할 두께입니다.
+     * @param Opacity 처리에 사용할 불투명도입니다.
+     */
     void DrawBodySetup(Engine::FPrimitiveDrawInterface& Draw, const PhysicsRuntime::UBodySetup& Setup, const FTransform& Transform, const FVector& Color, bool DepthTest, float Thickness, float Opacity) {
         const PhysicsRuntime::FKAggregateGeom& Geometry{Setup.GetAggGeom()};
 
@@ -316,6 +401,12 @@ namespace Engine::PhysicsBodyDrawing {
         }
     }
 
+    /**
+     * @brief 월드 바디 목록을 그립니다.
+     * @param Draw 처리에 사용할 그리기입니다.
+     * @param World 작업을 수행할 월드입니다.
+     * @param Thickness 처리에 사용할 두께입니다.
+     */
     void DrawWorldBodies(Engine::FPrimitiveDrawInterface& Draw, const Engine::UWorld& World, float Thickness) {
         if (const PhysicsRuntime::FPhysicsScene* Physics{World.GetPhysicsScene()}; Physics != nullptr && Physics->GetScene() != nullptr) {
             DrawSceneBodies(Draw, *Physics->GetScene(), Thickness);

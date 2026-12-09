@@ -16,8 +16,10 @@ using namespace Core::Literals;
 
 namespace Engine {
 
+    /** @brief 상자 컴포넌트 구현에서만 사용하는 보조 선언을 묶습니다. */
     namespace {
 
+        /** @brief 상자 컴포넌트에서 사용하는 절반 반크기 상수입니다. */
         constexpr float HalfExtent{(0.5_m).GetBase()};
 
     }

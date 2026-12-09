@@ -18,6 +18,7 @@ namespace Engine {
     class UWorld;
 }
 
+/** @brief 물리 바디 그리기 관련 타입과 연산을 묶습니다. */
 namespace Engine::PhysicsBodyDrawing {
     void DrawBodySetup(Engine::FPrimitiveDrawInterface& Draw, const PhysicsRuntime::UBodySetup& Setup, const FTransform& Transform, const FVector& Color, bool DepthTest, float Thickness, float Opacity = 1.0f);
     void DrawWorldBodies(Engine::FPrimitiveDrawInterface& Draw, const Engine::UWorld& World, float Thickness);

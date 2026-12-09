@@ -37,21 +37,38 @@
 
 using Microsoft::WRL::ComPtr;
 
+/** @brief 텍스처 에디터 툴킷 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
+    /** @brief 텍스처 에디터 툴킷에서 사용하는 최소 Toolbox 너비 입력 글꼴 목록 상수입니다. */
     constexpr float MinimumToolboxWidthInFonts{12.0f};
+    /** @brief 텍스처 에디터 툴킷에서 사용하는 최소 캔버스 너비 입력 글꼴 목록 상수입니다. */
     constexpr float MinimumCanvasWidthInFonts{12.0f};
+    /** @brief 텍스처 에디터 툴킷에서 사용하는 텍스처 레이어 버전 상수입니다. */
     constexpr Uint32 TextureLayerVersion{1};
+    /** @brief 텍스처 에디터 툴킷에서 사용하는 최대 텍스처 레이어 목록 상수입니다. */
     constexpr Uint32 MaximumTextureLayers{64};
+    /** @brief 선택 클립보드 순번입니다. */
     std::optional<DWORD> SelectionClipboardSequence{};
 
+    /** @brief 텍스처 에디터 툴킷에서 사용하는 이미지 타입 목록 상수입니다. */
     constexpr COMDLG_FILTERSPEC ImageTypes[]{
         {L"PNG", L"*.png"}, {L"JPEG", L"*.jpg;*.jpeg"}, {L"Bitmap", L"*.bmp"}, {L"Targa", L"*.tga"}, {L"GIF", L"*.gif"},
         {L"Icon", L"*.ico"}, {L"QOI", L"*.qoi"}, {L"TIFF", L"*.tiff;*.tif"}, {L"DDS", L"*.dds"}
     };
+    /** @brief 텍스처 에디터 툴킷에서 사용하는 이미지 Extensions 상수입니다. */
     constexpr const wchar_t* ImageExtensions[]{L"png", L"jpg", L"bmp", L"tga", L"gif", L"ico", L"qoi", L"tiff", L"dds"};
+    /** @brief 텍스처 에디터 툴킷에서 사용하는 열기 이미지 필터 상수입니다. */
     constexpr auto OpenImageFilter{L"Images and Archives\0*.png;*.jpg;*.jpeg;*.bmp;*.tga;*.gif;*.ico;*.cur;*.qoi;*.svg;*.psd;*.hdr;*.pic;*.pnm;*.ppm;*.pgm;*.tif;*.tiff;*.dds;*.zip\0All files\0*.*\0"};
 
+    /** @brief 텍스처 색상 채널별 표시 정보를 담습니다. */
     struct FChannelBars {
+        /**
+         * @brief Annotation를 그립니다.
+         * @param DrawList 처리에 사용할 그리기목록입니다.
+         * @param Texel 처리에 사용할 텍셀입니다.
+         * @param Transform 처리에 사용할 변환입니다.
+         * @param Value 처리에 사용할 값입니다.
+         */
         void DrawAnnotation(ImDrawList* DrawList, ImVec2 Texel, ImGuiTexInspect::Transform2D Transform, ImVec4 Value);
     };
 
@@ -76,10 +93,22 @@ namespace {
         }
     }
 
+    /**
+     * @brief Floating 텍스처 상태인지 확인합니다.
+     * @param Format 처리에 사용할 형식입니다.
+     * @return Floating 텍스처 조건을 만족하면 true입니다.
+     */
     bool IsFloatingTexture(Asset::ETextureFormat Format) {
         return Format == Asset::ETextureFormat::RGBA16Float || Format == Asset::ETextureFormat::RGBA32Float || Format == Asset::ETextureFormat::R32Float;
     }
 
+    /**
+     * @brief 이미지를 변환합니다.
+     * @param Source 처리에 사용할 소스입니다.
+     * @param Format 처리에 사용할 형식입니다.
+     * @param Result 처리에 사용할 결과입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool ConvertImage(const DirectX::Image& Source, DXGI_FORMAT Format, DirectX::ScratchImage& Result) {
         DirectX::Image Linear{Source};
         Linear.format = DirectX::MakeLinear(Source.format);
@@ -92,6 +121,11 @@ namespace {
         return SUCCEEDED(DirectX::Convert(Linear, Format, DirectX::TEX_FILTER_DEFAULT, DirectX::TEX_THRESHOLD_DEFAULT, Result));
     }
 
+    /**
+     * @brief 텍스처 형식을 반환합니다.
+     * @param Texture 처리에 사용할 텍스처입니다.
+     * @return 텍스처 형식입니다.
+     */
     DXGI_FORMAT GetTextureFormat(const Asset::UTexture2D& Texture) {
         if (auto* View{Texture.GetShaderResourceView()}; View != nullptr) {
             D3D11_SHADER_RESOURCE_VIEW_DESC Description{};
@@ -106,6 +140,13 @@ namespace {
         return DXGI_FORMAT_UNKNOWN;
     }
 
+    /**
+     * @brief 에셋 픽셀 목록을 읽습니다.
+     * @param Renderer 처리에 사용할 렌더러입니다.
+     * @param Texture 처리에 사용할 텍스처입니다.
+     * @param Result 처리에 사용할 결과입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool ReadAssetPixels(RenderCore::IRendererModule& Renderer, const Asset::UTexture2D& Texture, DirectX::ScratchImage& Result) {
         const auto& DDS{Texture.GetDDSData()};
         const auto& Pixels{Texture.GetPixels()};
@@ -125,11 +166,25 @@ namespace {
         return Texture.GetTexture() && SUCCEEDED(DirectX::CaptureTexture(Device, Context, Texture.GetTexture(), Result)) && Result.GetImage(0, 0, 0) != nullptr;
     }
 
+    /**
+     * @brief 에셋 이미지를 읽습니다.
+     * @param Renderer 처리에 사용할 렌더러입니다.
+     * @param Texture 처리에 사용할 텍스처입니다.
+     * @param Format 처리에 사용할 형식입니다.
+     * @param Result 처리에 사용할 결과입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool ReadAssetImage(RenderCore::IRendererModule& Renderer, const Asset::UTexture2D& Texture, DXGI_FORMAT Format, DirectX::ScratchImage& Result) {
         DirectX::ScratchImage Source{};
         return ReadAssetPixels(Renderer, Texture, Source) && ConvertImage(*Source.GetImage(0, 0, 0), Format, Result);
     }
 
+    /**
+     * @brief 에디터 이미지를 읽습니다.
+     * @param Editor 처리에 사용할 에디터입니다.
+     * @param Result 처리에 사용할 결과입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool ReadEditorImage(const ImGui::ImageEditor& Editor, DirectX::ScratchImage& Result) {
         int Width{};
         int Height{};
@@ -158,15 +213,29 @@ namespace {
         return true;
     }
 
+    /**
+     * @brief 클립보드 이미지 크기 상태인지 확인합니다.
+     * @param Width 처리에 사용할 너비입니다.
+     * @param Height 처리에 사용할 높이입니다.
+     * @return 클립보드 이미지 크기 조건을 만족하면 true입니다.
+     */
     bool IsClipboardImageSize(std::size_t Width, std::size_t Height) {
         return Width > 0 && Height > 0 && Width <= D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION && Height <= D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION;
     }
 
+    /**
+     * @brief 텍스처 에디터 툴킷에서 계산하거나 보관한 클립보드 Png 형식을 반환합니다.
+     * @return 클립보드 Png 형식입니다.
+     */
     UINT ClipboardPngFormat() {
         static const UINT Format{RegisterClipboardFormatW(L"PNG")};
         return Format;
     }
 
+    /**
+     * @brief 외부 클립보드 이미지가 있는지 확인합니다.
+     * @return 외부 클립보드 이미지가 있으면 true입니다.
+     */
     bool HasExternalClipboardImage() {
         if (SelectionClipboardSequence == GetClipboardSequenceNumber()) {
             return false;
@@ -175,6 +244,11 @@ namespace {
         return (Png && IsClipboardFormatAvailable(Png)) || IsClipboardFormatAvailable(CF_BITMAP);
     }
 
+    /**
+     * @brief 클립보드 Png를 읽습니다.
+     * @param Result 처리에 사용할 결과입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool ReadClipboardPng(DirectX::ScratchImage& Result) {
         const UINT Format{ClipboardPngFormat()};
         const HGLOBAL Handle{Format ? GetClipboardData(Format) : nullptr};
@@ -195,6 +269,11 @@ namespace {
         return Loaded && ConvertImage(*Decoded.GetImage(0, 0, 0), DXGI_FORMAT_R8G8B8A8_UNORM, Result);
     }
 
+    /**
+     * @brief 클립보드 Bitmap를 읽습니다.
+     * @param Result 처리에 사용할 결과입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool ReadClipboardBitmap(DirectX::ScratchImage& Result) {
         const auto Bitmap{static_cast<HBITMAP>(GetClipboardData(CF_BITMAP))};
         if (!Bitmap) {
@@ -217,6 +296,11 @@ namespace {
         return SUCCEEDED(Converter->CopyPixels(nullptr, Width * 4, static_cast<UINT>(Result.GetPixelsSize()), Result.GetPixels()));
     }
 
+    /**
+     * @brief 클립보드 이미지를 읽습니다.
+     * @param Result 처리에 사용할 결과입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool ReadClipboardImage(DirectX::ScratchImage& Result) {
         if (!OpenClipboard(nullptr)) {
             return false;
@@ -226,6 +310,14 @@ namespace {
         return Loaded;
     }
 
+    /**
+     * @brief 갱신됨 텍스처를 준비합니다.
+     * @param Pixels 처리에 사용할 픽셀 목록입니다.
+     * @param Original 처리에 사용할 원본입니다.
+     * @param Device 처리에 사용할 장치입니다.
+     * @param Updated 처리에 사용할 갱신됨입니다.
+     * @return 호출 중 편집 값이나 상태가 바뀌었으면 true입니다.
+     */
     bool PrepareUpdatedTexture(const DirectX::ScratchImage& Pixels, const Asset::UTexture2D& Original, ID3D11Device* Device, Asset::UTexture2D& Updated) {
         const DXGI_FORMAT Format{GetTextureFormat(Original)};
         const bool Compressed{Original.GetFormat() == Asset::ETextureFormat::BC7};
@@ -297,6 +389,11 @@ namespace {
         return SUCCEEDED(Saved) && Updated.SetDDSData({static_cast<const Uint8*>(DDS.GetBufferPointer()), DDS.GetBufferSize()}, Original.IsSRGB()) && Updated.GetFormat() == Original.GetFormat() && Updated.SetUsage(Original.GetUsage()) && Updated.CreateResources(Device) && GetTextureFormat(Updated) == Format;
     }
 
+    /**
+     * @brief 텍스처 에디터 툴킷의 선택 이미지 동작을 처리합니다.
+     * @param Initial 처리에 사용할 초기입니다.
+     * @return 선택 이미지입니다.
+     */
     std::filesystem::path ChooseImage(const std::filesystem::path& Initial) {
         std::array<wchar_t, 32768> Buffer{};
         OPENFILENAMEW Dialog{};
@@ -310,6 +407,11 @@ namespace {
         return GetOpenFileNameW(&Dialog) ? std::filesystem::path{Buffer.data()} : std::filesystem::path{};
     }
 
+    /**
+     * @brief 텍스처 에디터 툴킷에서 계산하거나 보관한 선택 내보내기를 반환합니다.
+     * @param Initial 처리에 사용할 초기입니다.
+     * @return 선택 내보내기입니다.
+     */
     std::filesystem::path ChooseExport(const std::filesystem::path& Initial) {
         ComPtr<IFileSaveDialog> Dialog{};
         if (FAILED(CoCreateInstance(CLSID_FileSaveDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(Dialog.GetAddressOf())))) {
@@ -343,12 +445,22 @@ namespace {
         return Path;
     }
 
+    /**
+     * @brief Browsable 이미지 상태인지 확인합니다.
+     * @param Path 작업 대상 경로입니다.
+     * @return Browsable 이미지 조건을 만족하면 true입니다.
+     */
     bool IsBrowsableImage(const std::filesystem::path& Path) {
         constexpr std::wstring_view Extensions[]{L".png", L".jpg", L".jpeg", L".bmp", L".tga", L".gif", L".ico", L".cur", L".qoi", L".svg", L".psd", L".hdr", L".pic", L".pnm", L".ppm", L".pgm", L".tif", L".tiff", L".dds"};
         const auto Extension{Core::FilePath::ToLowerExtension(Path)};
         return std::ranges::find(Extensions, Extension) != std::end(Extensions);
     }
 
+    /**
+     * @brief 아카이브 이미지 타입을 반환합니다.
+     * @param Name 작업 대상의 이름입니다.
+     * @return 아카이브 이미지 타입입니다.
+     */
     std::filesystem::path GetArchiveImageType(std::string_view Name) {
         const auto Dot{Name.find_last_of('.')};
         if (Dot == std::string_view::npos || Name.size() - Dot > 6) {
@@ -363,6 +475,12 @@ namespace {
         return std::filesystem::path{L"image"}.concat(Core::FilePath::FromUtf8(Suffix).native());
     }
 
+    /**
+     * @brief 텍스처 에디터 툴킷의 디코딩 이미지 동작을 처리합니다.
+     * @param Path 작업 대상 경로입니다.
+     * @param Image 처리에 사용할 이미지입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool DecodeImage(const std::filesystem::path& Path, DirectX::ScratchImage& Image) {
         const auto Extension{Core::FilePath::ToLowerExtension(Path)};
         if (Extension == L".dds") {
@@ -377,6 +495,13 @@ namespace {
         return SUCCEEDED(DirectX::LoadFromWICFile(Path.c_str(), DirectX::WIC_FLAGS_NONE, nullptr, Image));
     }
 
+    /**
+     * @brief 텍스처 에디터 툴킷의 디코딩 이미지 동작을 처리합니다.
+     * @param Bytes 처리에 사용할 바이트입니다.
+     * @param Type 처리에 사용할 타입입니다.
+     * @param Image 처리에 사용할 이미지입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool DecodeImage(std::span<const Uint8> Bytes, const std::filesystem::path& Type, DirectX::ScratchImage& Image) {
         const auto Extension{Core::FilePath::ToLowerExtension(Type)};
         if (Extension == L".dds") {
@@ -391,6 +516,12 @@ namespace {
         return SUCCEEDED(DirectX::LoadFromWICMemory(Bytes.data(), Bytes.size(), DirectX::WIC_FLAGS_NONE, nullptr, Image));
     }
 
+    /**
+     * @brief 외부 이미지를 읽어 들입니다.
+     * @param Editor 처리에 사용할 에디터입니다.
+     * @param Path 작업 대상 경로입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool LoadExternalImage(ImGui::ImageEditor& Editor, const std::filesystem::path& Path) {
         const auto Extension{Core::FilePath::ToLowerExtension(Path)};
         if (Extension == L".webp") {
@@ -409,8 +540,15 @@ namespace {
         return Editor.LoadPixels(Pixels.GetPixels(), static_cast<int>(Pixels.GetMetadata().width), static_cast<int>(Pixels.GetMetadata().height), 4, Name.c_str());
     }
 
+    /** @brief 텍스처 에디터 툴킷에서 사용하는 Zip Reader의 타입 별칭입니다. */
     using FZipReader = std::unique_ptr<zip_t, decltype(&zip_stream_close)>;
 
+    /**
+     * @brief 아카이브를 읽습니다.
+     * @param Path 작업 대상 경로입니다.
+     * @param Bytes 처리에 사용할 바이트입니다.
+     * @return 아카이브입니다.
+     */
     FZipReader ReadArchive(const std::filesystem::path& Path, Core::TArray<char>& Bytes) {
         std::ifstream File{Path, std::ios::binary | std::ios::ate};
         const auto Size{File.tellg()};
@@ -425,6 +563,12 @@ namespace {
         return {zip_stream_open(Bytes.data(), Bytes.size(), 0, 'r'), zip_stream_close};
     }
 
+    /**
+     * @brief 아카이브 이미지를 읽습니다.
+     * @param Archive 읽기 또는 쓰기 방향과 저장 형식을 결정하는 직렬화 아카이브입니다.
+     * @param Member 처리에 사용할 Member입니다.
+     * @return 아카이브 이미지입니다.
+     */
     Core::TArray<Uint8> ReadArchiveImage(const std::filesystem::path& Archive, const Core::FString& Member) {
         Core::TArray<char> Bytes{};
         auto Zip{ReadArchive(Archive, Bytes)};
@@ -443,6 +587,13 @@ namespace {
         return Entry;
     }
 
+    /**
+     * @brief Archived 이미지를 읽어 들입니다.
+     * @param Editor 처리에 사용할 에디터입니다.
+     * @param Entry 처리에 사용할 항목입니다.
+     * @param Member 처리에 사용할 Member입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool LoadArchivedImage(ImGui::ImageEditor& Editor, std::span<const Uint8> Entry, const Core::FString& Member) {
         const auto Extension{Core::FilePath::ToLowerExtension(GetArchiveImageType(Member))};
         const auto ExtUtf8{Core::FilePath::ToUtf8(Extension)};
@@ -457,19 +608,45 @@ namespace {
 
 using namespace Editor;
 
+/** @brief 편집기에서 픽셀을 읽고 변환할 수 있도록 크기, 형식과 원시 데이터를 묶습니다. */
 struct FTextureEditorToolkit::FNativeImage {
+    /** @brief 네이티브 이미지의 수명을 종료합니다. */
     ~FNativeImage();
 
+    /**
+     * @brief Inspection를 준비합니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool PrepareInspection();
+    /** @brief 표시 범위를 갱신합니다. */
     void UpdateDisplayRange();
+    /**
+     * @brief 픽셀을 기록합니다.
+     * @param Context 처리에 사용할 컨텍스트입니다.
+     * @param X X축 값입니다.
+     * @param Y Y축 값입니다.
+     * @param Value 처리에 사용할 값입니다.
+     */
     void WritePixel(ID3D11DeviceContext& Context, int X, int Y, ImVec4 Value);
+    /**
+     * @brief 픽셀을 읽습니다.
+     * @param X X축 값입니다.
+     * @param Y Y축 값입니다.
+     * @return 픽셀입니다.
+     */
     ImVec4 ReadPixel(int X, int Y) const;
 
+    /** @brief 픽셀 목록입니다. */
     DirectX::ScratchImage mPixels{};
+    /** @brief Decoded입니다. */
     DirectX::ScratchImage mDecoded{};
+    /** @brief 네이티브 이미지에 사용하는 뷰입니다. */
     ComPtr<ID3D11ShaderResourceView> mView{};
+    /** @brief Inspection입니다. */
     ImGuiTexInspect::BufferDesc mInspection{};
+    /** @brief 값 스케일입니다. */
     float mValueScale{1.0f};
+    /** @brief 값 오프셋입니다. */
     float mValueOffset{};
 };
 

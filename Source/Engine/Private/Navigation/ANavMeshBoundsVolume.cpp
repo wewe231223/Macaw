@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 내비게이션 메시를 생성할 월드 영역을 지정합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Navigation/ANavMeshBoundsVolume.h"
 
 #include "Core/Literals/UnitLiterals.h"

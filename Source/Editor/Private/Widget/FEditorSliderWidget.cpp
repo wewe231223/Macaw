@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 슬라이더 범위 안에서 변경한 수치를 연결된 속성에 전달합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorSliderWidget.h"
 
 #include <imgui.h>

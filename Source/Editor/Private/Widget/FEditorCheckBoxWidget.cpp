@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 불리언 속성의 표시와 편집을 연결합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorCheckBoxWidget.h"
 
 #include <imgui.h>

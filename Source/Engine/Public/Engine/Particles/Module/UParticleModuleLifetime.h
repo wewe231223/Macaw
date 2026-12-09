@@ -23,8 +23,10 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 파티클 모듈 수명을 기본 초기 상태로 구성합니다. */
         UParticleModuleLifetime();
 
+        /** @brief 파티클 모듈 수명의 수명을 종료합니다. */
         ~UParticleModuleLifetime() override;
 
     public:
@@ -32,6 +34,10 @@ namespace Engine {
 
         void BakeDistributions() override;
 
+        /**
+         * @brief 수명을 반환합니다.
+         * @return 수명에 대한 참조입니다.
+         */
         Engine::FFloatDistribution& GetLifetime();
 
     private:

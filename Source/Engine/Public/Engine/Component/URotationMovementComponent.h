@@ -63,10 +63,15 @@ namespace Engine {
          */
         bool SetRotationInLocalSpace(bool LocalSpace);
 
-        /** @brief 이동 대상의 원점에서 피벗까지의 로컬 오프셋을 반환합니다. */
+        /** @brief 이동 대상의 원점에서 피벗까지의 로컬 오프셋을 반환합니다.
+         * @return 피벗 Translation에 대한 읽기 전용 참조입니다.
+         */
         const FVector& GetPivotTranslation() const;
 
-        /** @brief 유한한 피벗 오프셋을 설정합니다. 스케일과 관계없이 이동 대상의 회전에 따라 해석합니다. */
+        /** @brief 유한한 피벗 오프셋을 설정합니다. 스케일과 관계없이 이동 대상의 회전에 따라 해석합니다.
+         * @param Translation 처리에 사용할 Translation입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetPivotTranslation(const FVector& Translation);
 
     private:

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 지형 높이 샘플에서 물리 충돌에 사용할 높이장을 구성합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/ULandscapeHeightfieldCollisionComponent.h"
 
 #include "Asset/FMeshData.h"

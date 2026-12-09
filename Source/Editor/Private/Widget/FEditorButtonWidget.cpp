@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 클릭에 등록된 콜백을 실행하는 에디터 버튼을 제공합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorButtonWidget.h"
 #include "EditorStyle.h"
 

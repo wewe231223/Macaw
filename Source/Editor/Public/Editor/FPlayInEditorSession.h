@@ -120,6 +120,7 @@ namespace Editor {
         /**
          * @brief 편집 월드와 뷰포트 상태가 PIE 시작 조건을 만족하는지 검사합니다.
          * @return 검사 조건을 만족하면 true, 그렇지 않으면 false입니다.
+         * @param Mode 처리에 사용할 모드입니다.
          */
         bool CanStart(EMode Mode = EMode::Play) const;
 
@@ -127,6 +128,7 @@ namespace Editor {
          * @brief 편집 월드를 복제하여 PIE를 시작하고 뷰포트 입력과 조회 대상을 연결합니다.
          * @return 요청한 처리를 완료하면 true, 실패하면 false입니다.
          * @param[in] Input 키·마우스 상태를 조회할 공통 입력입니다.
+         * @param Mode 처리에 사용할 모드입니다.
          */
         bool Start(Core::FInput* Input = nullptr, EMode Mode = EMode::Play);
 
@@ -168,12 +170,24 @@ namespace Editor {
          */
         bool IsActive() const;
 
+        /**
+         * @brief Simulating인지 확인합니다.
+         * @return Simulating 조건을 만족하면 true입니다.
+         */
         bool IsSimulating() const;
 
 		// 현재 실행 중인 세션에서 Eject와 Possess 전환이 가능한지 확인
+		/**
+		 * @brief 토글 Eject 조건을 충족하는지 확인합니다.
+		 * @return 토글 Eject 조건을 만족하면 true입니다.
+		 */
 		bool CanToggleEject() const;
 
 		// PIE와 SIE 사이를 월드 재시작 없이 전환하며 Eject 시 플레이어 카메라 시점을 이어받음
+		/**
+		 * @brief Eject를 전환합니다.
+		 * @return 요청한 작업을 처리했으면 true입니다.
+		 */
 		bool ToggleEject();
 
         /**
@@ -215,6 +229,7 @@ namespace Editor {
         CoreUObject::TObjectRef<CoreUObject::UObject> FindEditorObject(CoreUObject::TObjectRef<CoreUObject::UObject> Duplicate) const;
 
     private:
+        /** @brief 기본 단계입니다. */
         static const Core::FTime mDefaultStep;
 
         /**
@@ -222,6 +237,7 @@ namespace Editor {
          */
         FOptions mOptions{};
 
+        /** @brief 플레이 입력 에디터 세션에 사용하는 모드입니다. */
         EMode mMode{EMode::Play};
 
         /**

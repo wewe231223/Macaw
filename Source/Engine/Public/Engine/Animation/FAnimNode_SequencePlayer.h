@@ -47,6 +47,7 @@ namespace Engine {
         CoreUObject::TObjectRef<const Asset::UAnimSequence> mSequence{};
 
     private:
+        /** @brief 플레이 빈도 입력입니다. */
         Engine::FAnimFloatLink mPlayRateInput{};
 
 

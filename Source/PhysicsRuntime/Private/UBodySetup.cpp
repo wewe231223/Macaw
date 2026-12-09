@@ -22,6 +22,7 @@ namespace PhysicsRuntime {
      * @brief 충돌 형상을 PhysX 형상으로 바꿀 때 쓰는 보조 함수와 로그 범주입니다.
      */
     namespace {
+        /** @brief 바디 설정에서 사용하는 로컬 로그 카테고리입니다. */
         DEFINE_LOG_CATEGORY_STATIC(LogPhysics, Log, All);
 
         /**

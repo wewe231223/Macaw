@@ -57,23 +57,33 @@ namespace Engine {
 
         /**
          * @brief 구운 칸이 없으면 true입니다.
+         * @return 비어있음 조건을 만족하면 true입니다.
          */
         bool IsEmpty() const;
 
         /**
          * @brief 시간 앞뒤의 두 칸과 그 사이 보간 비율을 찾습니다.
+         * @param Time 처리에 사용할 시간입니다.
+         * @param First 처리에 사용할 첫 번째입니다.
+         * @param Second 처리에 사용할 초입니다.
+         * @param Alpha 처리한 알파를 기록할 인수입니다.
          */
         void GetEntry(float Time, const float*& First, const float*& Second, float& Alpha) const;
 
     public:
+        /** @brief 시간 스케일입니다. */
         float mTimeScale{};
 
+        /** @brief 시간 바이어스입니다. */
         float mTimeBias{};
 
+        /** @brief 분포 조회 테이블에서 사용하는 값 목록입니다. */
         Core::TArray<float> mValues{};
 
+        /** @brief 분포 조회 테이블에 사용하는 연산입니다. */
         Engine::EDistributionLookupOperation mOperation{Engine::EDistributionLookupOperation::Uninitialized};
 
+        /** @brief 항목 개수입니다. */
         Uint8 mEntryCount{};
 
         /**
@@ -103,25 +113,34 @@ namespace Engine {
 
         /**
          * @brief 시간에 맞는 값을 반환합니다. 굽지 않았으면 0입니다.
+         * @param Time 처리에 사용할 시간입니다.
+         * @param Random 처리에 사용할 난수입니다.
+         * @return 값입니다.
          */
         float GetValue(float Time, FRandomStream& Random) const;
 
     public:
+        /** @brief 실수 분포에 사용하는 모드입니다. */
         UPROPERTY(Edit, Serialize)
         Engine::EDistributionMode mMode{Engine::EDistributionMode::Constant};
 
+        /** @brief 실수 분포에 사용하는 상수입니다. */
         UPROPERTY(Edit, Serialize)
         float mConstant{};
 
+        /** @brief 최소 값입니다. */
         UPROPERTY(Edit, Serialize)
         float mMinValue{};
 
+        /** @brief 최대 값입니다. */
         UPROPERTY(Edit, Serialize)
         float mMaxValue{};
 
+        /** @brief 실수 분포에서 사용하는 커브키 목록입니다. */
         UPROPERTY(Serialize)
         Core::TArray<Engine::FFloatCurveKey> mCurveKeys{};
 
+        /** @brief 조회 테이블입니다. */
         Engine::FDistributionLookupTable mLookupTable{};
     };
 
@@ -133,23 +152,31 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 벡터 분포를 베이크합니다. */
         void Bake();
 
         /**
          * @brief 시간에 맞는 값을 반환합니다. 굽지 않았으면 0 벡터입니다.
+         * @param Time 처리에 사용할 시간입니다.
+         * @param Random 처리에 사용할 난수입니다.
+         * @return 값입니다.
          */
         FVector GetValue(float Time, FRandomStream& Random) const;
 
     public:
+        /** @brief 벡터 분포에 사용하는 모드입니다. */
         UPROPERTY(Edit, Serialize)
         Engine::EDistributionMode mMode{Engine::EDistributionMode::Constant};
 
+        /** @brief 벡터 분포에 사용하는 상수입니다. */
         UPROPERTY(Edit, Serialize)
         FVector mConstant{};
 
+        /** @brief 최소 값입니다. */
         UPROPERTY(Edit, Serialize)
         FVector mMinValue{};
 
+        /** @brief 최대 값입니다. */
         UPROPERTY(Edit, Serialize)
         FVector mMaxValue{};
 
@@ -159,15 +186,19 @@ namespace Engine {
         UPROPERTY(Edit, Serialize)
         bool mLockAxes{};
 
+        /** @brief 벡터 분포에서 사용하는 커브키 목록 X 목록입니다. */
         UPROPERTY(Serialize)
         Core::TArray<Engine::FFloatCurveKey> mCurveKeysX{};
 
+        /** @brief 벡터 분포에서 사용하는 커브키 목록 Y 목록입니다. */
         UPROPERTY(Serialize)
         Core::TArray<Engine::FFloatCurveKey> mCurveKeysY{};
 
+        /** @brief 벡터 분포에서 사용하는 커브키 목록 Z 목록입니다. */
         UPROPERTY(Serialize)
         Core::TArray<Engine::FFloatCurveKey> mCurveKeysZ{};
 
+        /** @brief 조회 테이블입니다. */
         Engine::FDistributionLookupTable mLookupTable{};
     };
 

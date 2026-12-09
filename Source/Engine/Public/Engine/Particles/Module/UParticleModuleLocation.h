@@ -23,8 +23,10 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 파티클 모듈 위치를 기본 초기 상태로 구성합니다. */
         UParticleModuleLocation();
 
+        /** @brief 파티클 모듈 위치의 수명을 종료합니다. */
         ~UParticleModuleLocation() override;
 
     public:
@@ -32,6 +34,10 @@ namespace Engine {
 
         void BakeDistributions() override;
 
+        /**
+         * @brief 시작 위치를 반환합니다.
+         * @return 시작 위치에 대한 참조입니다.
+         */
         Engine::FVectorDistribution& GetStartLocation();
 
     private:

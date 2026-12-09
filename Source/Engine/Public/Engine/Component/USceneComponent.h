@@ -54,8 +54,22 @@ namespace Engine {
          */
         FMatrix GetWorldMatrix() const;
 
+        /**
+         * @brief 부착 부모를 반환합니다.
+         * @return 부착 부모의 주소입니다.
+         */
         Engine::USceneComponent* GetAttachParent() const;
+        /**
+         * @brief 집합 부착 부모 조건을 충족하는지 확인합니다.
+         * @param Parent 처리에 사용할 부모입니다.
+         * @return 집합 부착 부모 조건을 만족하면 true입니다.
+         */
         bool CanSetAttachParent(const Engine::USceneComponent* Parent) const;
+        /**
+         * @brief 부착 부모를 설정합니다.
+         * @param Parent 처리에 사용할 부모입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool SetAttachParent(Engine::USceneComponent* Parent);
 
         /**
@@ -86,11 +100,26 @@ namespace Engine {
         bool ApplyMove(const FVector& Delta);
 
     private:
+        /** @brief 액터에서 장면 컴포넌트의 내부 상태에 접근할 수 있도록 허용합니다. */
         friend class AActor;
 
+        /**
+         * @brief 실제 부착 부모를 반환합니다.
+         * @return 실제 부착 부모의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         const Engine::USceneComponent* GetEffectiveAttachParent() const;
+        /**
+         * @brief 부착 부모를 갱신합니다.
+         * @param Parent 처리에 사용할 부모입니다.
+         */
         void UpdateAttachParent(Engine::USceneComponent* Parent);
+        /**
+         * @brief 부모 변환을 적용합니다.
+         * @param Previous 처리에 사용할 이전입니다.
+         * @param Current 처리에 사용할 현재입니다.
+         */
         void ApplyParentTransform(const FTransform& Previous, const FTransform& Current);
+        /** @brief 외부 Attachments를 분리합니다. */
         void DetachExternalAttachments();
 
     private:
@@ -100,7 +129,9 @@ namespace Engine {
         UPROPERTY(Edit, Serialize, Category = "Transform", Getter = GetTransform, Setter = SetTransform)
         FTransform mTransform{};
 
+        /** @brief 부착 부모에 접근하는 포인터입니다. */
         Engine::USceneComponent* mAttachParent{};
+        /** @brief 장면 컴포넌트에서 사용하는 부착 자식 목록입니다. */
         Core::TArray<Engine::USceneComponent*> mAttachChildren{};
     };
 

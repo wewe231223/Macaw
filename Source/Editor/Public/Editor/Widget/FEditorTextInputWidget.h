@@ -30,9 +30,22 @@ namespace Editor {
         ~FEditorTextInputWidget() override;
 
     private:
+        /**
+         * @brief 전달받은 레이블 정보로 에디터 텍스트 입력 위젯을 초기화합니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Buffer 처리에 사용할 버퍼입니다.
+         * @param Hint 처리에 사용할 Hint입니다.
+         */
         FEditorTextInputWidget(const char* Label, std::span<char> Buffer, const char* Hint);
 
     public:
+        /**
+         * @brief 에디터 텍스트 입력 위젯에서 계산하거나 보관한 편집 값을 반환합니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param Buffer 처리에 사용할 버퍼입니다.
+         * @param Hint 처리에 사용할 Hint입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         static bool EditValue(const char* Label, std::span<char> Buffer, const char* Hint = "");
 
         /**
@@ -72,6 +85,7 @@ namespace Editor {
         std::function<void(const Core::FString&)> mSetter{}; ///< 버퍼가 편집되었을 때 원본 값을 갱신합니다.
         std::function<void(const Core::FString&)> mCommitted{}; ///< Enter로 제출한 텍스트를 받는 콜백입니다.
         std::vector<char> mBuffer{}; ///< 종결 문자를 포함한 가변 텍스트 입력 버퍼입니다.
+        /** @brief 에디터 텍스트 입력 위젯에서 사용하는 외부 버퍼 목록입니다. */
         std::span<char> mExternalBuffer{};
         bool mChanged{}; ///< 이번 프레임에 ImGui가 입력 변경을 보고했는지 나타냅니다.
         bool mSubmitted{}; ///< 이번 프레임에 Enter로 입력을 제출했는지 나타냅니다.

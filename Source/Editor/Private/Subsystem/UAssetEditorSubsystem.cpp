@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 열린 에셋 편집기와 에셋 열기 요청을 관리합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Subsystem/UAssetEditorSubsystem.h"
 #include "Editor/EditorEngine.h"
 #include "FAssetEditorManager.h"

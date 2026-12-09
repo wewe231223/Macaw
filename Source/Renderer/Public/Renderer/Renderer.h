@@ -156,6 +156,7 @@ namespace Renderer {
          * @param Region 출력 이미지의 X, Y, 너비, 높이(픽셀)입니다.
          * @param Error 실패 원인을 기록할 출력 문자열입니다.
          * @return 호출자가 소유하는 출력 텍스처이며 실패하면 nullptr이고 Error에 원인을 기록합니다.
+         * @param CheckerboardBackground 투명도를 확인할 체크무늬 배경을 표시할지 지정합니다.
          */
         std::unique_ptr<Asset::UTexture2D> CaptureTexture(const Asset::UTexture2D& Texture, Uint32 Width, Uint32 Height, const FVector4& Region, Core::FString& Error, bool CheckerboardBackground = false) override;
 
@@ -182,9 +183,19 @@ namespace Renderer {
         void BeginRenderingViewFamily(const Engine::FSceneViewFamily& Family) override;
 
 		// 씬 없이 뷰포트 렌더 타깃을 기본 배경색으로 초기화
+		/**
+		 * @brief 뷰포트 렌더 타깃을 비웁니다.
+		 * @param Target 처리에 사용할 대상입니다.
+		 */
 		void ClearViewportRenderTarget(Engine::FRenderTarget* Target) override;
 
 		// 씬이나 카메라 없이 지정한 렌더 타깃에 뷰포트 UI를 출력
+		/**
+		 * @brief 뷰포트 UI를 렌더링합니다.
+		 * @param Target 처리에 사용할 대상입니다.
+		 * @param DrawList 처리에 사용할 그리기목록입니다.
+		 * @param ViewportSize 처리에 사용할 뷰포트 크기입니다.
+		 */
 		void RenderViewportUI(Engine::FRenderTarget* Target, const Engine::FWidgetDrawList& DrawList, const FVector2& ViewportSize) override;
 
         /**
@@ -271,7 +282,16 @@ namespace Renderer {
          * @return 요청한 처리를 완료하면 true, 실패하면 false입니다.
          */
         bool ReloadChangedShaders() override;
+        /**
+         * @brief 렌더러의 다시 로드 전체 셰이더 목록 동작을 처리합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ReloadAllShaders() override;
+        /**
+         * @brief 셰이더 Validation 대상 목록을 반환합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @return 셰이더 Validation 대상 목록입니다.
+         */
         Core::TArray<RenderCore::FShaderDescription> GetShaderValidationTargets(const std::filesystem::path& Path) const override;
 
         /**
@@ -291,8 +311,17 @@ namespace Renderer {
          * @return 대상의 비소유 주소이며, 없거나 유효하지 않으면 nullptr입니다.
          * @param[in] ReceiveShadows 그림자 수신 셰이더 변형의 사용 여부입니다.
          * @param[in] Cloth 스키닝 경로에서 천 시뮬레이션 정점을 적용할 파이프라인 변형을 선택합니다.
+         * @param LandscapeHoles 지형 구멍 목록 여부를 지정합니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
          */
         Renderer::FMaterialPipeline* GetMaterialPipeline(const Asset::UMaterial& Material, Engine::EViewMode Mode = Engine::EViewMode::Lit_Phong, Engine::EVertexFactoryType FactoryType = Engine::EVertexFactoryType::Static, bool ReceiveShadows = true, bool Cloth = false, bool LandscapeHoles = false, Core::FString* Error = nullptr);
+        /**
+         * @brief 머티리얼 그래프를 검증합니다.
+         * @param Material 처리에 사용할 머티리얼입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @param ErrorExpression 빌드 오류와 연결할 표현식의 식별자를 돌려받습니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ValidateMaterialGraph(Asset::UMaterial& Material, Core::FString& Error, Uint32& ErrorExpression);
 
         /**
@@ -300,6 +329,7 @@ namespace Renderer {
          * @param[in] FactoryType 깊이 셰이더에 적용할 지오메트리별 정점 처리 경로입니다.
          * @param[in] Cloth 스키닝 경로에서 천 시뮬레이션 정점을 적용할 깊이 셰이더 변형을 선택합니다.
          * @return 대상의 비소유 주소이며, 셰이더를 다시 컴파일하는 중이거나 실패하면 nullptr입니다.
+         * @param LandscapeHoles 지형 구멍 목록 여부를 지정합니다.
          */
         Renderer::FMaterialPipeline* GetDepthPipeline(Engine::EVertexFactoryType FactoryType = Engine::EVertexFactoryType::Static, bool Cloth = false, bool LandscapeHoles = false);
 
@@ -316,6 +346,10 @@ namespace Renderer {
          * @param[in] ForwardShading true이면 포워드 셰이딩을 사용합니다.
          */
         void SetProjectPaths(const Asset::FAssetManager& Assets, const std::filesystem::path& CacheDirectory, bool ForwardShading = false);
+        /**
+         * @brief 앞 Shading를 사용하는지 확인합니다.
+         * @return 앞 셰이딩 조건을 만족하면 true입니다.
+         */
         bool UsesForwardShading() const override;
 
     private:
@@ -332,6 +366,7 @@ namespace Renderer {
          * @param[in] Skinned 본 인덱스·가중치 스트림을 사용하면 true입니다.
          * @param[in] SourceShader 컴파일 결과를 보관할 객체의 비소유 주소이며, nullptr이면 관리자가 소유하는 셰이더를 사용합니다.
          * @return 조합에 대응하는 공유 셰이더 인스턴스입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
          */
         std::shared_ptr<Renderer::FShaderInstance> GetShaderInstance(const RenderCore::FShaderDescription& Description, Renderer::EMeshPass Pass, bool Instanced, bool Skinned, RenderCore::UShader* SourceShader = nullptr, Core::FString* Error = nullptr);
 
@@ -354,6 +389,11 @@ namespace Renderer {
          * @return 요청한 처리를 완료하면 true, 실패하면 false입니다.
          */
         bool CreateShaders();
+        /**
+         * @brief 렌더러에서 계산하거나 보관한 다시 로드 셰이더 목록을 반환합니다.
+         * @param ForceCompile Compile를 강제로 적용할지 지정합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool ReloadShaders(bool ForceCompile);
 
         /**
@@ -376,8 +416,13 @@ namespace Renderer {
          * @brief 월드 선은 깊이를 기록하고 편집 오버레이 선은 깊이 검사 없이 그립니다.
          * @param[in] Elements 이번 프레임의 에디터 보조 도형입니다.
          * @param[in] DepthTest 깊이 검사를 적용할지 지정합니다.
+         * @param DepthWrite 깊이 쓰기 여부를 지정합니다.
          */
         void DrawLines(const Engine::FPrimitiveDrawInterface* Elements, bool DepthTest, bool DepthWrite = true);
+        /**
+         * @brief 삼각형 목록을 그립니다.
+         * @param Elements 처리에 사용할 Elements입니다.
+         */
         void DrawTriangles(const Engine::FPrimitiveDrawInterface* Elements);
 
         /**
@@ -406,12 +451,18 @@ namespace Renderer {
          * @param[in] Color 색상 뷰를 지울 RGBA 값이며, nullptr이면 색상은 유지합니다.
          */
         void ClearTarget(const Renderer::FPassTarget& Target, const float* Color);
+        /**
+         * @brief 체크무늬 배경을 복사합니다.
+         * @param Target 처리에 사용할 대상입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool CopyCheckerboardBackground(Asset::UTexture2D& Target);
 
         /**
          * @brief 그림자 맵마다 캐시된 아틀라스 타일이 현재 상태와 다를 때만 타일을 지우고 깊이를 다시 그립니다.
          * @param[in] Scene 그림자 캐스터와 광원을 가진 렌더 장면입니다.
          * @param[in] Family 현재 뷰 요청입니다.
+         * @param LandscapeLods 처리에 사용할 지형 LOD 목록입니다.
          */
         void DrawShadowDepths(const Renderer::FScene& Scene, const Engine::FSceneViewFamily& Family, const FLandscapeViewLods& LandscapeLods);
 
@@ -427,15 +478,44 @@ namespace Renderer {
          */
         bool DrawMeshPass(Renderer::FMeshPass& Pass, const Renderer::FScene& Scene, const Engine::FSceneViewFamily& Family, const Renderer::FMeshPassParameters& Parameters, bool MarkDecalReceivers = false);
 
+        /** @brief 지형 렌더링에 적용할 디버그 오버레이를 선택합니다. */
         enum class ELandscapeDebugMode : Uint8 {
+            /** @brief 해당 동작을 적용하지 않습니다. */
             None,
+            /** @brief LOD 색상 목록에 해당하는 지형 디버그 모드입니다. */
             LodColors,
+            /** @brief Wireframe 발생 시 위에 해당하는 지형 디버그 모드입니다. */
             WireframeOnTop,
+            /** @brief 브러시에 해당하는 지형 디버그 모드입니다. */
             Brush
         };
 
+        /**
+         * @brief 깊이 파이프라인을 반환합니다.
+         * @param FactoryType 처리에 사용할 팩터리 타입입니다.
+         * @param Cloth 천 여부를 지정합니다.
+         * @param LandscapeHoles 지형 구멍 목록 여부를 지정합니다.
+         * @param DebugMode 처리에 사용할 디버그 모드입니다.
+         * @param TwoSided 양면 렌더링 여부를 지정합니다.
+         * @return 깊이 파이프라인의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         Renderer::FMaterialPipeline* GetDepthPipeline(Engine::EVertexFactoryType FactoryType, bool Cloth, bool LandscapeHoles, ELandscapeDebugMode DebugMode, bool TwoSided);
+        /**
+         * @brief 지형 디버그 파이프라인을 반환합니다.
+         * @param Mode 처리에 사용할 모드입니다.
+         * @param HasHoles 유무 구멍 목록 여부를 지정합니다.
+         * @param TwoSided 양면 렌더링 여부를 지정합니다.
+         * @return 지형 디버그 파이프라인의 주소입니다.
+         */
         Renderer::FMaterialPipeline* GetLandscapeDebugPipeline(ELandscapeDebugMode Mode, bool HasHoles, bool TwoSided);
+        /**
+         * @brief 지형 디버그 패스를 그립니다.
+         * @param Target 처리에 사용할 대상입니다.
+         * @param Commands 처리에 사용할 명령 목록입니다.
+         * @param Mode 처리에 사용할 모드입니다.
+         * @param Brush 처리에 사용할 브러시입니다.
+         * @return 그리기 지형 디버그 패스입니다.
+         */
         Uint32 DrawLandscapeDebugPass(const Renderer::FPassTarget& Target, std::span<const Renderer::FMeshDrawCommand> Commands, ELandscapeDebugMode Mode, const Engine::FLandscapeBrushPreview* Brush = nullptr);
 
         /**
@@ -445,8 +525,14 @@ namespace Renderer {
          * @param[in] Commands 메시 패스가 만든 정렬된 드로 목록입니다.
          * @param MarkDecalReceivers 명령의 데칼 수신 여부를 스텐실에 기록할지 여부입니다.
          * @return 제출한 드로 호출 수입니다.
+         * @param Brush 처리에 사용할 브러시입니다.
          */
         Uint32 SubmitMeshCommands(ID3D11RasterizerState* Rasterizer, Renderer::EMeshPass Pass, std::span<const Renderer::FMeshDrawCommand> Commands, bool MarkDecalReceivers, const Engine::FLandscapeBrushPreview* Brush = nullptr);
+        /**
+         * @brief 반투명 블렌딩 상태를 반환합니다.
+         * @param Material 처리에 사용할 머티리얼입니다.
+         * @return 반투명 블렌딩 상태의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         ID3D11BlendState* GetTranslucencyBlendState(const Asset::UMaterial* Material) const;
 
     private:
@@ -490,6 +576,7 @@ namespace Renderer {
          * @brief 보이는 메시를 머티리얼과 조명으로 장면 타깃에 그리는 메시 패스입니다.
          */
         std::unique_ptr<Renderer::FOpaqueMeshPass> mOpaqueMeshPass{};
+        /** @brief 렌더러에서 수명을 관리하는 지형 렌더링 시스템 객체입니다. */
         std::unique_ptr<FLandscapeRenderSystem> mLandscapeRenderSystem{};
 
         /**
@@ -506,6 +593,7 @@ namespace Renderer {
          * @brief GBuffer 조명 합성 패스의 소유 포인터입니다.
          */
         std::unique_ptr<Renderer::FDeferredLightingPass> mDeferredLightingPass{};
+        /** @brief 앞 셰이딩 여부를 나타냅니다. */
         bool mForwardShading{};
 
         /**
@@ -517,12 +605,14 @@ namespace Renderer {
          * @brief 텍스처 없는 머티리얼의 흰색 기본 텍스처입니다.
          */
         std::unique_ptr<Asset::UTexture2D> mDefaultMaterialTexture{};
+        /** @brief 체크무늬 배경입니다. */
         Microsoft::WRL::ComPtr<ID3D11Texture2D> mCheckerboardBackground{};
 
         /**
          * @brief 머티리얼 텍스처용 반복 샘플러입니다.
          */
         Microsoft::WRL::ComPtr<ID3D11SamplerState> mMaterialSampler{};
+        /** @brief 머티리얼 제한 샘플러입니다. */
         Microsoft::WRL::ComPtr<ID3D11SamplerState> mMaterialClampSampler{};
 
         /**
@@ -541,6 +631,7 @@ namespace Renderer {
         std::unique_ptr<Renderer::FTextRenderer> mTextRenderer{};
 
 		// 스크린 공간 게임 UI 위젯 렌더러
+		/** @brief 렌더러에서 수명을 관리하는 게임 UI 렌더러 객체입니다. */
 		std::unique_ptr<Renderer::FGameUIRenderer> mGameUIRenderer{};
 
         /**
@@ -562,6 +653,7 @@ namespace Renderer {
          * @brief 엔진의 기본 HLSL 소스와 include 파일을 찾는 폴더입니다.
          */
         std::filesystem::path mShaderDirectory{};
+        /** @brief 에셋 목록에 접근하는 포인터입니다. */
         const Asset::FAssetManager* mAssets{};
 
         /**
@@ -614,7 +706,9 @@ namespace Renderer {
          */
         Microsoft::WRL::ComPtr<ID3D11InputLayout> mLineLayout{};
 
+        /** @brief 삼각형 정점 셰이더입니다. */
         Microsoft::WRL::ComPtr<ID3D11VertexShader> mTriangleVertexShader{};
+        /** @brief 삼각형 레이아웃입니다. */
         Microsoft::WRL::ComPtr<ID3D11InputLayout> mTriangleLayout{};
 
         /**
@@ -622,26 +716,41 @@ namespace Renderer {
          */
         RenderCore::TConstantBuffer<FMatrix> mViewBuffer{};
 
+        /** @brief 지형 LOD와 타일 사이 접합에 사용하는 셰이더 상수입니다. */
         struct alignas(16) FLandscapeLodConstants {
+            /** @brief 기준 사각형 목록입니다. */
             Uint32 mBaseQuads{};
+            /** @brief 그리기 LOD입니다. */
             Uint32 mDrawLod{};
+            /** @brief 최대 LOD입니다. */
             Uint32 mMaxLod{};
+            /** @brief Interior LOD입니다. */
             float mInteriorLod{};
+            /** @brief 지형 LOD 상수 목록에서 사용하는 Edge LOD 목록입니다. */
             Core::TStaticArray<float, 4> mEdgeLods{};
         };
 
         static_assert(sizeof(FLandscapeLodConstants) == 32);
+        /** @brief 지형 LOD 버퍼입니다. */
         RenderCore::TConstantBuffer<FLandscapeLodConstants> mLandscapeLodBuffer{};
+        /** @brief 렌더러에서 사용하는 지형 브러시 버퍼 목록입니다. */
         RenderCore::TConstantBuffer<Core::TStaticArray<FVector4, 2>> mLandscapeBrushBuffer{};
 
+        /** @brief 지형 레이어 가중치 맵 샘플링에 필요한 셰이더 상수입니다. */
         struct alignas(16) FLandscapeWeightmapConstants {
+            /** @brief 지형 가중치 맵 상수 목록에서 사용하는 채널 목록 기준 머티리얼 레이어 목록입니다. */
             Core::TStaticArray<Uint32, 4> mChannelsByMaterialLayer{};
+            /** @brief 지형 가중치 맵 상수 목록에서 사용하는 역행렬 가중치 맵 크기 목록입니다. */
             Core::TStaticArray<float, 2> mInverseWeightmapSize{};
+            /** @brief 지형 가중치 맵 상수 목록에 사용하는 활성화입니다. */
             Uint32 mEnabled{};
+            /** @brief 지형 가중치 맵 상수 목록에 사용하는 여백입니다. */
             Uint32 mPadding{};
+            /** @brief 지형 가중치 맵 상수 목록에서 사용하는 레이어 타일 목록 당 미터 목록입니다. */
             Core::TStaticArray<float, 4> mLayerTilesPerMeter{};
         };
         static_assert(sizeof(FLandscapeWeightmapConstants) == 48);
+        /** @brief 지형 가중치 맵 버퍼입니다. */
         RenderCore::TConstantBuffer<FLandscapeWeightmapConstants> mLandscapeWeightmapBuffer{};
 
         /**
@@ -654,6 +763,7 @@ namespace Renderer {
          */
         RenderCore::TVertexBuffer<Renderer::FLineVertex> mLineBuffer{};
 
+        /** @brief 삼각형 버퍼입니다. */
         RenderCore::TVertexBuffer<Engine::FDrawVertex> mTriangleBuffer{};
 
         /**
@@ -755,6 +865,7 @@ namespace Renderer {
          * @brief 평면 핸들의 투명도를 표시하는 소스 알파 혼합 상태입니다.
          */
         Microsoft::WRL::ComPtr<ID3D11BlendState> mOverlayBlend{};
+        /** @brief Additive 블렌딩입니다. */
         Microsoft::WRL::ComPtr<ID3D11BlendState> mAdditiveBlend{};
 
         /**

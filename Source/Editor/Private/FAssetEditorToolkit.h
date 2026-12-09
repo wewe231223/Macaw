@@ -52,6 +52,10 @@ namespace Editor {
          * @param[in] Absolute 폐기 또는 경로 작업 대상의 절대 경로입니다.
          */
         virtual void CloseRetired(const std::filesystem::path& Absolute);
+        /**
+         * @brief 닫기 확인창을 반환합니다.
+         * @return 닫기 확인창 값입니다. 결과가 없으면 빈 값입니다.
+         */
         virtual std::optional<Editor::FMessageBox::FSavePrompt> GetClosePrompt();
 
         /**

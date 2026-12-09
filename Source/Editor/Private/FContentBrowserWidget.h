@@ -54,22 +54,35 @@ namespace Editor {
             Move ///< 선택한 항목을 다른 콘텐츠 폴더로 옮기는 동작입니다.
         };
 
+        /** @brief 에셋의 참조 조회 결과를 재사용하기 위한 캐시 항목입니다. */
         struct FReferenceCacheEntry {
+            /** @brief 참조 캐시 항목에 사용하는 시간입니다. */
             std::filesystem::file_time_type mTime{};
+            /** @brief 참조 캐시 항목에 사용하는 크기입니다. */
             std::uintmax_t mSize{};
+            /** @brief 참조 캐시 항목에 사용하는 타입입니다. */
             Asset::EAssetType mType{};
+            /** @brief 참조 캐시 항목에서 사용하는 값 목록입니다. */
             Core::TArray<Core::FString> mValues{};
         };
 
+        /** @brief 새 텍스처를 만들 때 입력한 이름과 픽셀 크기를 보관합니다. */
         struct FNewImage {
+            /** @brief 디렉터리입니다. */
             std::filesystem::path mDirectory{};
+            /** @brief 새 이미지에서 사용하는 이름 목록입니다. */
             Core::TStaticArray<char, 256> mName{};
 
+            /** @brief 새 이미지에서 사용하는 색상 목록입니다. */
             Core::TStaticArray<float, 4> mColor{1.0f, 1.0f, 1.0f, 1.0f};
+            /** @brief 새 이미지에 사용하는 오류 문자열입니다. */
             Core::FString mError{};
 
+            /** @brief 새 이미지에 사용하는 너비입니다. */
             int mWidth{512};
+            /** @brief 새 이미지에 사용하는 높이입니다. */
             int mHeight{512};
+            /** @brief 새 이미지에 사용하는 배경입니다. */
             int mBackground{};
         };
 
@@ -97,6 +110,7 @@ namespace Editor {
          * @brief 예약된 콘텐츠 목록 갱신을 처리합니다.
          */
         void Tick();
+        /** @brief 드래그 미리 보기를 그립니다. */
         void DrawDragPreview();
 
         /**
@@ -195,25 +209,69 @@ namespace Editor {
          * @return 이름 변경이 완료되면 true입니다.
          */
         bool RenameContent();
+        /**
+         * @brief 콘텐츠 브라우저 위젯에서 계산하거나 보관한 Relocate 콘텐츠를 반환합니다.
+         * @param Source 처리에 사용할 소스입니다.
+         * @param Destination 처리에 사용할 목적지입니다.
+         * @param Error 오류가 발생했을 때 원인을 기록할 문자열입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool RelocateContent(const std::filesystem::path& Source, const std::filesystem::path& Destination, Core::FString& Error);
+        /**
+         * @brief 콘텐츠 브라우저 위젯의 Accept 콘텐츠 이동 동작을 처리합니다.
+         * @param Directory 처리에 사용할 디렉터리입니다.
+         */
         void AcceptContentMove(const std::filesystem::path& Directory);
+        /**
+         * @brief 잘라내기 콘텐츠 조건을 충족하는지 확인합니다.
+         * @param Path 작업 대상 경로입니다.
+         * @return 잘라내기 콘텐츠 조건을 만족하면 true입니다.
+         */
         bool CanCutContent(const std::filesystem::path& Path) const;
+        /**
+         * @brief Paste 콘텐츠 조건을 충족하는지 확인합니다.
+         * @param Directory 처리에 사용할 디렉터리입니다.
+         * @return Paste 콘텐츠 조건을 만족하면 true입니다.
+         */
         bool CanPasteContent(const std::filesystem::path& Directory) const;
+        /**
+         * @brief 콘텐츠 브라우저 위젯의 잘라내기 콘텐츠 동작을 처리합니다.
+         * @param Path 작업 대상 경로입니다.
+         */
         void CutContent(const std::filesystem::path& Path);
+        /**
+         * @brief 콘텐츠 브라우저 위젯의 Paste 콘텐츠 동작을 처리합니다.
+         * @param Directory 처리에 사용할 디렉터리입니다.
+         */
         void PasteContent(const std::filesystem::path& Directory);
+        /**
+         * @brief 콘텐츠 클립보드 Shortcuts를 그립니다.
+         * @param FolderPaneFocused 폴더 Pane 포커스 여부를 지정합니다.
+         */
         void DrawContentClipboardShortcuts(bool FolderPaneFocused);
 
         /**
          * @brief 참조와 편집 상태를 확인하고 선택한 콘텐츠를 삭제합니다.
          * @return 삭제가 완료되면 true입니다.
+         * @param Force 강제 여부를 지정합니다.
          */
         bool DeleteContent(bool Force);
+        /**
+         * @brief 삭제 참조 목록을 검사합니다.
+         * @param Replacement 처리에 사용할 Replacement입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool CheckDeleteReferences(const std::filesystem::path& Replacement = {});
 
         /**
          * @brief 선택 콘텐츠에 맞는 생성·탐색·이름 변경·삭제 메뉴를 그립니다.
+         * @param PasteDirectory 처리에 사용할 Paste 디렉터리입니다.
          */
         void DrawContentContextMenu(const std::filesystem::path& PasteDirectory);
+        /**
+         * @brief 콘텐츠 브라우저 위젯에서 계산하거나 보관한 Fix 위 리디렉터 목록을 반환합니다.
+         * @param Directory 처리에 사용할 디렉터리입니다.
+         */
         void FixUpRedirectors(const std::filesystem::path& Directory);
 
         /**
@@ -246,11 +304,28 @@ namespace Editor {
          * @brief 현재 폴더에 이름이 충돌하지 않는 머티리얼 에셋을 만듭니다.
          */
         void CreateMaterial();
+        /**
+         * @brief 머티리얼 입력을 생성합니다.
+         * @param Directory 처리에 사용할 디렉터리입니다.
+         */
         void CreateMaterialIn(const std::filesystem::path& Directory);
+        /**
+         * @brief 머티리얼 인스턴스를 생성합니다.
+         * @param ParentPath 처리에 사용할 부모 경로입니다.
+         */
         void CreateMaterialInstance(const std::filesystem::path& ParentPath);
 
+        /**
+         * @brief 새 이미지를 시작합니다.
+         * @param Directory 처리에 사용할 디렉터리입니다.
+         */
         void BeginNewImage(const std::filesystem::path& Directory);
+        /** @brief 새 이미지 팝업을 그립니다. */
         void DrawNewImagePopup();
+        /**
+         * @brief 이미지를 생성합니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool CreateImage();
 
         /**
@@ -269,8 +344,10 @@ namespace Editor {
         void CreateParticleSystem();
 
 		// 현재 폴더에 기본 로딩 화면 구성을 가진 위젯 UI 에셋 생성
+		/** @brief 위젯 에셋을 생성합니다. */
 		void CreateWidgetAsset();
 
+        /** @brief Lua 스크립트를 생성합니다. */
         void CreateLuaScript();
 
     private:
@@ -343,10 +420,14 @@ namespace Editor {
          * @brief 콘텐츠 브라우저에서 선택한 파일 또는 폴더 경로입니다.
          */
         std::filesystem::path mSelectedContentPath{};
+        /** @brief 잘라내기 콘텐츠 경로입니다. */
         std::filesystem::path mCutContentPath{};
+        /** @brief 컨텍스트 Paste 디렉터리입니다. */
         std::filesystem::path mContextPasteDirectory{};
 
+        /** @brief 새 이미지입니다. */
         FNewImage mNewImage{};
+        /** @brief 열기 새 이미지 여부를 나타냅니다. */
         bool mOpenNewImage{};
 
         /**
@@ -373,6 +454,7 @@ namespace Editor {
          * @brief 콘텐츠 작업 대상의 파일 시스템 경로입니다.
          */
         std::filesystem::path mContentActionTarget{};
+        /** @brief 이동 목적지 디렉터리입니다. */
         std::filesystem::path mMoveDestinationDirectory{};
 
         /**
@@ -389,19 +471,28 @@ namespace Editor {
          * @brief 콘텐츠 작업 대상의 참조 경로 목록입니다.
          */
         Core::TArray<std::filesystem::path> mContentActionReferences{};
+        /** @brief 참조 캐시 항목을 키로 조회하는 매핑입니다. */
         Core::TMap<std::filesystem::path, Editor::FContentBrowserWidget::FReferenceCacheEntry> mReferenceCache{};
+        /** @brief 삭제 타입입니다. */
         std::optional<Asset::EAssetType> mDeleteType{};
+        /** @brief 삭제 Replacement입니다. */
         std::filesystem::path mDeleteReplacement{};
+        /** @brief 콘텐츠 브라우저 위젯에 사용하는 삭제 검사 오류 문자열입니다. */
         Core::FString mDeleteCheckError{};
+        /** @brief 삭제 Live 참조 여부를 나타냅니다. */
         bool mDeleteLiveReference{};
+        /** @brief 삭제 시작 참조 여부를 나타냅니다. */
         bool mDeleteStartupReference{};
+        /** @brief 확인 강제 삭제 여부를 나타냅니다. */
         bool mConfirmForceDelete{};
+        /** @brief 대기 중인 Fix 위 디렉터리입니다. */
         std::optional<std::filesystem::path> mPendingFixUpDirectory{};
 
         /**
          * @brief 콘텐츠 목록과 드래그 미리보기가 공유하는 에셋 타일입니다.
          */
         Editor::FAssetTileWidget mAssetTile{};
+        /** @brief 에셋 드래그 소스 식별자입니다. */
         Uint32 mAssetDragSourceId{};
 
         /**

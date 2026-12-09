@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 위젯의 그리기 목록을 게임 뷰포트 렌더링으로 변환합니다.
+ * @ingroup Renderer
+ */
+
 #include "FGameUIRenderer.h"
 #include "FTextRenderer.h"
 #include "Asset/UTexture2D.h"

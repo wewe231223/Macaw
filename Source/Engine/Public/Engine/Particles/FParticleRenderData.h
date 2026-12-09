@@ -27,6 +27,7 @@ namespace Engine {
      */
     struct FParticleSpriteInstance {
     public:
+        /** @brief 파티클 스프라이트 인스턴스에 사용하는 위치입니다. */
         float mPosition[3]{};
 
         /**
@@ -34,6 +35,7 @@ namespace Engine {
          */
         float mRotation{};
 
+        /** @brief 파티클 스프라이트 인스턴스에 사용하는 크기입니다. */
         float mSize[2]{};
 
         /**
@@ -46,6 +48,7 @@ namespace Engine {
          */
         Uint32 mCounter{};
 
+        /** @brief 파티클 스프라이트 인스턴스에 사용하는 색상입니다. */
         float mColor[4]{};
     };
 
@@ -56,6 +59,7 @@ namespace Engine {
      */
     struct FParticleSpriteBatch {
     public:
+        /** @brief 파티클 스프라이트 배치에서 사용하는 인스턴스 목록입니다. */
         Core::TArray<Engine::FParticleSpriteInstance> mInstances{};
 
         /**
@@ -63,18 +67,26 @@ namespace Engine {
          */
         CoreUObject::TObjectRef<Asset::UMaterial> mMaterial{};
 
+        /** @brief 정렬 모드입니다. */
         Engine::EParticleSortMode mSortMode{Engine::EParticleSortMode::None};
 
+        /** @brief 하위 이미지 목록 가로입니다. */
         Uint32 mSubImagesHorizontal{1};
 
+        /** @brief 하위 이미지 목록 세로입니다. */
         Uint32 mSubImagesVertical{1};
     };
 
+    /** @brief 한 메시 파티클의 인스턴스 렌더링 데이터를 담습니다. */
     struct FParticleMeshInstance {
     public:
+        /** @brief 파티클 메시 인스턴스에 사용하는 월드입니다. */
         FMatrix mWorld{};
+        /** @brief 월드 역행렬입니다. */
         FMatrix mWorldInverse{};
+        /** @brief 파티클 메시 인스턴스에 사용하는 경계입니다. */
         FBox mBounds{};
+        /** @brief 파티클 메시 인스턴스에 사용하는 색상입니다. */
         FVector4 mColor{1.0f, 1.0f, 1.0f, 1.0f};
     };
 
@@ -83,8 +95,10 @@ namespace Engine {
      */
     struct FParticleMeshBatch {
     public:
+        /** @brief 파티클 메시 배치에서 사용하는 인스턴스 목록입니다. */
         Core::TArray<Engine::FParticleMeshInstance> mInstances{};
 
+        /** @brief 메시 객체를 가리키는 비소유 참조입니다. */
         CoreUObject::TObjectRef<Asset::UStaticMesh> mMesh{};
 
         /**
@@ -98,8 +112,10 @@ namespace Engine {
      */
     struct FParticleTrailPoint {
     public:
+        /** @brief 파티클 궤적 점에 적용되는 위치 벡터입니다. */
         FVector mPosition{};
 
+        /** @brief 파티클 궤적 점에 사용하는 색상입니다. */
         FVector4 mColor{1.0f, 1.0f, 1.0f, 1.0f};
 
         /**
@@ -128,8 +144,10 @@ namespace Engine {
          */
         Core::TArray<Uint32> mStripEnds{};
 
+        /** @brief 머티리얼 객체를 가리키는 비소유 참조입니다. */
         CoreUObject::TObjectRef<Asset::UMaterial> mMaterial{};
 
+        /** @brief 정렬 모드입니다. */
         Engine::EParticleSortMode mSortMode{Engine::EParticleSortMode::None};
 
         /**
@@ -143,10 +161,13 @@ namespace Engine {
      */
     struct FParticleRenderData {
     public:
+        /** @brief 파티클 렌더링 데이터에서 사용하는 스프라이트 목록입니다. */
         Core::TArray<Engine::FParticleSpriteBatch> mSprites{};
 
+        /** @brief 파티클 렌더링 데이터에서 사용하는 메시 목록입니다. */
         Core::TArray<Engine::FParticleMeshBatch> mMeshes{};
 
+        /** @brief 파티클 렌더링 데이터에서 사용하는 궤적 목록입니다. */
         Core::TArray<Engine::FParticleTrailBatch> mTrails{};
     };
 

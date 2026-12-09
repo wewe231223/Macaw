@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 월드를 바꿔도 유지되는 게임 상태와 서브시스템을 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UGameInstance.h"
 #include "Engine/UWorld.h"
 

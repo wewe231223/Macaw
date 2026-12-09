@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 머티리얼 인스턴스의 부모 에셋과 파라미터 재정의를 편집합니다.
+ * @ingroup Editor
+ */
+
 #include "FMaterialInstanceEditorToolkit.h"
 #include "Asset/UStaticMesh.h"
 #include "Asset/UTexture2D.h"
@@ -18,17 +24,33 @@
 
 using namespace Editor;
 
+/** @brief 머티리얼 인스턴스 에디터 툴킷 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
+    /**
+     * @brief 머티리얼 인스턴스 에디터 툴킷의 선형 대상 Srgb 동작을 처리합니다.
+     * @param Value 처리에 사용할 값입니다.
+     * @return 선형 대상 Srgb입니다.
+     */
     float LinearToSrgb(float Value) {
         const float Linear{std::max(0.0f, Value)};
 
         return Linear <= 0.0031308f ? Linear * 12.92f : 1.055f * std::pow(Linear, 1.0f / 2.4f) - 0.055f;
     }
 
+    /**
+     * @brief 머티리얼 인스턴스 에디터 툴킷의 Srgb 대상 선형 동작을 처리합니다.
+     * @param Value 처리에 사용할 값입니다.
+     * @return Srgb 대상 선형입니다.
+     */
     float SrgbToLinear(float Value) {
         return Value <= 0.04045f ? Value / 12.92f : std::pow((Value + 0.055f) / 1.055f, 2.4f);
     }
 
+    /**
+     * @brief 머티리얼 인스턴스 에디터 툴킷의 대상 표시 색상 동작을 처리합니다.
+     * @param Linear 처리에 사용할 선형입니다.
+     * @return 대상 표시 색상입니다.
+     */
     FVector4 ToDisplayColor(const FVector4& Linear) {
         return {LinearToSrgb(Linear.x), LinearToSrgb(Linear.y), LinearToSrgb(Linear.z), Linear.w};
     }

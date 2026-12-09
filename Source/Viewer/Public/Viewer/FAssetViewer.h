@@ -89,6 +89,7 @@ namespace Viewer {
 
         /**
          * @brief 현재 콘텐츠와 렌더 타깃을 해제합니다.
+         * @param ReleaseTarget 해제 대상 여부를 지정합니다.
          */
         void Close(bool ReleaseTarget = true);
 
@@ -139,6 +140,7 @@ namespace Viewer {
          * @param EditorElements 장면 위에 표시할 외부 소유 에디터 오버레이이며 없으면 nullptr입니다.
          * @param BackgroundOverlay 배경 깊이와 함께 표시할 외부 소유 오버레이이며 없으면 nullptr입니다.
          * @return 현재 콘텐츠의 표시 결과를 준비했으면 true입니다.
+         * @param CheckerboardBackground 투명도를 확인할 체크무늬 배경을 표시할지 지정합니다.
          */
         bool Render(const Engine::FPrimitiveDrawInterface* EditorElements = nullptr, const Engine::FPrimitiveDrawInterface* BackgroundOverlay = nullptr, bool CheckerboardBackground = false);
 
@@ -146,6 +148,7 @@ namespace Viewer {
          * @brief 현재 콘텐츠를 렌더링한 뒤 독립된 최종 컬러 이미지를 만듭니다.
          * @param Error 실패 원인을 기록할 출력 문자열입니다.
          * @return 호출자가 소유하는 캡처이며 실패하면 nullptr이고 Error에 원인을 기록합니다.
+         * @param CheckerboardBackground 투명도를 확인할 체크무늬 배경을 표시할지 지정합니다.
          */
         std::unique_ptr<Viewer::FViewerCapture> Capture(Core::FString& Error, bool CheckerboardBackground = false);
 

@@ -30,6 +30,7 @@ namespace Engine {
         GENERATED_BODY()
 
     public:
+        /** @brief 지형 컴포넌트를 기본 초기 상태로 구성합니다. */
         ULandscapeComponent();
 
     public:
@@ -71,6 +72,10 @@ namespace Engine {
          */
         bool ShouldCreateRenderState() const override;
 
+        /**
+         * @brief 충돌 컴포넌트를 반환합니다.
+         * @return 충돌 컴포넌트의 주소입니다.
+         */
         Engine::ULandscapeHeightfieldCollisionComponent* GetCollisionComponent() const;
 
         /**
@@ -78,13 +83,21 @@ namespace Engine {
          * @return 컴포넌트가 보관하는 높이맵 영역의 참조입니다.
          */
         const Engine::FLandscapeHeightmapRegion& GetHeightmapRegion() const;
-        /** @brief 타일에 구운 가중치 텍스처와 머티리얼별 채널 배치를 반환합니다. */
+        /** @brief 타일에 구운 가중치 텍스처와 머티리얼별 채널 배치를 반환합니다.
+         * @return 가중치 맵 데이터에 대한 읽기 전용 참조입니다.
+         */
         const Engine::FLandscapeWeightmapData& GetWeightmapData() const;
 
-        /** @brief 타일의 충돌 쿼드를 시작 꼭짓점에서 반대편 꼭짓점으로 나눌지 반환합니다. */
+        /** @brief 타일의 충돌 쿼드를 시작 꼭짓점에서 반대편 꼭짓점으로 나눌지 반환합니다.
+         * @return 충돌 테셀레이션 플래그 조건을 만족하면 true입니다.
+         */
         bool UsesCollisionTessFlag() const;
 
-        /** @brief 로컬 쿼드에서 PhysX 재질 슬롯 0과 1에 대응하는 두 홀 비트를 조회합니다. */
+        /** @brief 로컬 쿼드에서 PhysX 재질 슬롯 0과 1에 대응하는 두 홀 비트를 조회합니다.
+         * @param X X축 값입니다.
+         * @param Y Y축 값입니다.
+         * @return 사각형 구멍 마스크입니다.
+         */
         Uint8 GetQuadHoleMask(Uint32 X, Uint32 Y) const;
 
         /**
@@ -134,8 +147,10 @@ namespace Engine {
         void SetQuadsPerSide(Uint32 Quads);
 
     private:
+        /** @brief 지형 프록시에서 지형 컴포넌트의 내부 상태에 접근할 수 있도록 허용합니다. */
         friend class ALandscapeProxy;
         friend class ALandscapeStreamingProxy; ///< 프록시가 영역 원점 변경 후 소유 타일을 재배치할 수 있게 합니다.
+        /** @brief 지형 높이장 충돌 컴포넌트에서 지형 컴포넌트의 내부 상태에 접근할 수 있도록 허용합니다. */
         friend class ULandscapeHeightfieldCollisionComponent;
 
         /** @brief 렌더 격자를 확보하고 타일 배치와 월드 지형 인덱스를 갱신합니다. */
@@ -156,9 +171,19 @@ namespace Engine {
         Engine::ULandscapeSubsystem* GetLandscapeSubsystem() const;
         /** @brief 타일의 높이맵과 배치를 갱신합니다. */
         void UpdateTile();
+        /**
+         * @brief 높이맵을 갱신합니다.
+         * @param Encoding 처리에 사용할 Encoding입니다.
+         * @param HeightsChanged 높이 목록 변경 사항 여부를 지정합니다.
+         */
         void RefreshHeightmap(const Engine::FLandscapeHeightEncoding& Encoding, bool HeightsChanged);
+        /** @brief 높이맵 충돌을 완료합니다. */
         void FinishHeightmapCollision();
-        /** @brief 홀 마스크를 검증하고 원본 해상도의 피킹 격자를 준비합니다. */
+        /** @brief 홀 마스크를 검증하고 원본 해상도의 피킹 격자를 준비합니다.
+         * @param QuadHoleMasks 처리에 사용할 사각형 구멍 마스크 목록입니다.
+         * @param Grid 처리한 격자를 기록할 인수입니다.
+         * @return 요청한 작업을 처리했으면 true입니다.
+         */
         bool BuildPickingGrid(const Core::TArray<Uint8>& QuadHoleMasks, std::shared_ptr<Asset::UStaticMesh>& Grid) const;
         /** @brief 필요하면 프록시 루트에 부착하고 영역 원점을 기준으로 타일을 배치합니다. */
         void UpdateTilePlacement();
@@ -184,9 +209,11 @@ namespace Engine {
 
         std::shared_ptr<Asset::UStaticMesh> mBaseGrid{}; ///< 원본 격자와 타일 전체 경계를 유지합니다.
         std::shared_ptr<Asset::UStaticMesh> mGrid{}; ///< 원본 해상도에서 피킹에 사용하는 홀 필터링 격자입니다.
+        /** @brief 높이맵 충돌 변경 사항 여부를 나타냅니다. */
         bool mHeightmapCollisionDirty{};
         Engine::FLandscapeHeightmapRegion mHeightmapRegion{}; ///< 높이맵 텍스처에서 이 타일이 읽는 영역입니다.
         Engine::FLandscapeWeightmapData mWeightmapData{}; ///< 타일 등록 중 생성한 가중치 리소스입니다.
+        /** @brief 충돌 컴포넌트 객체를 가리키는 비소유 참조입니다. */
         CoreUObject::TObjectRef<Engine::ULandscapeHeightfieldCollisionComponent> mCollisionComponent{};
         FBox mLocalBounds{}; ///< 높이맵을 적용한 타일의 로컬 경계 상자입니다.
     };

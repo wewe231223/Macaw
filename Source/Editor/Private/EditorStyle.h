@@ -278,6 +278,12 @@ namespace Editor {
          */
         float GetLabelButtonWidth(const char* Label, const EIcon* Icon = nullptr, bool Dropdown = false);
 
+        /**
+         * @brief 필드 레이블을 그립니다.
+         * @param Label 처리에 사용할 레이블입니다.
+         * @param LabelWidth 처리에 사용할 레이블 너비입니다.
+         * @param FieldWidth 처리에 사용할 필드 너비입니다.
+         */
         void DrawFieldLabel(const char* Label, float LabelWidth = -1.0f, float FieldWidth = -1.0f);
 
         /**

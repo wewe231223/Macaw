@@ -38,6 +38,8 @@ namespace Editor {
          * @param[in] Selected 행을 선택 색상으로 강조할지 지정합니다.
          * @note 행은 호출자가 ImGui::TableNextRow()로 시작합니다. 클릭 검사는 호출 직후 ImGui::IsItemClicked()로 수행합니다.
          * @param Indent 행 이름 앞에 적용할 가로 들여쓰기(픽셀)입니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         * @param Expanded Expanded 여부를 지정합니다.
          */
         void DrawLabel(const Editor::FEditorContext& Context, CoreUObject::UObject* Object, bool Selected, float Indent = 0.0f, bool* Expanded = nullptr);
 
@@ -47,6 +49,13 @@ namespace Editor {
          */
         void DrawType(const CoreUObject::UObject* Object);
 
+        /**
+         * @brief Attachment 드래그 드롭을 그립니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         * @param Object 처리에 사용할 객체입니다.
+         * @param AllowRootChange 루트 Change를 허용할지 지정합니다.
+         * @return 그리기 Attachment 드래그 드롭의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         Engine::USceneComponent* DrawAttachmentDragDrop(Editor::FEditorContext& Context, CoreUObject::UObject* Object, bool AllowRootChange = false);
     }
 

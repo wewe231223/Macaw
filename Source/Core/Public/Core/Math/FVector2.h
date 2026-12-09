@@ -195,6 +195,11 @@ public:
      * @return 연산을 적용한 새 값입니다.
      */
     FVector2 Rotated(float Degrees) const;
+    /**
+     * @brief 벡터 2의 Rotated 동작을 처리합니다.
+     * @param Angle 처리에 사용할 각도입니다.
+     * @return Rotated입니다.
+     */
     FVector2 Rotated(Core::FAngle Angle) const;
 
     /**

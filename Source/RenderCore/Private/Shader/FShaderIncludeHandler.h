@@ -44,6 +44,8 @@ namespace RenderCore {
          * @param[in] Description 소스 경로·진입점·프로필·매크로 등의 컴파일 설정입니다.
          * @param[in] RootData 최상위 셰이더 소스 버퍼의 비소유 주소입니다.
          * @param[in] RootDependency 최상위 셰이더 소스 파일의 의존성 스냅샷입니다.
+         * @param EditedPath 처리에 사용할 편집됨 경로입니다.
+         * @param EditedSource 처리에 사용할 편집됨 소스입니다.
          */
         FShaderIncludeHandler(const RenderCore::FShaderDescription& Description, const void* RootData, const RenderCore::FShaderDependency& RootDependency, const std::filesystem::path& EditedPath = {}, std::string_view EditedSource = {});
 
@@ -111,7 +113,9 @@ namespace RenderCore {
          * @brief include 탐색 또는 파일 읽기 실패의 진단 문자열입니다.
          */
         Core::FString mDiagnostics{};
+        /** @brief 편집됨 경로입니다. */
         std::filesystem::path mEditedPath{};
+        /** @brief 셰이더 포함 처리기에 사용하는 편집됨 소스 문자열입니다. */
         std::string_view mEditedSource{};
     };
 

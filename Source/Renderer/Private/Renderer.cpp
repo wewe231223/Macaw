@@ -70,6 +70,7 @@ namespace Renderer {
      * @brief 이 구현 파일에서만 사용하는 내부 상태와 보조 함수입니다.
      */
     namespace {
+        /** @brief 렌더러에서 사용하는 로컬 로그 카테고리입니다. */
         DEFINE_LOG_CATEGORY_STATIC(LogRenderer, Log, All);
 
         /**
@@ -82,6 +83,10 @@ namespace Renderer {
          */
         constexpr char GizmoShader[]{"Gizmo.hlsl"};
 
+        /**
+         * @brief 머티리얼 그래프를 바인딩을 해제합니다.
+         * @param Context 처리에 사용할 컨텍스트입니다.
+         */
         void UnbindMaterialGraph(ID3D11DeviceContext* Context) {
             Core::TStaticArray<ID3D11ShaderResourceView*, Asset::FMaterialGraph::MaxTextures> Resources{};
             Core::TStaticArray<ID3D11SamplerState*, Asset::FMaterialGraph::MaxTextures + 1> Samplers{};

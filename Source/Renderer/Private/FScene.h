@@ -84,13 +84,41 @@ namespace Renderer {
          */
         const Core::TArray<Engine::FHeightFogSceneProxy>& GetHeightFogs() const;
 
+        /**
+         * @brief 하늘 대기를 추가합니다.
+         * @param Proxy 처리에 사용할 프록시입니다.
+         */
         void AddSkyAtmosphere(const Engine::FSkyAtmosphereSceneProxy& Proxy) override;
+        /**
+         * @brief 하늘 대기를 제거합니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         */
         void RemoveSkyAtmosphere(const Core::FGuid& Id) override;
+        /**
+         * @brief 하늘 대기를 반환합니다.
+         * @return 하늘 대기의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         const Engine::FSkyAtmosphereSceneProxy* GetSkyAtmosphere() const;
+        /**
+         * @brief 대기 태양 조명을 반환합니다.
+         * @return 대기 태양 조명의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         const Engine::FLightSceneProxy* GetAtmosphereSunLight() const;
 
+        /**
+         * @brief 하늘 돔을 추가합니다.
+         * @param Proxy 처리에 사용할 프록시입니다.
+         */
         void AddSkyDome(const Engine::FSkyDomeSceneProxy& Proxy) override;
+        /**
+         * @brief 하늘 돔을 제거합니다.
+         * @param Id 처리에 사용할 식별자입니다.
+         */
         void RemoveSkyDome(const Core::FGuid& Id) override;
+        /**
+         * @brief 하늘 돔을 반환합니다.
+         * @return 하늘 돔의 주소이며 찾거나 구성할 수 없으면 nullptr입니다.
+         */
         const Engine::FSkyDomeSceneProxy* GetSkyDome() const;
 
         /**
@@ -175,6 +203,7 @@ namespace Renderer {
          * @brief 객체별 본 행렬과 법선 변환을 구조화 버퍼에 반영합니다.
          * @param Primitive 갱신할 프리미티브입니다.
          * @return 스킨이 없거나 업로드했으면 true입니다.
+         * @param Skinned 처리에 사용할 Skinned입니다.
          */
         bool UploadSkinning(Renderer::FScenePrimitive& Primitive, const Engine::FSkeletalMeshSceneProxy* Skinned);
 
@@ -182,6 +211,7 @@ namespace Renderer {
          * @brief 천 에셋마다 입자 위치와 법선, 천 상수를 GPU에 반영합니다.
          * @details 올리지 못한 천은 목록에서 빼서 그 섹션을 스키닝만으로 그립니다.
          * @param Primitive 갱신할 프리미티브입니다.
+         * @param Skinned 처리에 사용할 Skinned입니다.
          */
         void UploadCloth(Renderer::FScenePrimitive& Primitive, const Engine::FSkeletalMeshSceneProxy* Skinned);
 
@@ -204,7 +234,9 @@ namespace Renderer {
          */
         Core::TArray<Engine::FHeightFogSceneProxy> mHeightFogs{};
 
+        /** @brief 장면에서 사용하는 하늘 대기 목록입니다. */
         Core::TArray<Engine::FSkyAtmosphereSceneProxy> mSkyAtmospheres{};
+        /** @brief 장면에서 사용하는 하늘 돔 목록입니다. */
         Core::TArray<Engine::FSkyDomeSceneProxy> mSkyDomes{};
 
         /**

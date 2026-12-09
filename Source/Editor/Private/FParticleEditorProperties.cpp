@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @brief 파티클 시스템, 이미터 및 모듈의 속성 입력과 변경 처리를 구현합니다.
+ * @ingroup Editor
+ */
+
 #include "FParticleEditorToolkit.h"
 
 #include "CoreUObject/Reflection/FArrayOps.h"
@@ -22,10 +28,18 @@
 
 using namespace Editor;
 
+/** @brief 파티클 에디터 속성 목록 구현에서만 사용하는 보조 선언을 묶습니다. */
 namespace {
 
+    /** @brief 파티클 에디터 속성 목록에서 사용하는 커브 축 색상 목록 상수입니다. */
     constexpr std::array CurveAxisColors{IM_COL32(238, 141, 137, 255), IM_COL32(126, 209, 164, 255), IM_COL32(127, 173, 242, 255)};
 
+    /**
+     * @brief 파티클 에디터 속성 목록에서 계산하거나 보관한 편집 텍스트를 반환합니다.
+     * @param Label 처리에 사용할 레이블입니다.
+     * @param Value 처리한 값을 기록할 인수입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool EditText(const char* Label, Core::FString& Value) {
         std::array<char, 1024> Buffer{};
 
@@ -44,6 +58,12 @@ namespace {
         return true;
     }
 
+    /**
+     * @brief 파티클 에디터 속성 목록에서 계산하거나 보관한 편집 벡터를 반환합니다.
+     * @param Label 처리에 사용할 레이블입니다.
+     * @param Value 처리한 값을 기록할 인수입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool EditVector(const char* Label, FVector& Value) {
         std::array<float, 3> Coordinates{Value.x, Value.y, Value.z};
 
@@ -61,12 +81,23 @@ namespace {
         return true;
     }
 
+    /**
+     * @brief 분포 상태인지 확인합니다.
+     * @param Property 처리에 사용할 속성입니다.
+     * @return 분포 조건을 만족하면 true입니다.
+     */
     bool IsDistribution(const CoreUObject::FProperty& Property) {
         const auto* Struct{Property.GetStruct()};
 
         return Struct == Engine::FFloatDistribution::StaticStruct() || Struct == Engine::FVectorDistribution::StaticStruct();
     }
 
+    /**
+     * @brief 커브 트랙 상태인지 확인합니다.
+     * @param Object 처리에 사용할 객체입니다.
+     * @param Property 처리에 사용할 속성입니다.
+     * @return 커브 트랙 조건을 만족하면 true입니다.
+     */
     bool IsCurveTrack(const CoreUObject::UObject& Object, const CoreUObject::FProperty& Property) {
         if (!IsDistribution(Property)) {
             return false;
@@ -78,6 +109,11 @@ namespace {
         return Mode == Engine::EDistributionMode::Curve;
     }
 
+    /**
+     * @brief 파티클 에디터 속성 목록에서 계산하거나 보관한 속성 레이블을 반환합니다.
+     * @param Name 작업 대상의 이름입니다.
+     * @return 속성 레이블입니다.
+     */
     Core::FString PropertyLabel(std::string_view Name) {
         Core::FString Label{};
 
@@ -92,6 +128,11 @@ namespace {
         return Label;
     }
 
+    /**
+     * @brief 파티클 에디터 속성 목록에서 계산하거나 보관한 편집 분포 모드를 반환합니다.
+     * @param Mode 처리한 모드를 기록할 인수입니다.
+     * @return 요청한 작업을 처리했으면 true입니다.
+     */
     bool EditDistributionMode(Engine::EDistributionMode& Mode) {
         int Selection{static_cast<int>(Mode)};
 
