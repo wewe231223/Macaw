@@ -4,61 +4,178 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Macaw 엔진 지도</title>
+<link rel="icon" type="image/png" href="./Macaw.png">
 <style>
 :root {
   color-scheme: light dark;
-  background: light-dark(#fff, #181818);
+  --Canvas: light-dark(#f3f6f4, #0e1818);
+  --Paper: light-dark(#fff, #162626);
+  --Ink: light-dark(#182a29, #e6f2ef);
+  --Muted: light-dark(#49615d, #abbfba);
+  --Border: light-dark(#d8e3df, #304643);
+  --Accent: light-dark(#00695f, #87dece);
+  --AccentText: light-dark(#fff, #0c2924);
+  --Tint: light-dark(#eaf3ee, #223835);
+  --Shadow: light-dark(#173b3712, #0005);
+  background: var(--Canvas);
+  color: var(--Ink);
+  font: 1rem/1.55 system-ui, "Malgun Gothic", sans-serif;
 }
-html, body {
-  margin: 0;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 body {
-  padding: 1rem;
-  background: inherit;
+  margin: 0;
 }
-.SiteNav {
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible {
+  outline: 2px solid var(--Accent);
+  outline-offset: 3px;
+}
+.Shell {
+  width: min(100% - clamp(2rem, 7vw, 6rem), 82rem);
+  margin-inline: auto;
+}
+.SiteHeader {
+  border-block-end: 1px solid var(--Border);
+  background: var(--Paper);
+}
+.SiteHeaderInner {
   display: flex;
-  justify-content: flex-end;
-  margin-block-end: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  min-height: 4.25rem;
+  padding-block: 0.5rem;
 }
-.SiteNav a {
-  box-sizing: border-box;
+.Brand {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding-inline: 0.875rem;
-  border: 1px solid light-dark(#aaccf1, #41698f);
-  border-radius: 8px;
-  background: light-dark(#eef6ff, #162b43);
-  color: light-dark(#12447c, #b6daff);
-  font: 600 0.875rem/1.25 system-ui, sans-serif;
-  text-decoration: none;
+  gap: 0.55rem;
+  font-size: 1.2rem;
+  font-weight: 760;
+  letter-spacing: -0.04em;
+}
+.Brand img {
+  display: block;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--Tint);
+  image-rendering: pixelated;
+}
+.SiteNav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.25rem, 1.6vw, 1.1rem);
+}
+.SiteNav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: clamp(0.5rem, 1.5vw, 1rem);
+  border-radius: 9px;
+  color: var(--Muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
 }
 .SiteNav a:hover {
-  text-decoration: underline;
+  background: var(--Tint);
+  color: var(--Ink);
 }
-.SiteNav a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+.SiteNav .ApiLink {
+  background: var(--Accent);
+  color: var(--AccentText);
+}
+.SiteNav .ApiLink:hover {
+  background: color-mix(in srgb, var(--Accent) 88%, var(--Ink));
+  color: var(--AccentText);
+}
+.SiteMain {
+  display: grid;
+  gap: clamp(0.875rem, 2vw, 1.5rem);
+  padding-block: clamp(1rem, 3vw, 2.25rem) 3rem;
+}
+.Hero {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  padding: clamp(1.4rem, 4vw, 3rem);
+  border: 1px solid #365f53;
+  border-radius: clamp(1rem, 2vw, 1.5rem);
+  background: radial-gradient(ellipse at 88% 18%, #2f6155 0%, transparent 60%), linear-gradient(130deg, #142727, #1b3b35);
+  color: #f4fcf9;
+}
+.Hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 36%;
+  background: radial-gradient(circle, #94dbc9 1px, transparent 1.5px) 0 0 / 18px 18px;
+  mask-image: linear-gradient(90deg, transparent, #000);
+  opacity: 0.34;
+  content: "";
+}
+.Hero h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4.5vw, 3.2rem);
+  font-weight: 760;
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+  word-break: keep-all;
+}
+.Hero p {
+  position: relative;
+  max-width: 38rem;
+  margin: 0.75rem 0 0;
+  color: #d0e5de;
+  font-size: clamp(0.875rem, 1.4vw, 1rem);
+  word-break: keep-all;
+}
+.AtlasPanel {
+  min-width: 0;
+  padding: clamp(0.75rem, 2.3vw, 1.75rem);
+  border: 1px solid var(--Border);
+  border-radius: clamp(1rem, 2vw, 1.5rem);
+  background: var(--Paper);
+  box-shadow: 0 12px 32px var(--Shadow);
 }
 iframe {
   display: block;
   width: 100%;
-  height: calc(100vh - 2.5rem - 44px);
-  margin: 0 auto;
+  height: clamp(34rem, 75vh, 49rem);
   border: 0;
 }
 </style>
 
 </head>
 <body>
-<nav class="SiteNav" aria-label="문서 메뉴">
-  <a href="./api/index.html">API 문서</a>
-</nav>
+<header class="SiteHeader">
+  <div class="Shell SiteHeaderInner">
+    <a class="Brand" href="./index.html" aria-label="Macaw 문서 대문">
+      <img src="./Macaw.png" alt="" width="34" height="34">
+      <span>Macaw</span>
+    </a>
+    <nav class="SiteNav" aria-label="문서 메뉴">
+      <a href="./documentation.html">엔진 구조</a>
+      <a class="ApiLink" href="./api/index.html">API 문서</a>
+    </nav>
+  </div>
+</header>
+<main class="Shell SiteMain">
+  <section class="Hero" aria-labelledby="PageTitle">
+    <h1 id="PageTitle">Macaw 엔진 지도</h1>
+    <p>모듈을 선택해 의존 관계를 살펴보고, 실행 시퀀스에서 호출 흐름을 따라가세요.</p>
+  </section>
+  <section class="AtlasPanel" aria-label="엔진 다이어그램">
 <iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Macaw 엔진 지도" data-srcdoc="&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;html lang=&quot;ko&quot; data-visualize-standalone&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
@@ -1892,28 +2009,42 @@ html&gt;body{padding:0}&lt;/style&gt;
 &lt;/script&gt;
 &lt;section id=&quot;MacawAtlas&quot; aria-label=&quot;Macaw 엔진 다이어그램&quot;&gt;
   &lt;header class=&quot;AtlasHeader&quot;&gt;
-    &lt;p class=&quot;text-small text-muted&quot;&gt;MACAW / ENGINE ARCHITECTURE&lt;/p&gt;
-    &lt;h1&gt;Macaw 엔진 지도&lt;/h1&gt;
-    &lt;div class=&quot;viz-row AtlasNav&quot; aria-label=&quot;보기 전환&quot;&gt;
+    &lt;nav class=&quot;viz-row AtlasNav&quot; aria-label=&quot;보기 전환&quot;&gt;
       &lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; data-view=&quot;map&quot; aria-pressed=&quot;true&quot;&gt;모듈 지도&lt;/button&gt;
       &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-view=&quot;flow&quot; aria-pressed=&quot;false&quot;&gt;실행 시퀀스&lt;/button&gt;
-    &lt;/div&gt;
+    &lt;/nav&gt;
   &lt;/header&gt;
   &lt;div id=&quot;MacawAtlasContent&quot;&gt;&lt;/div&gt;
   &lt;span class=&quot;sr-only&quot; id=&quot;MacawAtlasStatus&quot; aria-live=&quot;polite&quot;&gt;&lt;/span&gt;
 &lt;/section&gt;
 
 &lt;style&gt;
+  :root {
+    --background: light-dark(#fff, #162626);
+  }
+
   #MacawAtlas {
     --AtlasGap: calc(var(--font-size-base, 14px) * 0.8);
+    --foreground: light-dark(#182a29, #e6f2ef);
+    --border: light-dark(#d8e3df, #304643);
+    --card: light-dark(#f2f7f4, #203431);
+    --card-foreground: var(--foreground);
+    --muted-foreground: light-dark(#49615d, #abbfba);
+    --input: var(--border);
+    --primary: light-dark(#00695f, #87dece);
+    --primary-foreground: light-dark(#fff, #0c2924);
+    --ring: var(--primary);
+    --viz-series-1: var(--primary);
     color: var(--foreground);
     min-width: 0;
   }
 
   #MacawAtlas *, #MacawAtlas *::before, #MacawAtlas *::after { box-sizing: border-box; }
-  #MacawAtlas .AtlasHeader { display: grid; gap: calc(var(--AtlasGap) * 0.45); margin-bottom: var(--AtlasGap); }
-  #MacawAtlas .AtlasHeader &gt; p { letter-spacing: 0.08em; }
-  #MacawAtlas .AtlasNav { justify-content: flex-start; }
+  #MacawAtlas .AtlasHeader { margin-bottom: calc(var(--AtlasGap) * 1.4); }
+  #MacawAtlas .AtlasNav { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+  #MacawAtlas .AtlasNav &gt; button { min-height: 44px; padding-inline: 0.875rem; border-color: transparent; border-radius: 8px; }
+  #MacawAtlas .AtlasNav &gt; button[aria-pressed=&quot;true&quot;] { background: var(--primary); color: var(--primary-foreground); }
+  #MacawAtlas .AtlasNav &gt; button[aria-pressed=&quot;false&quot;]:not(:hover) { background: transparent; color: var(--muted-foreground); }
   #MacawAtlas .AtlasStack { display: grid; gap: var(--AtlasGap); min-width: 0; }
   #MacawAtlas .AtlasTitle { display: grid; gap: calc(var(--AtlasGap) * 0.4); min-width: 0; }
   #MacawAtlas .AtlasTitle h2 { overflow-wrap: anywhere; }
@@ -1931,7 +2062,10 @@ html&gt;body{padding:0}&lt;/style&gt;
   #MacawAtlas .AtlasGraph[data-kind=&quot;detail&quot;] .AtlasRow &gt; * { max-width: 236px; }
   #MacawAtlas .AtlasNode { display: grid; align-content: center; justify-items: center; gap: 3px; min-width: 0; min-height: 48px; padding: 7px 5px; text-align: center; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--card-foreground); }
   #MacawAtlas .AtlasNode &gt; code, #MacawAtlas .AtlasMapNode &gt; code, #MacawAtlas .AtlasPath { overflow-wrap: anywhere; white-space: normal; }
-  #MacawAtlas .AtlasMapNode { display: grid; align-content: center; justify-items: center; gap: 3px; min-width: 0; min-height: 48px; text-align: center; }
+  #MacawAtlas .AtlasMapNode { display: grid; align-content: center; justify-items: center; gap: 3px; min-width: 0; min-height: 58px; padding: 6px; border-radius: 10px; background: var(--card); color: var(--foreground); text-align: center; }
+  #MacawAtlas .AtlasMapNode:is(:hover, [data-focus=&quot;true&quot;]) { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 9%, var(--card)); }
+  #MacawAtlas .AtlasMapNode &gt; code { padding: 0; background: transparent; font-weight: 700; }
+  #MacawAtlas .AtlasMapNode &gt; span { color: var(--muted-foreground); }
   #MacawAtlas .AtlasMapNode[data-focus=&quot;true&quot;] &gt; code { color: var(--viz-series-1, var(--blue)); }
   #MacawAtlas .AtlasNode[data-external=&quot;true&quot;] { border-style: dashed; }
   #MacawAtlas .AtlasMapNode &gt; span, #MacawAtlas .AtlasNode &gt; span { overflow-wrap: anywhere; white-space: normal; }
@@ -3439,6 +3573,8 @@ html&gt;body{padding:0}&lt;/style&gt;
 &lt;/body&gt;
 &lt;/html&gt;
 "></iframe>
+  </section>
+</main>
 
 <script>(() => {
   const frame = document.getElementById("codex-visualization");

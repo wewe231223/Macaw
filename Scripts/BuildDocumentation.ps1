@@ -339,6 +339,7 @@ exec cat "$Input/$File"
     $AtlasPath = Join-Path $RepositoryRoot 'Docs/macaw-engine-atlas.html'
     Copy-Item -LiteralPath $AtlasPath -Destination (Join-Path $SiteDirectory 'index.html')
     Copy-Item -LiteralPath $AtlasPath -Destination $SiteDirectory
+    Copy-Item -LiteralPath (Join-Path $RepositoryRoot 'Resources/Branding/Macaw.png') -Destination $SiteDirectory
     Copy-Item -LiteralPath $ThemeLicensePath -Destination $SiteDirectory
     Set-Content -LiteralPath (Join-Path $SiteDirectory '.nojekyll') -Value '' -NoNewline -Encoding utf8
     $BuildInformation = [ordered]@{
